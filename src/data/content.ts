@@ -186,7 +186,7 @@ export const projects: Project[] = [
     description:
       "A next-generation desktop gaming launcher and store built with Rust, Tauri 2.0, and React CSS Glassmorphism — featuring AES-256 binary database encryption, x402 Web3 payment protocol, and 95% developer revenue split.",
     tags: ["Rust", "Tauri 2.0", "React", "Desktop App"],
-    repo: "https://github.com/Duat-Studio/Ankhvault",
+    repo: "https://github.com/Bassel1000/Ankhvault",
     category: "Software",
     language: "Rust",
   },
