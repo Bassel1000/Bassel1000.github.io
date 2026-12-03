@@ -22,7 +22,7 @@ function fetchCachedGlb(onProgress?: (pct: number) => void): Promise<ArrayBuffer
 
   cachedGlbPromise = new Promise<ArrayBuffer>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("GET", "/animations/bassel-avatar.glb", true);
+    xhr.open("GET", "/animations/bassel-avatar.glb?v=pbr3", true);
     xhr.responseType = "arraybuffer";
     xhr.onprogress = (ev) => {
       if (ev.lengthComputable && ev.total > 0) {
@@ -144,19 +144,19 @@ export function PharaohModel3D({ variant = "hero" }: PharaohModel3DProps) {
     pedOuterRing.position.y = -0.05;
     pedGroup.add(pedOuterRing);
 
-    // Load PBR WebP Textures (437 KB total, flipY = false for glTF 2.0 UVs!)
+    // Load PBR WebP Textures (437 KB total, flipY = true matches FBX-exported UVs!)
     const texLoader = new THREE.TextureLoader();
     const diffuseTex = texLoader.load("/animations/textures/diffuse.webp");
     diffuseTex.colorSpace = THREE.SRGBColorSpace;
-    diffuseTex.flipY = false;
+    diffuseTex.flipY = true;
     diffuseTex.anisotropy = 4;
 
     const normalTex = texLoader.load("/animations/textures/normal.webp");
-    normalTex.flipY = false;
+    normalTex.flipY = true;
     const metallicTex = texLoader.load("/animations/textures/metallic.webp");
-    metallicTex.flipY = false;
+    metallicTex.flipY = true;
     const roughnessTex = texLoader.load("/animations/textures/roughness.webp");
-    roughnessTex.flipY = false;
+    roughnessTex.flipY = true;
 
     const pbrMaterial = new THREE.MeshStandardMaterial({
       map: diffuseTex,
