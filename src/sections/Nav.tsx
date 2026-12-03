@@ -9,7 +9,7 @@ const navItems = [
   { code: "02", label: "Phoenix", href: "#phoenix" },
   { code: "03", label: "Projects", href: "#projects" },
   { code: "04", label: "Experience", href: "#experience" },
-  { code: "05", label: "Credentials", href: "#credentials" },
+  { code: "05", label: "Museum", href: "#credentials" },
   { code: "06", label: "Contact", href: "#contact" },
 ];
 

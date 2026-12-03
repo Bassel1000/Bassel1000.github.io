@@ -111,7 +111,7 @@ export function Hero() {
           <div className="mt-10 pt-6 border-t border-amber-600/20 dark:border-amber-400/15 grid grid-cols-2 sm:grid-cols-4 gap-5">
             {[
               { v: "3.513", l: "GPA / 4.0" },
-              { v: "25+", l: "Certifications" },
+              { v: "58", l: "Verified Exhibits" },
               { v: "18+", l: "Public Systems" },
               { v: "3+ Yrs", l: "AI Data Work" },
             ].map((s) => (

@@ -7,7 +7,7 @@ const sectionWaypoints = [
   { id: "phoenix", code: "02", label: "Phoenix", glyph: "𓆣" },
   { id: "projects", code: "03", label: "Projects", glyph: "𓁹" },
   { id: "experience", code: "04", label: "Career", glyph: "𓊽" },
-  { id: "credentials", code: "05", label: "Credentials", glyph: "𓏛" },
+  { id: "credentials", code: "05", label: "Museum", glyph: "𓏛" },
   { id: "contact", code: "06", label: "Contact", glyph: "𓆃" },
 ];
 

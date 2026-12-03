@@ -11,7 +11,7 @@ Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, **Framer Mo
 - **Phoenix** — Featured graduation capstone project (autonomous fire-detection & suppression robot) with an interactive **3D LiDAR Arena & Target-Lock Simulator** (`SLAM Scan`, `Target Lock`, `Suppress`), mission demo video, and system architecture
 - **Selected Projects** — Filterable showcase (`Machine Learning`, `Hardware`, `Data Engineering`, `Systems`, `Software`) with 3D perspective tilt cards
 - **Experience** — Operational career timeline
-- **Credentials** — Education, specializations, technical stack, verified certifications, and workshops
+- **The Credentials Museum (Hall of Records)** — Interactive 3D museum displaying 58 verified certificates (starting with the KSIU Computer Engineering degree pedestal), organized into 6 curated wings with clickable skill filters, live search, and a full-screen gallery lightbox
 - **Contact & Links** — Click-to-copy emails, CV download, and profiles (GitHub, Kaggle, Credly, LinkedIn, Upwork)
 - **Hieroglyphic Telemetry Rail** — Scroll-synced vertical cartouche navigation rail with active section tracking
 
