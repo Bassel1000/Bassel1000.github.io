@@ -8,17 +8,40 @@ import {
   Github,
   Linkedin,
   Mail,
+  BrainCircuit,
+  Bot,
+  ShieldCheck,
 } from "lucide-react";
-import aboutImg from "@/assets/about.webp";
 import { education, links, cv } from "@/data/content";
 import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 
 const facts = [
   { icon: MapPin, label: "Based in", value: "Giza, Egypt" },
-  { icon: GraduationCap, label: "Studying at", value: "KSIU · GPA 3.513" },
-  { icon: Languages, label: "Languages", value: "Arabic (native) · English (C1)" },
-  { icon: Trophy, label: "Competitions", value: "ICPC & Kaggle Medalist" },
+  { icon: GraduationCap, label: "University", value: "KSIU · GPA 3.513" },
+  { icon: Languages, label: "Languages", value: "Arabic · English (C1)" },
+  { icon: Trophy, label: "Honors", value: "ICPC & Kaggle Bronze" },
+];
+
+const pillars = [
+  {
+    icon: BrainCircuit,
+    title: "AI, ML & Data Engineering",
+    detail:
+      "Google-certified Data Analyst, Microsoft DEPI Data Engineer & Kaggle Bronze Medalist turning raw datasets into Azure pipelines and PyTorch ensembles.",
+  },
+  {
+    icon: Bot,
+    title: "Robotics & Embedded Systems",
+    detail:
+      "Architect of Phoenix (ROS 2, Nav2, SLAM, LiDAR — 8th Place Egypt AI & IoT Challenge 2026), EgSA STM32/RTOS trainee, and Siemens PLC programmer.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Cybersecurity & Silicon",
+    detail:
+      "Cyber Security Track Computer Engineer building FPGA Post-Quantum Cryptography (CRYSTALS-Kyber in Verilog) with ISC2 & UMD hardware security credentials.",
+  },
 ];
 
 const socials = [
@@ -34,7 +57,7 @@ export function About() {
   return (
     <section id="about" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Scroll-Revealed Intro Strip (Availability, CTAs, Socials & Key Metrics) */}
+        {/* Scroll-Revealed Command Strip (Availability, CTAs, Socials & Key Metrics) */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -115,109 +138,124 @@ export function About() {
           </div>
         </motion.div>
 
-        {/* Main About Grid */}
+        {/* Origin & Discipline Main Dossier */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="grid lg:grid-cols-[0.82fr_1.18fr] gap-14 items-center"
+          className="grid lg:grid-cols-[0.84fr_1.16fr] gap-12 lg:gap-14 items-start"
         >
-          {/* 3D Tilt Photo Cartouche */}
-          <div className="relative order-2 lg:order-1">
+          {/* 3D Engineer Portrait Showcase */}
+          <div className="relative order-2 lg:order-1 lg:sticky lg:top-24">
             <Tilt3DCard maxTilt={7} className="rounded-2xl max-w-md mx-auto">
-              <div className="card-dark rounded-2xl p-2.5 border border-amber-500/30">
-                <div className="flex items-center justify-between px-2 pb-2 font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-amber-300/75">
-                  <span>01 // PROFILE ARCHIVE</span>
-                  <span>KSIU · 2026</span>
+              <div className="card-dark rounded-2xl p-2.5 border border-amber-500/35 shadow-xl">
+                <div className="flex items-center justify-between px-2 pb-2 font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-amber-300/80">
+                  <span>01 // 3D ENGINEER PROFILE</span>
+                  <span className="text-amber-700 dark:text-amber-400 font-semibold">
+                    KSIU · 2026
+                  </span>
                 </div>
-                <div className="relative rounded-xl overflow-hidden border border-amber-500/20">
+                <div className="relative rounded-xl overflow-hidden border border-amber-500/25">
                   <img
-                    src={aboutImg}
-                    alt="Bassel Elbahnasy at KSIU"
-                    className="w-full object-cover h-[480px] object-top"
+                    src="/bassel-pharaoh-3d.webp"
+                    alt="Bassel Elbahnasy — 3D Portrait"
+                    className="w-full object-cover aspect-[3/4] object-top bg-[#07080c]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#07080c]/55 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07080c]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-[#fcf9f2]/95 dark:bg-[#090c14]/90 backdrop-blur-md border border-amber-500/35 rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+                    <div>
+                      <div className="font-mono2 text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 font-semibold">
+                        {education.school}
+                      </div>
+                      <div className="font-display text-sm font-bold text-stone-900 dark:text-stone-100">
+                        B.Sc. Computer Engineering · Class of 2026
+                      </div>
+                    </div>
+                    <GraduationCap
+                      size={20}
+                      className="text-amber-600 dark:text-amber-400 shrink-0"
+                    />
+                  </div>
                 </div>
               </div>
             </Tilt3DCard>
           </div>
 
+          {/* Right Column: Narrative + 3 Engineering Pillars + Quick Facts */}
           <div className="order-1 lg:order-2">
             <p className="font-mono2 text-xs sm:text-sm text-amber-700 dark:text-amber-400 tracking-[0.2em] uppercase mb-3">
               01 // Origin & Discipline
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50 leading-[1.08]">
               The future is data-driven.
               <br />
               <span className="text-gradient">I'm building it.</span>
             </h2>
 
-            <div className="mt-6 space-y-4 text-stone-600 dark:text-stone-300 leading-relaxed">
-              <p>
-                I'm a Computer Engineering student at{" "}
-                <span className="text-stone-900 dark:text-amber-100 font-semibold">
-                  King Salman International University
-                </span>
-                , graduating in 2026, working across data science, robotics, and cybersecurity.
-                I'm driven by a simple habit: find a hard problem, learn the tools, and build
-                something that makes the process smarter.
-              </p>
-              <p>
-                As a{" "}
-                <span className="text-stone-900 dark:text-amber-100 font-semibold">
-                  Google-certified Data Analyst
-                </span>{" "}
-                and{" "}
-                <span className="text-stone-900 dark:text-amber-100 font-semibold">
-                  Microsoft-track Data Engineer
-                </span>
-                , I turn raw data into actionable insight with SQL, Python, R, Tableau, and Azure.
-                On the hardware side, my graduation project{" "}
-                <a
-                  href="#phoenix"
-                  className="text-amber-700 dark:text-amber-300 hover:text-orange-600 underline decoration-amber-500/50 underline-offset-4 font-semibold transition-colors"
-                >
-                  Phoenix
-                </a>{" "}
-                — an autonomous fire-detection and suppression robot — brought together ROS 2,
-                computer vision, and embedded systems into one real, working machine.
-              </p>
-              <p>
-                Since 2023 I've also contributed to large-scale AI model training as a freelance
-                data trainer and annotator, and I compete in ICPC-style competitive programming.
-                Numbers don't lie — and neither does well-engineered work.
-              </p>
-            </div>
+            <p className="mt-5 text-base text-stone-600 dark:text-stone-300 leading-relaxed">
+              I'm a Computer Engineering student (Cyber Security Track) at{" "}
+              <span className="text-stone-900 dark:text-amber-100 font-semibold">
+                King Salman International University
+              </span>
+              , graduating in 2026 with a <strong className="text-stone-900 dark:text-amber-200">3.513 GPA</strong>.
+              My work bridges the physical and digital worlds — from autonomous robots like{" "}
+              <a
+                href="#phoenix"
+                className="text-amber-700 dark:text-amber-300 hover:text-orange-600 underline decoration-amber-500/50 underline-offset-4 font-semibold transition-colors"
+              >
+                Phoenix
+              </a>{" "}
+              and FPGA cryptography to cloud data pipelines and large-scale AI training since 2023.
+            </p>
 
-            <div className="mt-8 grid sm:grid-cols-2 gap-3.5">
-              {facts.map((f) => (
+            {/* 3 Core Engineering Pillar Cards */}
+            <div className="mt-7 space-y-3.5">
+              {pillars.map((pillar) => (
                 <Tilt3DCard
-                  key={f.label}
-                  maxTilt={6}
+                  key={pillar.title}
+                  maxTilt={4}
                   reticles={false}
-                  className="card-dark card-dark-hover rounded-xl px-4 py-3.5"
+                  className="card-dark card-dark-hover rounded-xl p-4 sm:p-5"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
-                      <f.icon size={17} className="text-amber-700 dark:text-amber-400" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/15 border border-amber-500/35 flex items-center justify-center shrink-0 mt-0.5">
+                      <pillar.icon size={19} className="text-amber-700 dark:text-amber-400" />
                     </div>
                     <div>
-                      <div className="font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400">
-                        {f.label}
-                      </div>
-                      <div className="text-sm text-stone-900 dark:text-stone-100 font-semibold">
-                        {f.value}
-                      </div>
+                      <h3 className="font-display font-bold text-base text-stone-900 dark:text-stone-100">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                        {pillar.detail}
+                      </p>
                     </div>
                   </div>
                 </Tilt3DCard>
               ))}
             </div>
 
-            <p className="mt-6 font-mono2 text-xs text-stone-500 dark:text-stone-400">
-              {education.degree} · {education.school} · {education.detail}
-            </p>
+            {/* Quick Facts Grid */}
+            <div className="mt-7 grid sm:grid-cols-2 gap-3">
+              {facts.map((f) => (
+                <div
+                  key={f.label}
+                  className="card-dark rounded-xl px-4 py-3 flex items-center gap-3"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                    <f.icon size={16} className="text-amber-700 dark:text-amber-400" />
+                  </div>
+                  <div>
+                    <div className="font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400">
+                      {f.label}
+                    </div>
+                    <div className="text-sm text-stone-900 dark:text-stone-100 font-semibold">
+                      {f.value}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

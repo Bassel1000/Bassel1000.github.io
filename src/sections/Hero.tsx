@@ -72,9 +72,9 @@ export function Hero() {
               className="w-full h-full object-contain select-none drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
               style={{
                 maskImage:
-                  "radial-gradient(ellipse 74% 78% at 50% 46%, black 58%, transparent 98%)",
+                  "radial-gradient(ellipse 62% 72% at 50% 45%, black 46%, transparent 86%)",
                 WebkitMaskImage:
-                  "radial-gradient(ellipse 74% 78% at 50% 46%, black 58%, transparent 98%)",
+                  "radial-gradient(ellipse 62% 72% at 50% 45%, black 46%, transparent 86%)",
               }}
             />
           </motion.div>
@@ -107,7 +107,7 @@ export function Hero() {
       <motion.a
         href="#about"
         aria-label="Scroll to reveal portfolio"
-        className="relative z-20 absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-amber-300/75 hover:text-amber-200 transition-colors"
+        className="absolute z-20 bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-amber-300/80 hover:text-amber-200 transition-colors"
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 2.2 }}
       >

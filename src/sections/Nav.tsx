@@ -28,8 +28,8 @@ export function Nav() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#f6f1e7]/85 dark:bg-[#07080c]/85 backdrop-blur-xl border-b border-amber-600/20 dark:border-amber-400/20 shadow-sm dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
-          : "bg-transparent"
+          ? "bg-[#f6f1e7]/90 dark:bg-[#07080c]/85 backdrop-blur-xl border-b border-amber-600/20 dark:border-amber-400/20 shadow-sm dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+          : "bg-[#f6f1e7]/90 dark:bg-transparent backdrop-blur-xl dark:backdrop-blur-none border-b border-amber-600/20 dark:border-transparent"
       }`}
     >
       <nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between">
