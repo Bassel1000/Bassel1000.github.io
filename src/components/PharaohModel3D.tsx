@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { Hand, MessageSquare, Sparkles } from "lucide-react";
 
@@ -198,9 +197,8 @@ export function PharaohModel3D({ variant = "hero" }: PharaohModel3DProps) {
 
     playAnimRef.current = (name: AnimName) => crossfadeTo(name, 0.4);
 
-    // Parse Meshopt-compressed 1.39MB GLB containing all 3 animations
+    // Parse standard extension-free GLB containing all 3 animations
     const gltfLoader = new GLTFLoader();
-    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
     fetchCachedGlb((pct) => {
       if (!disposed) setLoadProgress(pct);
@@ -421,7 +419,7 @@ export function PharaohModel3D({ variant = "hero" }: PharaohModel3DProps) {
   const sizeClass =
     variant === "hero"
       ? "w-[320px] sm:w-[400px] md:w-[440px] h-[430px] sm:h-[500px] md:h-[540px]"
-      : "w-full h-[460px] sm:h-[500px]";
+      : "w-full h-[500px] sm:h-[560px]";
 
   return (
     <div className={`relative group flex items-center justify-center ${sizeClass}`}>

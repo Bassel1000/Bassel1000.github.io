@@ -56,19 +56,21 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll-to-Reveal Cue */}
-      <motion.a
-        href="#about"
-        aria-label="Scroll to reveal portfolio"
-        className="absolute z-20 bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-amber-300/80 hover:text-amber-200 transition-colors"
-        animate={{ y: [0, 7, 0] }}
-        transition={{ repeat: Infinity, duration: 2.2 }}
-      >
-        <span className="font-mono2 text-[10px] uppercase tracking-[0.28em]">
-          Scroll to reveal
-        </span>
-        <ArrowDown size={15} />
-      </motion.a>
+      {/* Scroll-to-Reveal Cue (Dead-Centered) */}
+      <div className="pointer-events-none absolute z-20 bottom-6 inset-x-0 flex justify-center">
+        <motion.a
+          href="#about"
+          aria-label="Scroll to reveal portfolio"
+          className="pointer-events-auto flex flex-col items-center gap-1.5 text-amber-300/80 hover:text-amber-200 transition-colors"
+          animate={{ y: [0, 7, 0] }}
+          transition={{ repeat: Infinity, duration: 2.2 }}
+        >
+          <span className="font-mono2 text-[10px] uppercase tracking-[0.28em]">
+            Scroll to reveal
+          </span>
+          <ArrowDown size={15} />
+        </motion.a>
+      </div>
     </section>
   );
 }
