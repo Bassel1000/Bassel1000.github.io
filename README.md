@@ -2,16 +2,18 @@
 
 Personal portfolio website, live at **https://bassel1000.github.io**
 
-Built with React 19, TypeScript, Vite, Tailwind CSS and Framer Motion. Deployed to GitHub Pages with GitHub Actions (see `.github/workflows/deploy.yml`).
+Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Three.js** (WebGL 3D), styled in a **3D Neo-Pharaonic Telemetry** design language with Obsidian Dark and Warm Sandstone Light themes. Deployed to GitHub Pages via GitHub Actions (see `.github/workflows/deploy.yml`).
 
-## Sections
+## Highlights & Sections
 
-- Hero + About
-- **Phoenix** — featured graduation project (autonomous fire-detection & suppression robot)
-- Selected projects (ML, hardware, data engineering, systems)
-- Experience timeline
-- Education, skills & certifications
-- Contact & links (GitHub, Kaggle, Credly, LinkedIn, Upwork)
+- **3D Interactive Hero** — Real-time Three.js Obsidian & Gold Pyramid monolith with orbiting astrolabe/LiDAR gimbal rings, particle field, cursor parallax, and a 3D tilt-reactive portrait cartouche
+- **About** — Background, KSIU profile, and quick telemetry facts
+- **Phoenix** — Featured graduation capstone project (autonomous fire-detection & suppression robot) with an interactive **3D LiDAR Arena & Target-Lock Simulator** (`SLAM Scan`, `Target Lock`, `Suppress`), mission demo video, and system architecture
+- **Selected Projects** — Filterable showcase (`Machine Learning`, `Hardware`, `Data Engineering`, `Systems`, `Software`) with 3D perspective tilt cards
+- **Experience** — Operational career timeline
+- **Credentials** — Education, specializations, technical stack, verified certifications, and workshops
+- **Contact & Links** — Click-to-copy emails, CV download, and profiles (GitHub, Kaggle, Credly, LinkedIn, Upwork)
+- **Hieroglyphic Telemetry Rail** — Scroll-synced vertical cartouche navigation rail with active section tracking
 
 ## Local development
 
