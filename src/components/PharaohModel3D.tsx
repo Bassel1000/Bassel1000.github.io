@@ -144,15 +144,19 @@ export function PharaohModel3D({ variant = "hero" }: PharaohModel3DProps) {
     pedOuterRing.position.y = -0.05;
     pedGroup.add(pedOuterRing);
 
-    // Load PBR WebP Textures (437 KB total, flipY = true for FBX-origin UVs)
+    // Load PBR WebP Textures (437 KB total, flipY = false for glTF 2.0 UVs!)
     const texLoader = new THREE.TextureLoader();
     const diffuseTex = texLoader.load("/animations/textures/diffuse.webp");
     diffuseTex.colorSpace = THREE.SRGBColorSpace;
+    diffuseTex.flipY = false;
     diffuseTex.anisotropy = 4;
 
     const normalTex = texLoader.load("/animations/textures/normal.webp");
+    normalTex.flipY = false;
     const metallicTex = texLoader.load("/animations/textures/metallic.webp");
+    metallicTex.flipY = false;
     const roughnessTex = texLoader.load("/animations/textures/roughness.webp");
+    roughnessTex.flipY = false;
 
     const pbrMaterial = new THREE.MeshStandardMaterial({
       map: diffuseTex,
@@ -440,50 +444,31 @@ export function PharaohModel3D({ variant = "hero" }: PharaohModel3DProps) {
         </div>
       )}
 
-      {/* Interactive Animation & Orbit Controls */}
-      {loaded && (
+      {/* Subtle pose switcher in Origin only — Hero stays 100% clean */}
+      {loaded && variant === "origin" && (
         <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
-          {variant === "hero" ? (
-            <>
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-black/70 backdrop-blur-md border border-amber-400/35">
+            {(
+              [
+                { id: "talking", label: "Talking", icon: MessageSquare },
+                { id: "idle", label: "Idle", icon: Sparkles },
+                { id: "salute", label: "Salute", icon: Hand },
+              ] as const
+            ).map((btn) => (
               <button
+                key={btn.id}
                 type="button"
-                onClick={() => handlePlayAnim("salute")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono2 text-[9px] uppercase tracking-widest border transition-all ${
-                  activeAnim === "salute"
-                    ? "bg-amber-500 text-stone-950 border-amber-400 font-bold"
-                    : "bg-black/65 border-amber-400/35 text-amber-200 hover:bg-amber-500/25"
+                onClick={() => handlePlayAnim(btn.id)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono2 text-[9px] uppercase tracking-wider transition-all ${
+                  activeAnim === btn.id
+                    ? "bg-amber-500 text-stone-950 font-bold"
+                    : "text-amber-200/85 hover:text-amber-200"
                 }`}
               >
-                <Hand size={10} /> Salute
+                <btn.icon size={10} /> {btn.label}
               </button>
-              <span className="pointer-events-none px-2.5 py-1 rounded-full bg-black/55 border border-amber-400/25 font-mono2 text-[9px] uppercase tracking-[0.18em] text-amber-200/75 whitespace-nowrap">
-                Drag 360°
-              </span>
-            </>
-          ) : (
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-black/70 backdrop-blur-md border border-amber-400/35">
-              {(
-                [
-                  { id: "talking", label: "Talking", icon: MessageSquare },
-                  { id: "idle", label: "Idle", icon: Sparkles },
-                  { id: "salute", label: "Salute", icon: Hand },
-                ] as const
-              ).map((btn) => (
-                <button
-                  key={btn.id}
-                  type="button"
-                  onClick={() => handlePlayAnim(btn.id)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono2 text-[9px] uppercase tracking-wider transition-all ${
-                    activeAnim === btn.id
-                      ? "bg-amber-500 text-stone-950 font-bold"
-                      : "text-amber-200/85 hover:text-amber-200"
-                  }`}
-                >
-                  <btn.icon size={10} /> {btn.label}
-                </button>
-              ))}
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       )}
     </div>
