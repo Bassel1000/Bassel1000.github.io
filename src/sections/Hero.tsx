@@ -1,191 +1,119 @@
-import { motion } from "framer-motion";
-import { ArrowDown, Download, Github, Linkedin, Mail, GraduationCap } from "lucide-react";
-import { links, cv } from "@/data/content";
-import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import { PharaonicTelemetryScene } from "@/components/PharaonicTelemetryScene";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
-import heroImg from "@/assets/hero.webp";
-
-const socials = [
-  { icon: Github, href: links.github, label: "GitHub" },
-  { icon: Linkedin, href: links.linkedin, label: "LinkedIn" },
-  { icon: KaggleIcon, href: links.kaggle, label: "Kaggle" },
-  { icon: CredlyIcon, href: links.credly, label: "Credly" },
-  { icon: UpworkIcon, href: links.upwork, label: "Upwork" },
-  { icon: Mail, href: "mailto:basselashraftmd@gmail.com", label: "Email" },
-];
 
 export function Hero() {
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
+
+  const rotateY = useTransform(smoothX, [0, 1], [-10, 10]);
+  const rotateX = useTransform(smoothY, [0, 1], [8, -8]);
+  const shiftX = useTransform(smoothX, [0, 1], [-14, 14]);
+  const shiftY = useTransform(smoothY, [0, 1], [-10, 10]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width);
+    mouseY.set((e.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+  };
+
   return (
     <section
       id="top"
-      className="relative min-h-screen flex items-center overflow-hidden bg-grid"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#07080c] text-stone-50"
     >
-      {/* Real-Time Interactive 3D WebGL Pharaonic Telemetry Core */}
+      {/* Interactive 3D WebGL Pharaonic Telemetry Backdrop */}
       <PharaonicTelemetryScene />
 
-      {/* Subtle atmospheric depth vignette so text stays crisp over 3D */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f6f1e7]/55 via-transparent to-[#f6f1e7] dark:from-[#07080c]/60 dark:via-transparent dark:to-[#07080c]" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-[#f6f1e7]/90 via-[#f6f1e7]/55 to-transparent dark:from-[#07080c]/90 dark:via-[#07080c]/55 dark:to-transparent" />
+      {/* Radial vignette so the 3D Pharaonic Avatar & monumental name own the stage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,168,67,0.12)_0%,rgba(7,8,12,0.55)_52%,rgba(7,8,12,0.96)_100%)]"
+      />
 
-      <div className="relative z-10 mx-auto max-w-6xl w-full px-5 sm:px-8 pt-28 pb-20 grid lg:grid-cols-[1.18fr_0.82fr] gap-12 lg:gap-14 items-center">
+      {/* Minimalist Centerpiece Stage: 3D Pharaonic Bassel + Monumental Name */}
+      <div className="relative z-10 mx-auto max-w-5xl w-full px-5 pt-20 pb-16 flex flex-col items-center text-center">
+        {/* Floating 3D Pharaonic Character Showcase */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
+          initial={{ opacity: 0, scale: 0.9, y: 24 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="relative [perspective:1200px]"
         >
-          {/* Telemetry Status Strip */}
-          <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-amber-600/35 dark:border-amber-400/35 bg-[#fcf9f2]/85 dark:bg-[#0d1018]/80 backdrop-blur-md text-xs font-mono2 tracking-wider mb-6 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-amber-800 dark:text-amber-300 font-semibold uppercase">
-              SYS ONLINE · AVAILABLE FOR WORK
-            </span>
-          </div>
+          {/* Warm Golden Aura Behind Avatar */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-amber-500/35 via-yellow-300/20 to-orange-500/30 blur-3xl animate-pulse"
+          />
 
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-stone-900 dark:text-stone-50 leading-[1.02]">
-            Bassel
-            <br />
-            <span className="text-gradient">Elbahnasy</span>
-          </h1>
-
-          <p className="mt-5 font-mono2 text-xs sm:text-sm uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400 font-semibold">
-            Computer Engineer // Data Science · Robotics · Cybersecurity
-          </p>
-
-          <p className="mt-4 max-w-xl text-stone-700 dark:text-stone-300 leading-relaxed text-base">
-            Computer Engineering student at King Salman International University, Class of 2026.
-            I architect systems that turn raw signals into autonomous action — from FPGA post-quantum
-            accelerators and Azure ML pipelines to{" "}
-            <a
-              href="#phoenix"
-              className="text-amber-700 dark:text-amber-300 hover:text-orange-600 dark:hover:text-amber-200 underline decoration-amber-500/50 underline-offset-4 transition-colors font-semibold"
-            >
-              Phoenix
-            </a>
-            , an autonomous fire-fighting robot.
-          </p>
-
-          {/* Action CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#projects"
-              className="rounded-xl px-6 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/25"
-            >
-              Explore Systems
-            </a>
-            <a
-              href={cv.href}
-              download={cv.fileName}
-              className="rounded-xl px-5 py-3 border border-amber-600/45 dark:border-amber-400/40 text-amber-800 dark:text-amber-200 font-semibold text-sm hover:bg-amber-500/10 transition-colors bg-[#fcf9f2]/75 dark:bg-[#0e1119]/75 backdrop-blur-md inline-flex items-center gap-2"
-            >
-              <Download size={15} />
-              {cv.label}
-            </a>
-            <a
-              href={links.upwork}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl px-5 py-3 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 font-semibold text-sm hover:border-amber-500/60 hover:text-amber-700 dark:hover:text-amber-300 transition-colors bg-[#fcf9f2]/70 dark:bg-[#0e1119]/70 backdrop-blur-md"
-            >
-              Hire on Upwork
-            </a>
-          </div>
-
-          {/* Social Rail */}
-          <div className="mt-6 flex items-center gap-1.5">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
-                className="p-2.5 rounded-lg border border-transparent hover:border-amber-500/35 text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-500/10 transition-all"
-              >
-                <s.icon size={18} />
-              </a>
-            ))}
-          </div>
-
-          {/* Telemetry Metrics Strip */}
-          <div className="mt-10 pt-6 border-t border-amber-600/20 dark:border-amber-400/15 grid grid-cols-2 sm:grid-cols-4 gap-5">
-            {[
-              { v: "3.513", l: "GPA / 4.0" },
-              { v: "58", l: "Verified Exhibits" },
-              { v: "18+", l: "Public Systems" },
-              { v: "3+ Yrs", l: "AI Data Work" },
-            ].map((s) => (
-              <div key={s.l}>
-                <div className="font-pharaoh text-2xl font-bold text-stone-900 dark:text-amber-100">
-                  {s.v}
-                </div>
-                <div className="font-mono2 text-[10px] text-stone-500 dark:text-stone-400 mt-0.5 tracking-widest uppercase">
-                  {s.l}
-                </div>
-              </div>
-            ))}
-          </div>
+          <motion.div
+            style={{
+              rotateX,
+              rotateY,
+              x: shiftX,
+              y: shiftY,
+              transformStyle: "preserve-3d",
+            }}
+            className="relative w-[270px] sm:w-[320px] md:w-[355px] aspect-[3/4] flex items-center justify-center"
+          >
+            <img
+              src="/bassel-pharaoh-3d.webp"
+              alt="Bassel Elbahnasy — 3D Pharaonic Portrait"
+              className="w-full h-full object-contain select-none drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 74% 78% at 50% 46%, black 58%, transparent 98%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 74% 78% at 50% 46%, black 58%, transparent 98%)",
+              }}
+            />
+          </motion.div>
         </motion.div>
 
-        {/* 3D Tilt Telemetry Cartouche Portrait */}
+        {/* Monumental Engraved Name */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.15, ease: "easeOut" }}
-          className="relative hidden lg:block"
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
+          className="-mt-6 sm:-mt-8 relative z-20"
         >
-          <Tilt3DCard maxTilt={9} className="rounded-2xl">
-            <div className="relative p-2.5 card-dark rounded-2xl border border-amber-500/35 shadow-2xl">
-              {/* Top telemetry header */}
-              <div className="flex items-center justify-between px-2 pb-2 font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-amber-300/75">
-                <span>ID // BASSEL-01</span>
-                <span className="flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse" />
-                  GIZA · EGYPT
-                </span>
-              </div>
+          <h1 className="font-pharaoh text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold tracking-[0.14em] uppercase leading-none">
+            <span className="bg-gradient-to-b from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent drop-shadow-[0_6px_28px_rgba(212,168,67,0.38)]">
+              Bassel Elbahnasy
+            </span>
+          </h1>
 
-              {/* Portrait Frame */}
-              <div className="relative rounded-xl overflow-hidden border border-amber-500/25">
-                <img
-                  src={heroImg}
-                  alt="Bassel Elbahnasy"
-                  className="w-full h-[470px] object-cover object-top"
-                />
-                {/* Subtle animated telemetry scanline */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 h-20 bg-gradient-to-b from-transparent via-amber-400/15 to-transparent animate-scanline"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07080c]/85 via-transparent to-transparent" />
-
-                {/* Floating HUD footer card */}
-                <div className="absolute bottom-4 left-4 right-4 bg-[#fcf9f2]/95 dark:bg-[#090c14]/90 backdrop-blur-md border border-amber-500/35 rounded-xl px-4 py-3 flex items-center justify-between shadow-lg">
-                  <div>
-                    <div className="text-xs font-mono2 uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                      King Salman International Univ.
-                    </div>
-                    <div className="text-sm font-display font-semibold text-stone-900 dark:text-stone-100">
-                      B.Sc. Computer Engineering · 2026
-                    </div>
-                  </div>
-                  <GraduationCap size={21} className="text-amber-600 dark:text-amber-400 shrink-0" />
-                </div>
-              </div>
-            </div>
-          </Tilt3DCard>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-amber-400/70" />
+            <span className="font-mono2 text-[11px] sm:text-xs uppercase tracking-[0.32em] text-amber-200/80">
+              Computer Engineer
+            </span>
+            <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-amber-400/70" />
+          </div>
         </motion.div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll-to-Reveal Cue */}
       <motion.a
         href="#about"
-        aria-label="Scroll down"
-        className="relative z-10 absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-stone-500 dark:text-amber-400/70 hover:text-amber-600 dark:hover:text-amber-300 transition-colors"
-        animate={{ y: [0, 7, 0] }}
+        aria-label="Scroll to reveal portfolio"
+        className="relative z-20 absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-amber-300/75 hover:text-amber-200 transition-colors"
+        animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 2.2 }}
       >
-        <span className="font-mono2 text-[9px] uppercase tracking-[0.25em]">Scroll</span>
+        <span className="font-mono2 text-[10px] uppercase tracking-[0.28em]">
+          Scroll to reveal
+        </span>
         <ArrowDown size={16} />
       </motion.a>
     </section>

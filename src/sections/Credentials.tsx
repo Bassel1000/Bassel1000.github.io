@@ -113,132 +113,113 @@ export function Credentials() {
   };
 
   return (
-    <section id="credentials" className="relative py-24 sm:py-32">
-      {/* Subtle overhead museum ambient lighting */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[64rem] h-[22rem] bg-gradient-to-b from-amber-500/10 via-amber-400/5 to-transparent blur-3xl" />
+    <section id="credentials" className="relative">
+      {/* ============================================================
+          FULL-BLEED 3D ANCIENT EGYPTIAN TEMPLE MUSEUM PORTAL
+         ============================================================ */}
+      {viewMode === "3d" && (
+        <EgyptianMuseum3D
+          onInspect={setInspected}
+          onSwitchToCatalog={() => setViewMode("catalog")}
+        />
+      )}
 
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Museum Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
-        >
-          <div className="max-w-2xl">
-            <p className="font-mono2 text-xs sm:text-sm text-amber-700 dark:text-amber-400 tracking-[0.2em] uppercase mb-3">
-              05 // Hall of Records · Credentials Museum
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
-              The <span className="text-gradient">Credentials Museum</span>
-            </h2>
-            <p className="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed">
-              Every degree, internship, competition medal, and technical certification curated as an
-              interactive exhibit — paired directly with the verified skills behind it. Click any
-              artifact to inspect it up close, or click any skill to filter matching credentials.
-            </p>
-          </div>
+      {/* ============================================================
+          CATALOG & SKILL INDEX VIEW (Padded Container)
+         ============================================================ */}
+      {viewMode === "catalog" && (
+        <div className="relative py-24 sm:py-32">
+          <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[64rem] h-[22rem] bg-gradient-to-b from-amber-500/10 via-amber-400/5 to-transparent blur-3xl" />
 
-          <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <div className="card-dark rounded-xl px-4 py-2.5 flex items-center gap-4 font-mono2 text-xs">
-              <div>
-                <div className="font-pharaoh text-lg font-bold text-amber-700 dark:text-amber-300 leading-none">
-                  {allExhibitsForLightbox.length}
+          <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+            {/* Museum Header */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6 }}
+              className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+            >
+              <div className="max-w-2xl">
+                <p className="font-mono2 text-xs sm:text-sm text-amber-700 dark:text-amber-400 tracking-[0.2em] uppercase mb-3">
+                  05 // Hall of Records · Credentials Museum
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
+                  The <span className="text-gradient">Credentials Museum</span>
+                </h2>
+                <p className="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed">
+                  Every degree, internship, competition medal, and technical certification curated as an
+                  interactive exhibit — paired directly with the verified skills behind it. Click any
+                  artifact to inspect it up close, or click any skill to filter matching credentials.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 shrink-0">
+                <div className="card-dark rounded-xl px-4 py-2.5 flex items-center gap-4 font-mono2 text-xs">
+                  <div>
+                    <div className="font-pharaoh text-lg font-bold text-amber-700 dark:text-amber-300 leading-none">
+                      {allExhibitsForLightbox.length}
+                    </div>
+                    <div className="text-[10px] uppercase tracking-wider text-stone-500 mt-1">
+                      Exhibits
+                    </div>
+                  </div>
+                  <div className="w-px h-7 bg-amber-500/25" />
+                  <div>
+                    <div className="font-pharaoh text-lg font-bold text-amber-700 dark:text-amber-300 leading-none">
+                      {totalUniqueSkills}+
+                    </div>
+                    <div className="text-[10px] uppercase tracking-wider text-stone-500 mt-1">
+                      Verified Skills
+                    </div>
+                  </div>
                 </div>
-                <div className="text-[10px] uppercase tracking-wider text-stone-500 mt-1">
-                  Exhibits
+
+                <div className="flex items-center gap-3">
+                  <a
+                    href={links.credly}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono2 text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400 hover:text-orange-600 dark:hover:text-amber-300 transition-colors"
+                  >
+                    <CredlyIcon size={15} />
+                    <span>Credly</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                  <a
+                    href={links.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono2 text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400 hover:text-orange-600 dark:hover:text-amber-300 transition-colors"
+                  >
+                    <Linkedin size={15} />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight size={14} />
+                  </a>
                 </div>
               </div>
-              <div className="w-px h-7 bg-amber-500/25" />
-              <div>
-                <div className="font-pharaoh text-lg font-bold text-amber-700 dark:text-amber-300 leading-none">
-                  {totalUniqueSkills}+
-                </div>
-                <div className="text-[10px] uppercase tracking-wider text-stone-500 mt-1">
-                  Verified Skills
-                </div>
+            </motion.div>
+
+            {/* Switch back to 3D Temple Portal */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex p-1 rounded-xl card-dark border border-amber-500/30">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("3d")}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono2 text-xs uppercase tracking-wider text-stone-600 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-300 transition-all"
+                >
+                  <Compass size={14} /> 3D Temple Portal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("catalog")}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono2 text-xs uppercase tracking-wider bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-bold shadow transition-all"
+                >
+                  <LayoutGrid size={14} /> Catalog & Skill Filter
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <a
-                href={links.credly}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono2 text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400 hover:text-orange-600 dark:hover:text-amber-300 transition-colors"
-              >
-                <CredlyIcon size={15} />
-                <span>Credly</span>
-                <ArrowUpRight size={14} />
-              </a>
-              <a
-                href={links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono2 text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400 hover:text-orange-600 dark:hover:text-amber-300 transition-colors"
-              >
-                <Linkedin size={15} />
-                <span>LinkedIn</span>
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Museum Mode Switcher: 3D Egyptian Temple Walk vs Catalog Grid */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex p-1 rounded-xl card-dark border border-amber-500/30">
-            <button
-              type="button"
-              onClick={() => setViewMode("3d")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono2 text-xs uppercase tracking-wider transition-all ${
-                viewMode === "3d"
-                  ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-bold shadow"
-                  : "text-stone-600 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-300"
-              }`}
-            >
-              <Compass size={14} /> 3D Temple Walk
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("catalog")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono2 text-xs uppercase tracking-wider transition-all ${
-                viewMode === "catalog"
-                  ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-bold shadow"
-                  : "text-stone-600 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-300"
-              }`}
-            >
-              <LayoutGrid size={14} /> Catalog & Skill Filter
-            </button>
-          </div>
-
-          <span className="font-mono2 text-[11px] text-stone-500 dark:text-stone-400">
-            {viewMode === "3d"
-              ? "Walk the Ancient Egyptian temple hall · Click any wall frame to inspect"
-              : "Search exhibits or click any skill badge to cross-reference credentials"}
-          </span>
-        </div>
-
-        {/* ============================================================
-            3D ANCIENT EGYPTIAN TEMPLE MUSEUM ENVIRONMENT
-           ============================================================ */}
-        {viewMode === "3d" && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mt-6"
-          >
-            <EgyptianMuseum3D onInspect={setInspected} />
-          </motion.div>
-        )}
-
-        {/* ============================================================
-            CATALOG VIEW: MONUMENTAL PEDESTAL + WING GALLERY GRID
-           ============================================================ */}
-        {viewMode === "catalog" && (
-          <>
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -572,9 +553,9 @@ export function Credentials() {
             </button>
           </div>
         )}
-          </>
-        )}
-      </div>
+          </div>
+        </div>
+      )}
 
       {/* ============================================================
           FULL-SCREEN MUSEUM INSPECTION LIGHTBOX

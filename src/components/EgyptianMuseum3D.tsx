@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import {
+  ArrowDown,
+  ArrowLeft,
   Compass,
+  DoorOpen,
+  LayoutGrid,
   Maximize2,
   Minimize2,
   Move,
@@ -17,10 +21,11 @@ import {
 
 interface EgyptianMuseum3DProps {
   onInspect: (exhibit: MuseumExhibit) => void;
+  onSwitchToCatalog: () => void;
 }
 
 const WING_Z_STOPS: { id: string; label: string; z: number }[] = [
-  { id: "university", label: "KSIU Altar", z: 10.2 },
+  { id: "university", label: "KSIU Altar", z: 10.4 },
   { id: "internships", label: "Internships", z: -3.5 },
   { id: "competitions-honors", label: "Competitions", z: -13.5 },
   { id: "ai-data", label: "AI & Data", z: -26.0 },
@@ -29,31 +34,41 @@ const WING_Z_STOPS: { id: string; label: string; z: number }[] = [
   { id: "cloud-engineering", label: "Cloud & Fabric", z: -96.5 },
 ];
 
-// Generate procedural sandstone / hieroglyphic frieze texture on an offscreen canvas
+// Rich carved Egyptian hieroglyphic frieze with gold + lapis lazuli bands
 function createHieroglyphFriezeTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
-  canvas.height = 160;
+  canvas.height = 180;
   const ctx = canvas.getContext("2d")!;
 
-  ctx.fillStyle = "#1a1510";
+  ctx.fillStyle = "#5c442a";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Top & bottom gold trim bands
-  ctx.fillStyle = "#d4a843";
-  ctx.fillRect(0, 6, canvas.width, 5);
-  ctx.fillRect(0, canvas.height - 11, canvas.width, 5);
+  // Lapis lazuli royal blue & gold top/bottom borders
+  ctx.fillStyle = "#16365c";
+  ctx.fillRect(0, 0, canvas.width, 22);
+  ctx.fillRect(0, canvas.height - 22, canvas.width, 22);
 
-  ctx.fillStyle = "rgba(212, 168, 67, 0.25)";
-  ctx.fillRect(0, 18, canvas.width, 2);
-  ctx.fillRect(0, canvas.height - 20, canvas.width, 2);
+  ctx.fillStyle = "#f2c96b";
+  ctx.fillRect(0, 22, canvas.width, 6);
+  ctx.fillRect(0, canvas.height - 28, canvas.width, 6);
 
-  // Subtle carved hieroglyphs
-  const glyphs = "𓇳  𓋹  𓁹  𓆣  𓊽  𓆃  𓏛  𓍯  𓊹  𓌃  𓇳  𓋹  𓁹  𓆣";
-  ctx.font = "46px 'Segoe UI Historic', 'Noto Sans Egyptian Hieroglyphs', serif";
-  ctx.fillStyle = "rgba(212, 168, 67, 0.52)";
+  // Subtle carved block lines
+  ctx.strokeStyle = "rgba(42, 27, 14, 0.35)";
+  ctx.lineWidth = 2;
+  for (let x = 0; x < canvas.width; x += 128) {
+    ctx.beginPath();
+    ctx.moveTo(x, 28);
+    ctx.lineTo(x, canvas.height - 28);
+    ctx.stroke();
+  }
+
+  // Carved glowing gold hieroglyphs
+  const glyphs = "𓇳   𓋹   𓁹   𓆣   𓊽   𓆃   𓏛   𓍯   𓊹   𓌃   𓇳   𓋹";
+  ctx.font = "54px 'Segoe UI Historic', 'Noto Sans Egyptian Hieroglyphs', serif";
+  ctx.fillStyle = "#f4cd74";
   ctx.textBaseline = "middle";
-  ctx.fillText(glyphs, 24, canvas.height / 2 + 2);
+  ctx.fillText(glyphs, 28, canvas.height / 2 + 2);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
@@ -63,20 +78,29 @@ function createHieroglyphFriezeTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-// Generate polished obsidian & gold inlaid temple floor texture
+// Warm travertine limestone & gold-inlaid temple floor
 function createTempleFloorTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 512;
   const ctx = canvas.getContext("2d")!;
 
-  ctx.fillStyle = "#0e0c0a";
+  ctx.fillStyle = "#4b3926";
   ctx.fillRect(0, 0, 512, 512);
 
-  // Subtle sandstone/basalt tiles
-  ctx.strokeStyle = "rgba(212, 168, 67, 0.16)";
-  ctx.lineWidth = 2;
+  // Subtle warm stone tile variations
   const step = 128;
+  for (let x = 0; x < 512; x += step) {
+    for (let y = 0; y < 512; y += step) {
+      const shade = ((x + y) / step) % 2 === 0 ? "#57432d" : "#493724";
+      ctx.fillStyle = shade;
+      ctx.fillRect(x + 2, y + 2, step - 4, step - 4);
+    }
+  }
+
+  // Gold grout lines
+  ctx.strokeStyle = "rgba(235, 190, 92, 0.35)";
+  ctx.lineWidth = 2;
   for (let x = 0; x <= 512; x += step) {
     ctx.beginPath();
     ctx.moveTo(x, 0);
@@ -90,15 +114,15 @@ function createTempleFloorTexture(): THREE.CanvasTexture {
     ctx.stroke();
   }
 
-  // Subtle gold diamonds at tile intersections
-  ctx.fillStyle = "rgba(212, 168, 67, 0.35)";
+  // Gold diamond inlays at corners
+  ctx.fillStyle = "#e6b852";
   for (let x = 0; x <= 512; x += step) {
     for (let y = 0; y <= 512; y += step) {
       ctx.beginPath();
-      ctx.moveTo(x, y - 6);
-      ctx.lineTo(x + 6, y);
-      ctx.lineTo(x, y + 6);
-      ctx.lineTo(x - 6, y);
+      ctx.moveTo(x, y - 7);
+      ctx.lineTo(x + 7, y);
+      ctx.lineTo(x, y + 7);
+      ctx.lineTo(x - 7, y);
       ctx.closePath();
       ctx.fill();
     }
@@ -112,7 +136,7 @@ function createTempleFloorTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-// Generate warm sandstone temple wall texture
+// Warm golden-ochre sandstone temple wall with masonry seams & wainscoting
 function createSandstoneWallTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
@@ -120,14 +144,15 @@ function createSandstoneWallTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d")!;
 
   const grad = ctx.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0, "#1c1610");
-  grad.addColorStop(0.5, "#261d14");
-  grad.addColorStop(1, "#14100b");
+  grad.addColorStop(0, "#7c5f3d");
+  grad.addColorStop(0.55, "#8e6e48");
+  grad.addColorStop(0.84, "#6b5032");
+  grad.addColorStop(1, "#4a3621");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
 
-  // Stone block mortar seams
-  ctx.strokeStyle = "rgba(212, 168, 67, 0.08)";
+  // Carved stone masonry joints
+  ctx.strokeStyle = "rgba(48, 32, 16, 0.35)";
   ctx.lineWidth = 2;
   for (let y = 0; y < 512; y += 64) {
     ctx.beginPath();
@@ -143,30 +168,53 @@ function createSandstoneWallTexture(): THREE.CanvasTexture {
     }
   }
 
+  // Lower gold dado molding band
+  ctx.fillStyle = "#e0b354";
+  ctx.fillRect(0, 412, 512, 7);
+
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
   tex.repeat.set(22, 1);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
-export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
+export function EgyptianMuseum3D({
+  onInspect,
+  onSwitchToCatalog,
+}: EgyptianMuseum3DProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
   const onInspectRef = useRef(onInspect);
   onInspectRef.current = onInspect;
 
+  const [isEntered, setIsEntered] = useState(false);
+  const isEnteredRef = useRef(isEntered);
+  isEnteredRef.current = isEntered;
+
   const [hoveredExhibit, setHoveredExhibit] = useState<MuseumExhibit | null>(null);
   const [activeStop, setActiveStop] = useState("university");
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Camera navigation target ref so UI buttons can smoothly glide the camera
   const navTargetRef = useRef<{ z: number; yaw: number; pitch: number } | null>(null);
 
   const teleportTo = (id: string, z: number) => {
     setActiveStop(id);
     navTargetRef.current = { z, yaw: 0, pitch: -0.04 };
+  };
+
+  const enterMuseum = () => {
+    setIsEntered(true);
+    setHoveredExhibit(null);
+  };
+
+  const exitMuseum = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    setIsEntered(false);
+    setHoveredExhibit(null);
   };
 
   const toggleFullscreen = () => {
@@ -179,25 +227,48 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     }
   };
 
+  // Lock page scroll while inside immersive entered mode
+  useEffect(() => {
+    if (!isEntered) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.fullscreenElement) {
+        setIsEntered(false);
+      }
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, [isEntered]);
+
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", onFsChange);
     return () => document.removeEventListener("fullscreenchange", onFsChange);
   }, []);
 
+  // Trigger resize when toggling between inline portal and full-viewport entered mode
+  useEffect(() => {
+    const t = setTimeout(() => window.dispatchEvent(new Event("resize")), 40);
+    return () => clearTimeout(t);
+  }, [isEntered]);
+
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 960;
-    const height = container.clientHeight || 560;
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || 640;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x090705);
-    scene.fog = new THREE.FogExp2(0x0a0806, 0.024);
+    scene.background = new THREE.Color(0x21180f);
+    scene.fog = new THREE.FogExp2(0x231910, 0.0115);
 
-    const camera = new THREE.PerspectiveCamera(56, width / height, 0.1, 160);
-    camera.position.set(0, 2.15, 10.2);
+    const camera = new THREE.PerspectiveCamera(56, width / height, 0.1, 180);
+    camera.position.set(0, 2.25, 10.4);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -206,32 +277,43 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.28;
     container.appendChild(renderer.domElement);
 
-    // === LIGHTING ===
-    const ambient = new THREE.AmbientLight(0xffefd5, 0.62);
+    // === BRIGHT, WARM GOLDEN MUSEUM LIGHTING ===
+    const ambient = new THREE.AmbientLight(0xffe8c2, 1.38);
     scene.add(ambient);
 
-    const hemi = new THREE.HemisphereLight(0xfde68a, 0x1c140d, 0.55);
+    const hemi = new THREE.HemisphereLight(0xfff3d1, 0x5c3e1e, 1.12);
     scene.add(hemi);
 
-    // Camera-attached warm museum lantern so every exhibit ahead is richly illuminated
-    const lantern = new THREE.PointLight(0xffd27d, 4.2, 26, 1.3);
-    lantern.position.set(0, 2.8, 10.2);
+    const sunDir = new THREE.DirectionalLight(0xffe0a3, 1.15);
+    sunDir.position.set(4, 14, 12);
+    scene.add(sunDir);
+
+    // Camera-attached warm museum fill lantern
+    const lantern = new THREE.PointLight(0xffe09e, 3.8, 36, 1.1);
+    lantern.position.set(0, 3.4, 10.4);
     scene.add(lantern);
 
+    // Distributed overhead golden temple lights down the entire hall
+    [6, -16, -40, -64, -88, -112].forEach((lz) => {
+      const hallLight = new THREE.PointLight(0xffcc70, 3.2, 34, 1.2);
+      hallLight.position.set(0, 6.2, lz);
+      scene.add(hallLight);
+    });
+
     // Dedicated golden spotlight on the KSIU Entrance Altar
-    const altarLight = new THREE.SpotLight(0xfbbf24, 10, 22, Math.PI / 5, 0.5, 1);
-    altarLight.position.set(0, 7.2, 7.2);
-    altarLight.target.position.set(0, 1.8, 5.2);
+    const altarLight = new THREE.SpotLight(0xfde68a, 12, 24, Math.PI / 4.5, 0.45, 1);
+    altarLight.position.set(0, 7.4, 7.6);
+    altarLight.target.position.set(0, 2.2, 5.2);
     scene.add(altarLight);
     scene.add(altarLight.target);
 
     // === HALL DIMENSIONS ===
-    const HALL_W = 13.6;
-    const HALL_H = 7.4;
-    const HALL_START_Z = 14;
+    const HALL_W = 14.2;
+    const HALL_H = 7.8;
+    const HALL_START_Z = 15;
     const HALL_END_Z = -132;
     const HALL_LEN = HALL_START_Z - HALL_END_Z;
     const HALL_CENTER_Z = (HALL_START_Z + HALL_END_Z) / 2;
@@ -245,57 +327,75 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
       new THREE.PlaneGeometry(HALL_W, HALL_LEN),
       new THREE.MeshStandardMaterial({
         map: floorTex,
-        roughness: 0.42,
-        metalness: 0.35,
+        roughness: 0.46,
+        metalness: 0.22,
       })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, 0, HALL_CENTER_Z);
     scene.add(floor);
 
-    // Golden Carpet Runner down the center
+    // Royal Crimson & Gold Center Runner
     const runner = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.6, HALL_LEN - 4),
+      new THREE.PlaneGeometry(2.7, HALL_LEN - 4),
       new THREE.MeshStandardMaterial({
-        color: 0x24170c,
-        roughness: 0.8,
-        metalness: 0.15,
+        color: 0x4a1914,
+        roughness: 0.82,
+        metalness: 0.1,
       })
     );
     runner.rotation.x = -Math.PI / 2;
-    runner.position.set(0, 0.006, HALL_CENTER_Z);
+    runner.position.set(0, 0.008, HALL_CENTER_Z);
     scene.add(runner);
 
-    // Runner gold trim strips
-    const trimMat = new THREE.MeshStandardMaterial({
-      color: 0xd4a843,
-      metalness: 0.85,
-      roughness: 0.25,
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xe5b84b,
+      metalness: 0.82,
+      roughness: 0.24,
     });
-    [-1.34, 1.34].forEach((x) => {
-      const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.08, HALL_LEN - 4), trimMat);
+    const lapisMat = new THREE.MeshStandardMaterial({
+      color: 0x173d6b,
+      metalness: 0.35,
+      roughness: 0.45,
+    });
+
+    [-1.4, 1.4].forEach((x) => {
+      const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.1, HALL_LEN - 4), goldMat);
       strip.rotation.x = -Math.PI / 2;
-      strip.position.set(x, 0.008, HALL_CENTER_Z);
+      strip.position.set(x, 0.01, HALL_CENTER_Z);
       scene.add(strip);
     });
 
-    // Ceiling (Deep Starry Temple Vault)
+    // Warm Coffered Ceiling with Glowing Golden Skylight Strip
     const ceiling = new THREE.Mesh(
       new THREE.PlaneGeometry(HALL_W, HALL_LEN),
       new THREE.MeshStandardMaterial({
-        color: 0x0b0908,
-        roughness: 0.9,
+        color: 0x3b2a19,
+        roughness: 0.85,
       })
     );
     ceiling.rotation.x = Math.PI / 2;
     ceiling.position.set(0, HALL_H, HALL_CENTER_Z);
     scene.add(ceiling);
 
-    // Left & Right Sandstone Walls
+    // Luminous Clerestory Skylight Runner along the ceiling center
+    const skylight = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.2, HALL_LEN - 6),
+      new THREE.MeshBasicMaterial({
+        color: 0xffe9b3,
+        transparent: true,
+        opacity: 0.32,
+      })
+    );
+    skylight.rotation.x = Math.PI / 2;
+    skylight.position.set(0, HALL_H - 0.02, HALL_CENTER_Z);
+    scene.add(skylight);
+
+    // Left & Right Warm Sandstone Walls
     const wallMat = new THREE.MeshStandardMaterial({
       map: wallTex,
-      roughness: 0.88,
-      metalness: 0.08,
+      roughness: 0.82,
+      metalness: 0.06,
     });
     const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(HALL_LEN, HALL_H), wallMat);
     leftWall.rotation.y = Math.PI / 2;
@@ -307,92 +407,112 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     rightWall.position.set(HALL_W / 2, HALL_H / 2, HALL_CENTER_Z);
     scene.add(rightWall);
 
-    // Hieroglyphic Frieze Bands along upper walls
+    // Carved Hieroglyphic Frieze Bands along upper walls
     const friezeMat = new THREE.MeshStandardMaterial({
       map: friezeTex,
-      roughness: 0.65,
-      metalness: 0.25,
+      roughness: 0.6,
+      metalness: 0.2,
     });
-    const leftFrieze = new THREE.Mesh(new THREE.PlaneGeometry(HALL_LEN, 1.05), friezeMat);
+    const leftFrieze = new THREE.Mesh(new THREE.PlaneGeometry(HALL_LEN, 1.15), friezeMat);
     leftFrieze.rotation.y = Math.PI / 2;
-    leftFrieze.position.set(-HALL_W / 2 + 0.02, HALL_H - 0.85, HALL_CENTER_Z);
+    leftFrieze.position.set(-HALL_W / 2 + 0.03, HALL_H - 0.9, HALL_CENTER_Z);
     scene.add(leftFrieze);
 
-    const rightFrieze = new THREE.Mesh(new THREE.PlaneGeometry(HALL_LEN, 1.05), friezeMat);
+    const rightFrieze = new THREE.Mesh(new THREE.PlaneGeometry(HALL_LEN, 1.15), friezeMat);
     rightFrieze.rotation.y = -Math.PI / 2;
-    rightFrieze.position.set(HALL_W / 2 - 0.02, HALL_H - 0.85, HALL_CENTER_Z);
+    rightFrieze.position.set(HALL_W / 2 - 0.03, HALL_H - 0.9, HALL_CENTER_Z);
     scene.add(rightFrieze);
 
     // Back Sanctuary Wall
     const backWall = new THREE.Mesh(
       new THREE.PlaneGeometry(HALL_W, HALL_H),
-      new THREE.MeshStandardMaterial({ color: 0x16110c, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: 0x5c4328, roughness: 0.8 })
     );
     backWall.position.set(0, HALL_H / 2, HALL_END_Z);
     scene.add(backWall);
 
-    // === EGYPTIAN PAPYRUS COLUMNS + GOLDEN BRAZIERS ===
-    const colShaftGeo = new THREE.CylinderGeometry(0.36, 0.44, HALL_H - 1.1, 14);
-    const colCapGeo = new THREE.CylinderGeometry(0.68, 0.36, 0.72, 14);
-    const colBaseGeo = new THREE.BoxGeometry(1.15, 0.38, 1.15);
-    const stoneMat = new THREE.MeshStandardMaterial({
-      color: 0x2c2218,
-      roughness: 0.78,
-      metalness: 0.12,
+    // === WARM LIMESTONE PAPYRUS COLUMNS + CEILING ARCHITRAVES + BRAZIERS ===
+    const colShaftGeo = new THREE.CylinderGeometry(0.38, 0.48, HALL_H - 1.15, 16);
+    const colCapGeo = new THREE.CylinderGeometry(0.74, 0.38, 0.78, 16);
+    const colBaseGeo = new THREE.BoxGeometry(1.22, 0.4, 1.22);
+    const beamGeo = new THREE.BoxGeometry(HALL_W - 0.4, 0.45, 0.65);
+
+    const sandstoneColMat = new THREE.MeshStandardMaterial({
+      color: 0xa68256,
+      roughness: 0.72,
+      metalness: 0.08,
     });
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xd4a843,
-      metalness: 0.88,
-      roughness: 0.22,
+    const darkStoneMat = new THREE.MeshStandardMaterial({
+      color: 0x3b2c1d,
+      roughness: 0.65,
+      metalness: 0.18,
     });
     const flameMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
-    const flameCoreMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    const flameCoreMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
 
     const flameMeshes: THREE.Mesh[] = [];
-    const brazierBowlGeo = new THREE.CylinderGeometry(0.28, 0.14, 0.24, 10);
-    const flameGeo = new THREE.ConeGeometry(0.18, 0.45, 7);
+    const brazierBowlGeo = new THREE.CylinderGeometry(0.3, 0.15, 0.26, 10);
+    const flameGeo = new THREE.ConeGeometry(0.2, 0.48, 7);
 
     for (let z = 10; z >= HALL_END_Z + 4; z -= 8.8) {
-      [-4.6, 4.6].forEach((x) => {
+      // Transverse stone ceiling beam with gold sun-disk medallion
+      const beam = new THREE.Mesh(beamGeo, darkStoneMat);
+      beam.position.set(0, HALL_H - 0.25, z);
+      scene.add(beam);
+
+      const sunDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.08, 20), goldMat);
+      sunDisk.rotation.x = Math.PI / 2;
+      sunDisk.position.set(0, HALL_H - 0.25, z + 0.34);
+      scene.add(sunDisk);
+
+      [-4.85, 4.85].forEach((x) => {
         const colGroup = new THREE.Group();
         colGroup.position.set(x, 0, z);
 
-        const base = new THREE.Mesh(colBaseGeo, stoneMat);
-        base.position.y = 0.19;
+        const base = new THREE.Mesh(colBaseGeo, darkStoneMat);
+        base.position.y = 0.2;
         colGroup.add(base);
 
-        const shaft = new THREE.Mesh(colShaftGeo, stoneMat);
-        shaft.position.y = (HALL_H - 1.1) / 2 + 0.35;
+        const shaft = new THREE.Mesh(colShaftGeo, sandstoneColMat);
+        shaft.position.y = (HALL_H - 1.15) / 2 + 0.38;
         colGroup.add(shaft);
 
+        // Lapis & Gold decorative neck bands
+        const lapisBand = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.41, 0.41, 0.24, 16),
+          lapisMat
+        );
+        lapisBand.position.y = HALL_H - 1.35;
+        colGroup.add(lapisBand);
+
         const goldRing = new THREE.Mesh(
-          new THREE.TorusGeometry(0.41, 0.04, 8, 20),
+          new THREE.TorusGeometry(0.43, 0.045, 8, 20),
           goldMat
         );
         goldRing.rotation.x = Math.PI / 2;
-        goldRing.position.y = HALL_H - 1.15;
+        goldRing.position.y = HALL_H - 1.18;
         colGroup.add(goldRing);
 
         const cap = new THREE.Mesh(colCapGeo, goldMat);
-        cap.position.y = HALL_H - 0.55;
+        cap.position.y = HALL_H - 0.56;
         colGroup.add(cap);
 
         // Mounted Torch Brazier facing inward
-        const inward = x < 0 ? 0.62 : -0.62;
+        const inward = x < 0 ? 0.66 : -0.66;
         const bowl = new THREE.Mesh(brazierBowlGeo, goldMat);
-        bowl.position.set(inward, 3.0, 0);
+        bowl.position.set(inward, 3.1, 0);
         colGroup.add(bowl);
 
         const flame = new THREE.Mesh(flameGeo, flameMat);
-        flame.position.set(inward, 3.32, 0);
+        flame.position.set(inward, 3.44, 0);
         colGroup.add(flame);
         flameMeshes.push(flame);
 
         const flameCore = new THREE.Mesh(
-          new THREE.ConeGeometry(0.09, 0.26, 6),
+          new THREE.ConeGeometry(0.1, 0.28, 6),
           flameCoreMat
         );
-        flameCore.position.set(inward, 3.24, 0);
+        flameCore.position.set(inward, 3.35, 0);
         colGroup.add(flameCore);
 
         scene.add(colGroup);
@@ -404,7 +524,6 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     const clickableMeshes: THREE.Mesh[] = [];
     const frameMaterials = new Map<string, THREE.MeshStandardMaterial>();
 
-    // Helper to build a framed museum exhibit
     const createExhibitFrame = (
       exhibit: MuseumExhibit,
       w: number,
@@ -414,23 +533,21 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
       const group = new THREE.Group();
 
       const frameMat = new THREE.MeshStandardMaterial({
-        color: isAltar ? 0xfbbf24 : 0xd4a843,
+        color: isAltar ? 0xfbbf24 : 0xdba93f,
         emissive: 0x000000,
         emissiveIntensity: 0,
-        metalness: 0.86,
+        metalness: 0.84,
         roughness: 0.22,
       });
       frameMaterials.set(exhibit.id, frameMat);
 
-      // Outer gilded frame
-      const outer = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, h + 0.22, 0.12), frameMat);
+      const outer = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, h + 0.24, 0.14), frameMat);
       group.add(outer);
 
-      // Certificate artwork canvas
       const artMat = new THREE.MeshStandardMaterial({
         color: 0xffffff,
-        roughness: 0.45,
-        metalness: 0.05,
+        roughness: 0.42,
+        metalness: 0.04,
       });
 
       loader.load(exhibit.image, (tex) => {
@@ -441,17 +558,17 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
       });
 
       const artPlane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), artMat);
-      artPlane.position.z = 0.068;
+      artPlane.position.z = 0.078;
       artPlane.userData = { exhibit };
       group.add(artPlane);
       clickableMeshes.push(artPlane);
 
-      // Overhead warm gallery light bar
+      // Overhead warm gallery light fixture
       const lamp = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.55, 0.05, 0.14),
-        new THREE.MeshBasicMaterial({ color: 0xfde68a })
+        new THREE.BoxGeometry(w * 0.58, 0.06, 0.16),
+        new THREE.MeshBasicMaterial({ color: 0xfff3c4 })
       );
-      lamp.position.set(0, h / 2 + 0.24, 0.18);
+      lamp.position.set(0, h / 2 + 0.26, 0.18);
       group.add(lamp);
 
       return group;
@@ -461,49 +578,47 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     const altarGroup = new THREE.Group();
     altarGroup.position.set(0, 0, 5.2);
 
-    // Stepped obsidian & gold pedestal
-    const step1 = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.28, 2.2), stoneMat);
+    const step1 = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.28, 2.3), sandstoneColMat);
     step1.position.y = 0.14;
     altarGroup.add(step1);
 
-    const step2 = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.28, 1.65), stoneMat);
+    const step2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.28, 1.7), darkStoneMat);
     step2.position.y = 0.42;
     altarGroup.add(step2);
 
-    const plinth = new THREE.Mesh(
-      new THREE.BoxGeometry(2.4, 0.85, 0.9),
-      new THREE.MeshStandardMaterial({ color: 0x110e0b, roughness: 0.4, metalness: 0.5 })
-    );
-    plinth.position.y = 0.98;
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.88, 0.92), darkStoneMat);
+    plinth.position.y = 1.0;
     altarGroup.add(plinth);
 
-    const plinthTrim = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.06, 0.96), goldMat);
-    plinthTrim.position.y = 1.42;
+    const plinthTrim = new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.07, 0.98), goldMat);
+    plinthTrim.position.y = 1.45;
     altarGroup.add(plinthTrim);
 
-    // Flanking miniature golden obelisks on the altar
-    [-1.65, 1.65].forEach((ox) => {
-      const obShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 1.65, 4), stoneMat);
-      obShaft.position.set(ox, 1.1, 0.15);
+    // Twin Flanking Sandstone & Gold Obelisks
+    [-1.72, 1.72].forEach((ox) => {
+      const obShaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.085, 0.15, 1.75, 4),
+        sandstoneColMat
+      );
+      obShaft.position.set(ox, 1.15, 0.15);
       obShaft.rotation.y = Math.PI / 4;
       altarGroup.add(obShaft);
 
-      const obTip = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 4), goldMat);
-      obTip.position.set(ox, 2.03, 0.15);
+      const obTip = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.24, 4), goldMat);
+      obTip.position.set(ox, 2.14, 0.15);
       obTip.rotation.y = Math.PI / 4;
       altarGroup.add(obTip);
     });
 
-    // KSIU Degree Monumental Frame
-    const ksiuFrame = createExhibitFrame(universityExhibit, 2.55, 1.9, true);
-    ksiuFrame.position.set(0, 2.52, 0.05);
-    ksiuFrame.rotation.x = -0.08;
+    const ksiuFrame = createExhibitFrame(universityExhibit, 2.6, 1.95, true);
+    ksiuFrame.position.set(0, 2.58, 0.05);
+    ksiuFrame.rotation.x = -0.07;
     altarGroup.add(ksiuFrame);
 
     scene.add(altarGroup);
 
     // 2. ALL 57 GALLERY EXHIBITS LINING LEFT & RIGHT TEMPLE WALLS
-    const WALL_X = HALL_W / 2 - 0.16;
+    const WALL_X = HALL_W / 2 - 0.18;
     const START_GALLERY_Z = -2.2;
     const SPACING_Z = 4.35;
 
@@ -512,34 +627,34 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
       const pairIndex = Math.floor(idx / 2);
       const z = START_GALLERY_Z - pairIndex * SPACING_Z;
 
-      const frame = createExhibitFrame(exhibit, 2.65, 1.95, false);
-      frame.position.set(isLeft ? -WALL_X : WALL_X, 2.55, z);
+      const frame = createExhibitFrame(exhibit, 2.7, 1.98, false);
+      frame.position.set(isLeft ? -WALL_X : WALL_X, 2.6, z);
       frame.rotation.y = isLeft ? Math.PI / 2 : -Math.PI / 2;
       scene.add(frame);
     });
 
-    // === FLOATING GOLDEN TEMPLE DUST MOTES ===
-    const moteCount = 340;
+    // === SUNLIT FLOATING GOLDEN DUST MOTES ===
+    const moteCount = 360;
     const motePositions = new Float32Array(moteCount * 3);
     for (let i = 0; i < moteCount; i++) {
       motePositions[i * 3] = (Math.random() - 0.5) * (HALL_W - 1.5);
-      motePositions[i * 3 + 1] = 0.4 + Math.random() * (HALL_H - 1.2);
+      motePositions[i * 3 + 1] = 0.5 + Math.random() * (HALL_H - 1.2);
       motePositions[i * 3 + 2] = HALL_END_Z + Math.random() * HALL_LEN;
     }
     const moteGeo = new THREE.BufferGeometry();
     moteGeo.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
     const moteMat = new THREE.PointsMaterial({
-      color: 0xfbbf24,
-      size: 0.065,
+      color: 0xfde68a,
+      size: 0.068,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.72,
     });
     const motes = new THREE.Points(moteGeo, moteMat);
     scene.add(motes);
 
-    // === INTERACTION: WALK + LOOK + RAYCAST CLICK ===
+    // === INTERACTION: PORTAL SCROLL PARALLAX vs ENTERED WALKTHROUGH ===
     let camX = 0;
-    let camZ = 10.2;
+    let camZ = 10.4;
     let yaw = 0;
     let pitch = -0.04;
     let targetYaw = 0;
@@ -562,6 +677,7 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (!isEnteredRef.current) return;
       isDragging = true;
       dragDistance = 0;
       lastX = e.clientX;
@@ -571,6 +687,7 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (!isEnteredRef.current) return;
       updatePointer(e.clientX, e.clientY);
       if (isDragging) {
         const dx = e.clientX - lastX;
@@ -584,6 +701,7 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      if (!isEnteredRef.current) return;
       if (isDragging && dragDistance < 7) {
         updatePointer(e.clientX, e.clientY);
         raycaster.setFromCamera(pointerNDC, camera);
@@ -595,15 +713,17 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
       isDragging = false;
     };
 
+    // Only capture wheel for walking when the visitor explicitly entered the museum!
     const onWheel = (e: WheelEvent) => {
-      // Allow walking forward/backward with scroll wheel inside canvas
+      if (!isEnteredRef.current) return;
       e.preventDefault();
       navTargetRef.current = null;
-      camZ += e.deltaY * 0.009;
-      camZ = Math.max(HALL_END_Z + 4, Math.min(11.6, camZ));
+      camZ += e.deltaY * 0.01;
+      camZ = Math.max(HALL_END_Z + 4, Math.min(11.8, camZ));
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!isEnteredRef.current) return;
       if (
         document.activeElement?.tagName === "INPUT" ||
         document.activeElement?.tagName === "TEXTAREA"
@@ -627,8 +747,8 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
 
     const onResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 960;
-      const h = container.clientHeight || 560;
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || 640;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -649,103 +769,109 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
-      if (!isVisible) return;
+      if (!isVisible && !isEnteredRef.current) return;
 
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
-      // Keyboard walking
-      const moveSpeed = 7.5 * dt;
-      const turnSpeed = 1.65 * dt;
-      if (keys.has("w") || keys.has("arrowup")) {
-        navTargetRef.current = null;
-        camZ -= Math.cos(yaw) * moveSpeed;
-        camX -= Math.sin(yaw) * moveSpeed;
-      }
-      if (keys.has("s") || keys.has("arrowdown")) {
-        navTargetRef.current = null;
-        camZ += Math.cos(yaw) * moveSpeed;
-        camX += Math.sin(yaw) * moveSpeed;
-      }
-      if (keys.has("a")) {
-        navTargetRef.current = null;
-        camX -= Math.cos(yaw) * moveSpeed * 0.75;
-      }
-      if (keys.has("d")) {
-        navTargetRef.current = null;
-        camX += Math.cos(yaw) * moveSpeed * 0.75;
-      }
-      if (keys.has("arrowleft")) targetYaw += turnSpeed;
-      if (keys.has("arrowright")) targetYaw -= turnSpeed;
-
-      // Smooth teleport glide
-      if (navTargetRef.current) {
-        camZ += (navTargetRef.current.z - camZ) * 0.08;
-        camX += (0 - camX) * 0.08;
-        targetYaw += (navTargetRef.current.yaw - targetYaw) * 0.1;
-        targetPitch += (navTargetRef.current.pitch - targetPitch) * 0.1;
-        if (Math.abs(navTargetRef.current.z - camZ) < 0.08) {
+      if (isEnteredRef.current) {
+        const moveSpeed = 7.8 * dt;
+        const turnSpeed = 1.65 * dt;
+        if (keys.has("w") || keys.has("arrowup")) {
           navTargetRef.current = null;
+          camZ -= Math.cos(yaw) * moveSpeed;
+          camX -= Math.sin(yaw) * moveSpeed;
         }
-      }
+        if (keys.has("s") || keys.has("arrowdown")) {
+          navTargetRef.current = null;
+          camZ += Math.cos(yaw) * moveSpeed;
+          camX += Math.sin(yaw) * moveSpeed;
+        }
+        if (keys.has("a")) {
+          navTargetRef.current = null;
+          camX -= Math.cos(yaw) * moveSpeed * 0.75;
+        }
+        if (keys.has("d")) {
+          navTargetRef.current = null;
+          camX += Math.cos(yaw) * moveSpeed * 0.75;
+        }
+        if (keys.has("arrowleft")) targetYaw += turnSpeed;
+        if (keys.has("arrowright")) targetYaw -= turnSpeed;
 
-      // Gently guide camera around the KSIU entrance altar (z = 5.2) so it never clips
-      camZ = Math.max(HALL_END_Z + 4, Math.min(11.6, camZ));
-      camX = Math.max(-3.6, Math.min(3.6, camX));
-      if (camZ > 2.8 && camZ < 7.6 && Math.abs(camX) < 2.2) {
-        const pushSide = camX >= 0 ? 2.35 : -2.35;
-        // Only sidestep when moving past the altar (z < 7.2)
-        if (camZ < 7.2) {
+        if (navTargetRef.current) {
+          camZ += (navTargetRef.current.z - camZ) * 0.08;
+          camX += (0 - camX) * 0.08;
+          targetYaw += (navTargetRef.current.yaw - targetYaw) * 0.1;
+          targetPitch += (navTargetRef.current.pitch - targetPitch) * 0.1;
+          if (Math.abs(navTargetRef.current.z - camZ) < 0.08) {
+            navTargetRef.current = null;
+          }
+        }
+
+        camZ = Math.max(HALL_END_Z + 4, Math.min(11.8, camZ));
+        camX = Math.max(-3.6, Math.min(3.6, camX));
+        if (camZ > 2.8 && camZ < 7.4 && Math.abs(camX) < 2.2) {
+          const pushSide = camX >= 0 ? 2.4 : -2.4;
           camX += (pushSide - camX) * 0.14;
         }
+
+        yaw += (targetYaw - yaw) * 0.12;
+        pitch += (targetPitch - pitch) * 0.12;
+
+        camera.position.set(camX, 2.25 + Math.sin(elapsed * 1.4) * 0.02, camZ);
+        camera.rotation.order = "YXZ";
+        camera.rotation.y = yaw;
+        camera.rotation.x = pitch;
+
+        // Raycast hover highlight while exploring
+        if (!isDragging) {
+          raycaster.setFromCamera(pointerNDC, camera);
+          const hits = raycaster.intersectObjects(clickableMeshes, false);
+          const hitExhibit = (hits[0]?.object?.userData?.exhibit as MuseumExhibit) || null;
+          const hitId = hitExhibit?.id ?? null;
+
+          if (hitId !== currentHoveredId) {
+            if (currentHoveredId) {
+              const prevMat = frameMaterials.get(currentHoveredId);
+              if (prevMat) {
+                prevMat.emissive.setHex(0x000000);
+                prevMat.emissiveIntensity = 0;
+              }
+            }
+            if (hitId) {
+              const nextMat = frameMaterials.get(hitId);
+              if (nextMat) {
+                nextMat.emissive.setHex(0xf59e0b);
+                nextMat.emissiveIntensity = 0.8;
+              }
+            }
+            currentHoveredId = hitId;
+            dom.style.cursor = hitId ? "pointer" : "grab";
+            setHoveredExhibit(hitExhibit);
+          }
+        }
+      } else {
+        // Living Portal Mode: gentle cinematic scroll-linked preview without hijacking scroll
+        const rect = container.getBoundingClientRect();
+        const progress = Math.max(
+          0,
+          Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height))
+        );
+        const previewZ = 11.4 - progress * 2.2;
+        const swayX = Math.sin(elapsed * 0.35) * 0.55;
+        camera.position.set(swayX, 2.35, previewZ);
+        camera.lookAt(0, 2.35, 3.5);
+        dom.style.cursor = "default";
       }
 
-      yaw += (targetYaw - yaw) * 0.12;
-      pitch += (targetPitch - pitch) * 0.12;
+      lantern.position.set(camera.position.x, 3.4, camera.position.z - 1.5);
 
-      camera.position.set(camX, 2.15 + Math.sin(elapsed * 1.4) * 0.02, camZ);
-      camera.rotation.order = "YXZ";
-      camera.rotation.y = yaw;
-      camera.rotation.x = pitch;
-
-      lantern.position.set(camX, 3.1, camZ - 1.2);
-
-      // Flicker torch flames
       flameMeshes.forEach((f, idx) => {
         const flick = 0.88 + Math.sin(elapsed * 9 + idx * 1.7) * 0.14;
         f.scale.set(1, flick, 1);
       });
 
-      // Drift golden dust motes
       motes.position.y = Math.sin(elapsed * 0.5) * 0.18;
-
-      // Raycast hover highlight
-      if (!isDragging) {
-        raycaster.setFromCamera(pointerNDC, camera);
-        const hits = raycaster.intersectObjects(clickableMeshes, false);
-        const hitExhibit = (hits[0]?.object?.userData?.exhibit as MuseumExhibit) || null;
-        const hitId = hitExhibit?.id ?? null;
-
-        if (hitId !== currentHoveredId) {
-          if (currentHoveredId) {
-            const prevMat = frameMaterials.get(currentHoveredId);
-            if (prevMat) {
-              prevMat.emissive.setHex(0x000000);
-              prevMat.emissiveIntensity = 0;
-            }
-          }
-          if (hitId) {
-            const nextMat = frameMaterials.get(hitId);
-            if (nextMat) {
-              nextMat.emissive.setHex(0xf59e0b);
-              nextMat.emissiveIntensity = 0.75;
-            }
-          }
-          currentHoveredId = hitId;
-          dom.style.cursor = hitId ? "pointer" : "grab";
-          setHoveredExhibit(hitExhibit);
-        }
-      }
 
       renderer.render(scene, camera);
     };
@@ -775,107 +901,178 @@ export function EgyptianMuseum3D({ onInspect }: EgyptianMuseum3DProps) {
   return (
     <div
       ref={wrapperRef}
-      className={`relative rounded-2xl overflow-hidden border border-amber-500/40 bg-[#090705] shadow-2xl ${
-        isFullscreen ? "w-screen h-screen rounded-none" : "w-full"
-      }`}
+      className={
+        isEntered
+          ? "fixed inset-0 z-[70] w-screen h-screen bg-[#1b140c]"
+          : "relative w-full h-[84vh] min-h-[580px] max-h-[820px] overflow-hidden border-y border-amber-500/35 bg-[#1b140c]"
+      }
     >
-      {/* Top Temple HUD Bar */}
-      <div className="absolute top-0 inset-x-0 z-20 px-4 py-3 bg-gradient-to-b from-black/85 via-black/45 to-transparent flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <div className="flex items-center gap-2.5 pointer-events-auto">
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-          <span className="font-mono2 text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold">
-            3D ANCIENT EGYPTIAN HALL OF RECORDS · 58 EXHIBITS
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => teleportTo("university", 10.2)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/70 border border-amber-400/35 text-[11px] font-mono2 text-amber-200 hover:bg-amber-500 hover:text-stone-950 transition-colors"
-            title="Return to KSIU Entrance Altar"
-          >
-            <RotateCcw size={12} /> Reset
-          </button>
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/70 border border-amber-400/35 text-[11px] font-mono2 text-amber-200 hover:bg-amber-500 hover:text-stone-950 transition-colors"
-          >
-            {isFullscreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
-            {isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-          </button>
-        </div>
-      </div>
-
       {/* 3D WebGL Temple Viewport */}
       <div
         ref={mountRef}
-        className={`w-full cursor-grab active:cursor-grabbing ${
-          isFullscreen ? "h-full" : "h-[520px] sm:h-[600px]"
-        }`}
+        className={`w-full h-full ${isEntered ? "cursor-grab active:cursor-grabbing" : ""}`}
       />
 
-      {/* Live Raycasted Exhibit Plaque HUD on Hover */}
-      {hoveredExhibit && (
-        <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-20 max-w-md w-[90%] rounded-xl bg-black/85 backdrop-blur-md border border-amber-400/55 px-4 py-3 shadow-2xl">
-          <div className="flex items-center justify-between gap-2 font-mono2 text-[10px] uppercase tracking-widest text-amber-400">
-            <span>
-              {hoveredExhibit.catalogNo} · {hoveredExhibit.issuer}
-            </span>
-            <span className="inline-flex items-center gap-1 text-cyan-300 shrink-0">
-              <ZoomIn size={11} /> Click to Inspect
-            </span>
+      {/* ============================================================
+          PORTAL OVERLAY (When scrolling the site — choose to Enter or Continue!)
+         ============================================================ */}
+      {!isEntered && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-between py-10 px-5 bg-gradient-to-b from-black/55 via-black/20 to-black/75">
+          <div className="text-center max-w-2xl">
+            <p className="font-mono2 text-xs uppercase tracking-[0.26em] text-amber-300 font-semibold">
+              05 // Hall of Records · 58 Verified Exhibits
+            </p>
+            <h2 className="mt-2 font-pharaoh text-3xl sm:text-5xl font-bold tracking-wide text-stone-50 drop-shadow-lg">
+              The Grand Credentials Museum
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-stone-200/90 max-w-xl mx-auto">
+              Step inside an interactive 3D Ancient Egyptian temple hall showcasing my KSIU
+              Engineering degree, internships, Kaggle medal, and 50+ certifications — or keep
+              scrolling.
+            </p>
           </div>
-          <div className="mt-1 font-display text-sm font-bold text-stone-50">
-            {hoveredExhibit.title}
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1">
-            {hoveredExhibit.skills.slice(0, 5).map((s) => (
-              <span
-                key={s}
-                className="font-mono2 text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/35 text-amber-200"
+
+          <div className="flex flex-col items-center gap-3.5">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={enterMuseum}
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-stone-950 font-display font-bold text-sm sm:text-base tracking-wide hover:brightness-110 transition-all shadow-[0_0_32px_rgba(245,158,11,0.45)]"
               >
-                {s}
-              </span>
-            ))}
+                <DoorOpen size={19} />
+                Enter the 3D Temple Museum
+              </button>
+
+              <button
+                type="button"
+                onClick={onSwitchToCatalog}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-black/65 backdrop-blur-md border border-amber-400/45 text-amber-200 font-mono2 text-xs uppercase tracking-wider font-semibold hover:bg-amber-500/20 transition-colors"
+              >
+                <LayoutGrid size={15} />
+                Browse Catalog & Skills
+              </button>
+            </div>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 font-mono2 text-[11px] uppercase tracking-[0.2em] text-stone-300/85 hover:text-amber-300 transition-colors"
+            >
+              Continue scrolling past museum <ArrowDown size={13} />
+            </a>
           </div>
         </div>
       )}
 
-      {/* Bottom Wing Teleport & Controls Bar */}
-      <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3 bg-gradient-to-t from-black/90 via-black/65 to-transparent space-y-2">
-        {/* Wing Quick-Glide Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
-          {WING_Z_STOPS.map((stop) => (
-            <button
-              key={stop.id}
-              type="button"
-              onClick={() => teleportTo(stop.id, stop.z)}
-              className={`px-2.5 py-1 rounded-lg font-mono2 text-[10px] uppercase tracking-wider transition-all ${
-                activeStop === stop.id
-                  ? "bg-amber-500 text-stone-950 font-bold shadow"
-                  : "bg-black/70 border border-amber-400/30 text-amber-200/90 hover:border-amber-400 hover:text-amber-200"
-              }`}
-            >
-              {stop.label}
-            </button>
-          ))}
-        </div>
+      {/* ============================================================
+          ENTERED IMMERSIVE TEMPLE HUD
+         ============================================================ */}
+      {isEntered && (
+        <>
+          {/* Top Temple HUD Bar */}
+          <div className="absolute top-0 inset-x-0 z-20 px-4 sm:px-6 py-3.5 bg-gradient-to-b from-black/85 via-black/45 to-transparent flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={exitMuseum}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-500 text-stone-950 font-mono2 text-xs uppercase tracking-wider font-bold hover:brightness-110 transition-all shadow"
+              >
+                <ArrowLeft size={14} /> Exit Temple
+              </button>
+              <span className="hidden sm:inline-flex items-center gap-2 font-mono2 text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                HALL OF RECORDS · 58 EXHIBITS
+              </span>
+            </div>
 
-        {/* Controls Legend */}
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono2 text-[10px] text-stone-400">
-          <span className="inline-flex items-center gap-1">
-            <Move size={11} className="text-amber-400" /> Drag to Look Around
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Compass size={11} className="text-amber-400" /> Scroll or W/A/S/D to Walk Hall
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Sparkles size={11} className="text-amber-400" /> Click Any Frame on the Wall to Inspect
-          </span>
-        </div>
-      </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => teleportTo("university", 10.4)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/70 border border-amber-400/35 text-[11px] font-mono2 text-amber-200 hover:bg-amber-500 hover:text-stone-950 transition-colors"
+              >
+                <RotateCcw size={12} /> KSIU Altar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  exitMuseum();
+                  onSwitchToCatalog();
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/70 border border-amber-400/35 text-[11px] font-mono2 text-amber-200 hover:bg-amber-500 hover:text-stone-950 transition-colors"
+              >
+                <LayoutGrid size={12} /> Catalog
+              </button>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/70 border border-amber-400/35 text-[11px] font-mono2 text-amber-200 hover:bg-amber-500 hover:text-stone-950 transition-colors"
+              >
+                {isFullscreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
+                {isFullscreen ? "Windowed" : "Fullscreen"}
+              </button>
+            </div>
+          </div>
+
+          {/* Live Raycasted Exhibit Plaque HUD on Hover */}
+          {hoveredExhibit && (
+            <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-20 max-w-md w-[90%] rounded-xl bg-black/85 backdrop-blur-md border border-amber-400/55 px-4 py-3 shadow-2xl">
+              <div className="flex items-center justify-between gap-2 font-mono2 text-[10px] uppercase tracking-widest text-amber-400">
+                <span>
+                  {hoveredExhibit.catalogNo} · {hoveredExhibit.issuer}
+                </span>
+                <span className="inline-flex items-center gap-1 text-cyan-300 shrink-0">
+                  <ZoomIn size={11} /> Click to Inspect
+                </span>
+              </div>
+              <div className="mt-1 font-display text-sm font-bold text-stone-50">
+                {hoveredExhibit.title}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1">
+                {hoveredExhibit.skills.slice(0, 5).map((s) => (
+                  <span
+                    key={s}
+                    className="font-mono2 text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/35 text-amber-200"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Bottom Wing Teleport & Controls Bar */}
+          <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3.5 bg-gradient-to-t from-black/90 via-black/65 to-transparent space-y-2">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              {WING_Z_STOPS.map((stop) => (
+                <button
+                  key={stop.id}
+                  type="button"
+                  onClick={() => teleportTo(stop.id, stop.z)}
+                  className={`px-2.5 py-1 rounded-lg font-mono2 text-[10px] uppercase tracking-wider transition-all ${
+                    activeStop === stop.id
+                      ? "bg-amber-500 text-stone-950 font-bold shadow"
+                      : "bg-black/70 border border-amber-400/30 text-amber-200/90 hover:border-amber-400 hover:text-amber-200"
+                  }`}
+                >
+                  {stop.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono2 text-[10px] text-stone-300">
+              <span className="inline-flex items-center gap-1">
+                <Move size={11} className="text-amber-400" /> Drag to Look Around
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Compass size={11} className="text-amber-400" /> Scroll or W/A/S/D to Walk Hall
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Sparkles size={11} className="text-amber-400" /> Click Any Certificate to Inspect · ESC to Exit
+              </span>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
