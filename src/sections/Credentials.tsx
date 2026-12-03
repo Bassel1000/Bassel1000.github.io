@@ -5,7 +5,9 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Compass,
   GraduationCap,
+  LayoutGrid,
   Linkedin,
   Search,
   Sparkles,
@@ -22,10 +24,12 @@ import {
 } from "@/data/museum";
 import { CredlyIcon } from "@/components/BrandIcons";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { EgyptianMuseum3D } from "@/components/EgyptianMuseum3D";
 
 const INITIAL_VISIBLE = 12;
 
 export function Credentials() {
+  const [viewMode, setViewMode] = useState<"3d" | "catalog">("3d");
   const [activeWing, setActiveWing] = useState<MuseumWingId>("all");
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -104,6 +108,7 @@ export function Credentials() {
   const handleSelectSkill = (skill: string) => {
     setActiveSkill((prev) => (prev === skill ? null : skill));
     setActiveWing("all");
+    setViewMode("catalog");
     setInspected(null);
   };
 
@@ -181,15 +186,65 @@ export function Credentials() {
           </div>
         </motion.div>
 
+        {/* Museum Mode Switcher: 3D Egyptian Temple Walk vs Catalog Grid */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex p-1 rounded-xl card-dark border border-amber-500/30">
+            <button
+              type="button"
+              onClick={() => setViewMode("3d")}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono2 text-xs uppercase tracking-wider transition-all ${
+                viewMode === "3d"
+                  ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-bold shadow"
+                  : "text-stone-600 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-300"
+              }`}
+            >
+              <Compass size={14} /> 3D Temple Walk
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("catalog")}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono2 text-xs uppercase tracking-wider transition-all ${
+                viewMode === "catalog"
+                  ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-bold shadow"
+                  : "text-stone-600 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-300"
+              }`}
+            >
+              <LayoutGrid size={14} /> Catalog & Skill Filter
+            </button>
+          </div>
+
+          <span className="font-mono2 text-[11px] text-stone-500 dark:text-stone-400">
+            {viewMode === "3d"
+              ? "Walk the Ancient Egyptian temple hall · Click any wall frame to inspect"
+              : "Search exhibits or click any skill badge to cross-reference credentials"}
+          </span>
+        </div>
+
         {/* ============================================================
-            EXHIBIT 00 — MONUMENTAL UNIVERSITY DEGREE PEDESTAL
+            3D ANCIENT EGYPTIAN TEMPLE MUSEUM ENVIRONMENT
            ============================================================ */}
+        {viewMode === "3d" && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mt-6"
+          >
+            <EgyptianMuseum3D onInspect={setInspected} />
+          </motion.div>
+        )}
+
+        {/* ============================================================
+            CATALOG VIEW: MONUMENTAL PEDESTAL + WING GALLERY GRID
+           ============================================================ */}
+        {viewMode === "catalog" && (
+          <>
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.65 }}
-          className="mt-12"
+          className="mt-8"
         >
           <Tilt3DCard
             maxTilt={4}
@@ -516,6 +571,8 @@ export function Credentials() {
                 : `Explore All ${filteredExhibits.length} Gallery Exhibits`}
             </button>
           </div>
+        )}
+          </>
         )}
       </div>
 
