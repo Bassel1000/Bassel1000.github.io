@@ -30,7 +30,7 @@ export function Hero() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-12 rounded-full bg-gradient-to-tr from-amber-500/25 via-yellow-300/15 to-cyan-400/15 blur-3xl"
           />
-          <PharaohModel3D />
+          <PharaohModel3D variant="hero" />
         </motion.div>
 
         {/* Monumental Engraved Name */}

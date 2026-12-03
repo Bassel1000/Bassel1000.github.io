@@ -15,6 +15,7 @@ import {
 import { education, links, cv } from "@/data/content";
 import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { PharaohModel3D } from "@/components/PharaohModel3D";
 
 const facts = [
   { icon: MapPin, label: "Based in", value: "Giza, Egypt" },
@@ -146,40 +147,25 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="grid lg:grid-cols-[0.84fr_1.16fr] gap-12 lg:gap-14 items-start"
         >
-          {/* 3D Engineer Portrait Showcase */}
+          {/* Interactive Animated 3D Engineer Stage */}
           <div className="relative order-2 lg:order-1 lg:sticky lg:top-24">
-            <Tilt3DCard maxTilt={7} className="rounded-2xl max-w-md mx-auto">
-              <div className="card-dark rounded-2xl p-2.5 border border-amber-500/35 shadow-xl">
-                <div className="flex items-center justify-between px-2 pb-2 font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-amber-300/80">
-                  <span>01 // 3D ENGINEER PROFILE</span>
-                  <span className="text-amber-700 dark:text-amber-400 font-semibold">
-                    KSIU · 2026
+            <div className="card-dark rounded-2xl p-2.5 border border-amber-500/35 shadow-xl max-w-md mx-auto">
+              <div className="flex items-center justify-between px-2 pb-2 font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-amber-300/80">
+                <span>01 // LIVE 3D AVATAR</span>
+                <span className="text-amber-700 dark:text-amber-400 font-semibold">
+                  KSIU · 2026
+                </span>
+              </div>
+              <div className="relative rounded-xl overflow-hidden border border-amber-500/25 bg-gradient-to-b from-[#11131c] via-[#0b0d14] to-[#07080c]">
+                <PharaohModel3D variant="origin" />
+                <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <span className="px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md border border-amber-400/30 font-mono2 text-[10px] uppercase tracking-wider text-amber-300">
+                    {education.school}
                   </span>
-                </div>
-                <div className="relative rounded-xl overflow-hidden border border-amber-500/25">
-                  <img
-                    src="/bassel-pharaoh-3d.webp"
-                    alt="Bassel Elbahnasy — 3D Portrait"
-                    className="w-full object-cover aspect-[3/4] object-top bg-[#07080c]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#07080c]/85 via-transparent to-transparent" />
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-[#fcf9f2]/95 dark:bg-[#090c14]/90 backdrop-blur-md border border-amber-500/35 rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
-                    <div>
-                      <div className="font-mono2 text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 font-semibold">
-                        {education.school}
-                      </div>
-                      <div className="font-display text-sm font-bold text-stone-900 dark:text-stone-100">
-                        B.Sc. Computer Engineering · Class of 2026
-                      </div>
-                    </div>
-                    <GraduationCap
-                      size={20}
-                      className="text-amber-600 dark:text-amber-400 shrink-0"
-                    />
-                  </div>
+                  <GraduationCap size={18} className="text-amber-400 shrink-0" />
                 </div>
               </div>
-            </Tilt3DCard>
+            </div>
           </div>
 
           {/* Right Column: Narrative + 3 Engineering Pillars + Quick Facts */}

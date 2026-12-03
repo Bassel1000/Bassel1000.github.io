@@ -1,25 +1,85 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { Hand, MessageSquare, Sparkles } from "lucide-react";
 
-export function PharaohModel3D() {
+type AvatarVariant = "hero" | "origin";
+type AnimName = "idle" | "salute" | "talking";
+
+interface PharaohModel3DProps {
+  variant?: AvatarVariant;
+}
+
+// Module-level ArrayBuffer cache so the 32MB rigged mesh is only downloaded ONCE across Hero & Origin
+const bufferCache = new Map<string, Promise<ArrayBuffer>>();
+
+function fetchCachedBuffer(
+  url: string,
+  onProgress?: (pct: number) => void
+): Promise<ArrayBuffer> {
+  const existing = bufferCache.get(url);
+  if (existing) {
+    onProgress?.(95);
+    return existing;
+  }
+
+  const promise = new Promise<ArrayBuffer>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", url, true);
+    xhr.responseType = "arraybuffer";
+    xhr.onprogress = (ev) => {
+      if (ev.lengthComputable && ev.total > 0) {
+        onProgress?.(Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
+      }
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        resolve(xhr.response as ArrayBuffer);
+      } else {
+        bufferCache.delete(url);
+        reject(new Error(`Failed to fetch ${url}: ${xhr.status}`));
+      }
+    };
+    xhr.onerror = () => {
+      bufferCache.delete(url);
+      reject(new Error(`Network error fetching ${url}`));
+    };
+    xhr.send();
+  });
+
+  bufferCache.set(url, promise);
+  return promise;
+}
+
+export function PharaohModel3D({ variant = "hero" }: PharaohModel3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [loadProgress, setLoadProgress] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
+  const [activeAnim, setActiveAnim] = useState<AnimName>(
+    variant === "origin" ? "talking" : "salute"
+  );
+
+  // Trigger callback ref for interactive pose buttons
+  const playAnimRef = useRef<((name: AnimName) => void) | null>(null);
+
+  const handlePlayAnim = (name: AnimName) => {
+    setActiveAnim(name);
+    playAnimRef.current?.(name);
+  };
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 440;
-    const height = container.clientHeight || 540;
+    const width = container.clientWidth || (variant === "hero" ? 440 : 380);
+    const height = container.clientHeight || (variant === "hero" ? 540 : 480);
 
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
-    camera.position.set(0, 0.25, 5.6);
+    camera.position.set(0, variant === "hero" ? 0.22 : 0.3, variant === "hero" ? 5.65 : 5.2);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -31,36 +91,36 @@ export function PharaohModel3D() {
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
     container.appendChild(renderer.domElement);
 
-    // Studio IBL environment map so metallic gold PBR textures gleam naturally
+    // Studio IBL environment so gold Nemes, Usekh collar, and bracers gleam
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envRT.texture;
-    scene.environmentIntensity = 0.72;
+    scene.environmentIntensity = 0.78;
 
-    // Warm Pharaonic 3-Point Studio Lighting
-    const ambient = new THREE.AmbientLight(0xfff5e4, 0.7);
+    // 3-Point Warm Pharaonic Studio Lighting
+    const ambient = new THREE.AmbientLight(0xfff5e4, 0.75);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xffe8c2, 2.2);
-    keyLight.position.set(3.2, 4.5, 4.5);
+    const keyLight = new THREE.DirectionalLight(0xffe8c2, 2.25);
+    keyLight.position.set(3.2, 4.5, 4.8);
     scene.add(keyLight);
 
-    const rimGold = new THREE.PointLight(0xf59e0b, 5.5, 16, 1.4);
+    const rimGold = new THREE.PointLight(0xf59e0b, 5.8, 16, 1.35);
     rimGold.position.set(-3.2, 2.2, -2.5);
     scene.add(rimGold);
 
-    const rimCyan = new THREE.PointLight(0x22d3ee, 2.6, 16, 1.5);
-    rimCyan.position.set(3.2, -0.5, -2.2);
+    const rimCyan = new THREE.PointLight(0x22d3ee, 2.6, 16, 1.45);
+    rimCyan.position.set(3.2, -0.4, -2.2);
     scene.add(rimCyan);
 
     // Root turntable group
     const modelPivot = new THREE.Group();
     scene.add(modelPivot);
 
-    // Sleek 3D Gold Pedestal Ring beneath the character
+    // Sleek 3D Gold & Cyan Pedestal Rings beneath feet
     const pedGroup = new THREE.Group();
     pedGroup.position.set(0, -1.64, 0);
     modelPivot.add(pedGroup);
@@ -90,72 +150,175 @@ export function PharaohModel3D() {
     pedOuterRing.position.y = -0.05;
     pedGroup.add(pedOuterRing);
 
-    // Load the real 3D GLB mesh
-    const loader = new GLTFLoader();
-    let loadedModel: THREE.Object3D | null = null;
+    // Load PBR WebP Textures
+    const texLoader = new THREE.TextureLoader();
+    const diffuseTex = texLoader.load("/animations/textures/diffuse.webp");
+    diffuseTex.colorSpace = THREE.SRGBColorSpace;
+    diffuseTex.anisotropy = 4;
+
+    const normalTex = texLoader.load("/animations/textures/normal.webp");
+    const metallicTex = texLoader.load("/animations/textures/metallic.webp");
+    const roughnessTex = texLoader.load("/animations/textures/roughness.webp");
+
+    const pbrMaterial = new THREE.MeshStandardMaterial({
+      map: diffuseTex,
+      normalMap: normalTex,
+      normalScale: new THREE.Vector2(0.85, 0.85),
+      metalnessMap: metallicTex,
+      metalness: 0.92,
+      roughnessMap: roughnessTex,
+      roughness: 0.95,
+      envMapIntensity: 1.15,
+    });
+
+    // Animation Mixer & Actions
+    let mixer: THREE.AnimationMixer | null = null;
+    const actions: Partial<Record<AnimName, THREE.AnimationAction>> = {};
+    let currentAction: THREE.AnimationAction | null = null;
+    let loadedModel: THREE.Group | null = null;
     let disposed = false;
 
-    loader.load(
-      "/bassel-pharaoh.glb",
-      (gltf) => {
+    const crossfadeTo = (name: AnimName, duration = 0.45) => {
+      const next = actions[name];
+      if (!next) return;
+      if (currentAction === next) {
+        if (name === "salute") {
+          next.reset().play();
+        }
+        return;
+      }
+
+      next.reset();
+      if (name === "salute") {
+        next.setLoop(THREE.LoopOnce, 1);
+        next.clampWhenFinished = false;
+      } else {
+        next.setLoop(THREE.LoopRepeat, Infinity);
+      }
+      next.play();
+
+      if (currentAction) {
+        currentAction.crossFadeTo(next, duration, true);
+      }
+      currentAction = next;
+    };
+
+    playAnimRef.current = (name: AnimName) => crossfadeTo(name, 0.4);
+
+    // Load Base Rigged Character + Extra Animation Clips
+    const fbxLoader = new FBXLoader();
+
+    const loadAll = async () => {
+      try {
+        const idleBuf = await fetchCachedBuffer(
+          "/animations/Breathing%20Idle.fbx",
+          (pct) => {
+            if (!disposed) setLoadProgress(pct);
+          }
+        );
         if (disposed) return;
-        const model = gltf.scene;
 
-        // Normalize scale & center cleanly on top of the pedestal
-        const box = new THREE.Box3().setFromObject(model);
-        const size = new THREE.Vector3();
-        const center = new THREE.Vector3();
-        box.getSize(size);
-        box.getCenter(center);
+        const baseModel = fbxLoader.parse(idleBuf, "");
 
-        const maxDim = Math.max(size.y, size.x, size.z, 0.001);
-        const targetHeight = 3.25;
-        const scale = targetHeight / maxDim;
-        model.scale.setScalar(scale);
-
-        // Recompute bounds after scaling so feet rest exactly on y = -1.62
-        const scaledBox = new THREE.Box3().setFromObject(model);
-        const scaledCenter = new THREE.Vector3();
-        scaledBox.getCenter(scaledCenter);
-
-        model.position.x -= scaledCenter.x;
-        model.position.z -= scaledCenter.z;
-        model.position.y -= scaledBox.min.y + 1.62;
-
-        // Enhance PBR material crispness
-        model.traverse((child) => {
+        // Apply our crisp PBR material & prevent frustum culling on SkinnedMesh
+        baseModel.traverse((child) => {
           if ((child as THREE.Mesh).isMesh) {
             const mesh = child as THREE.Mesh;
-            mesh.castShadow = false;
-            mesh.receiveShadow = false;
-            if (mesh.material && "envMapIntensity" in mesh.material) {
-              (mesh.material as THREE.MeshStandardMaterial).envMapIntensity = 1.05;
-            }
+            mesh.material = pbrMaterial;
+            mesh.frustumCulled = false;
           }
         });
 
-        loadedModel = model;
-        modelPivot.add(model);
+        // Normalize scale & ground feet on pedestal
+        const box = new THREE.Box3().setFromObject(baseModel);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const maxDim = Math.max(size.y, size.x, size.z, 0.001);
+        const targetHeight = 3.22;
+        const scale = targetHeight / maxDim;
+        baseModel.scale.setScalar(scale);
+
+        const scaledBox = new THREE.Box3().setFromObject(baseModel);
+        const scaledCenter = new THREE.Vector3();
+        scaledBox.getCenter(scaledCenter);
+        baseModel.position.x -= scaledCenter.x;
+        baseModel.position.z -= scaledCenter.z;
+        baseModel.position.y -= scaledBox.min.y + 1.62;
+
+        loadedModel = baseModel;
+        modelPivot.add(baseModel);
+
+        // Setup AnimationMixer with Idle clip
+        mixer = new THREE.AnimationMixer(baseModel);
+
+        if (baseModel.animations?.[0]) {
+          actions.idle = mixer.clipAction(baseModel.animations[0]);
+        }
+
+        // Load Salute & Talking clips in parallel (tiny ~400 KB files!)
+        const [saluteBuf, talkingBuf] = await Promise.all([
+          fetchCachedBuffer("/animations/Salute.fbx").catch(() => null),
+          fetchCachedBuffer("/animations/Talking.fbx").catch(() => null),
+        ]);
+        if (disposed) return;
+
+        if (saluteBuf) {
+          const saluteFbx = fbxLoader.parse(saluteBuf, "");
+          if (saluteFbx.animations?.[0]) {
+            actions.salute = mixer.clipAction(saluteFbx.animations[0]);
+          }
+        }
+        if (talkingBuf) {
+          const talkingFbx = fbxLoader.parse(talkingBuf, "");
+          if (talkingFbx.animations?.[0]) {
+            actions.talking = mixer.clipAction(talkingFbx.animations[0]);
+          }
+        }
+
+        // When Salute finishes, smoothly transition back to Idle (or Talking in Origin)
+        mixer.addEventListener("finished", (ev) => {
+          if (ev.action === actions.salute) {
+            const fallback: AnimName = variant === "origin" ? "talking" : "idle";
+            setActiveAnim(fallback);
+            crossfadeTo(fallback, 0.5);
+          }
+        });
+
+        // Start initial animation per section
+        if (variant === "hero") {
+          if (actions.salute) {
+            setActiveAnim("salute");
+            crossfadeTo("salute", 0.2);
+          } else if (actions.idle) {
+            setActiveAnim("idle");
+            crossfadeTo("idle", 0.2);
+          }
+        } else {
+          if (actions.talking) {
+            setActiveAnim("talking");
+            crossfadeTo("talking", 0.2);
+          } else if (actions.idle) {
+            setActiveAnim("idle");
+            crossfadeTo("idle", 0.2);
+          }
+        }
+
         setLoadProgress(100);
         setLoaded(true);
-      },
-      (xhr) => {
-        if (xhr.total > 0) {
-          setLoadProgress(Math.min(99, Math.round((xhr.loaded / xhr.total) * 100)));
-        }
-      },
-      () => {
+      } catch {
         if (!disposed) setError(true);
       }
-    );
+    };
 
-    // === 360° DRAG ORBIT + CURSOR PARALLAX ===
+    loadAll();
+
+    // === 360° DRAG ORBIT + SUBTLE CURSOR PARALLAX ===
     let isDragging = false;
     let lastX = 0;
     let lastY = 0;
-    let targetYaw = 0;
+    let targetYaw = variant === "origin" ? 0.14 : 0;
     let targetPitch = 0.02;
-    let currentYaw = 0;
+    let currentYaw = targetYaw;
     let currentPitch = 0.02;
     let pointerX = 0;
     let userHasDragged = false;
@@ -171,14 +334,13 @@ export function PharaohModel3D() {
     const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       pointerX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-
       if (isDragging) {
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
         lastX = e.clientX;
         lastY = e.clientY;
         targetYaw += dx * 0.011;
-        targetPitch = Math.max(-0.32, Math.min(0.32, targetPitch + dy * 0.005));
+        targetPitch = Math.max(-0.3, Math.min(0.3, targetPitch + dy * 0.005));
       }
     };
 
@@ -217,20 +379,22 @@ export function PharaohModel3D() {
       rafId = requestAnimationFrame(animate);
       if (!isVisible) return;
 
+      const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
-      // Gentle alive sway before the user drags; full 360° freedom once dragged
+      if (mixer) {
+        mixer.update(dt);
+      }
+
       const desiredYaw = userHasDragged
         ? targetYaw
-        : Math.sin(t * 0.55) * 0.22 + pointerX * 0.28;
+        : (variant === "origin" ? 0.14 : 0) + pointerX * 0.22;
 
       currentYaw += (desiredYaw - currentYaw) * 0.08;
       currentPitch += (targetPitch - currentPitch) * 0.08;
 
       modelPivot.rotation.y = currentYaw;
       modelPivot.rotation.x = currentPitch;
-      modelPivot.position.y = Math.sin(t * 1.4) * 0.05;
-
       pedOuterRing.rotation.z = t * 0.35;
 
       renderer.render(scene, camera);
@@ -246,19 +410,19 @@ export function PharaohModel3D() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("resize", onResize);
+      if (mixer) mixer.stopAllAction();
       if (loadedModel) {
         loadedModel.traverse((child) => {
           if ((child as THREE.Mesh).isMesh) {
-            const m = child as THREE.Mesh;
-            m.geometry?.dispose();
-            if (Array.isArray(m.material)) {
-              m.material.forEach((mat) => mat.dispose());
-            } else {
-              m.material?.dispose();
-            }
+            (child as THREE.Mesh).geometry?.dispose();
           }
         });
       }
+      diffuseTex.dispose();
+      normalTex.dispose();
+      metallicTex.dispose();
+      roughnessTex.dispose();
+      pbrMaterial.dispose();
       envRT.dispose();
       pmrem.dispose();
       renderer.dispose();
@@ -266,7 +430,7 @@ export function PharaohModel3D() {
         container.removeChild(dom);
       }
     };
-  }, []);
+  }, [variant]);
 
   if (error) {
     return (
@@ -280,8 +444,13 @@ export function PharaohModel3D() {
     );
   }
 
+  const sizeClass =
+    variant === "hero"
+      ? "w-[320px] sm:w-[400px] md:w-[440px] h-[430px] sm:h-[500px] md:h-[540px]"
+      : "w-full h-[460px] sm:h-[500px]";
+
   return (
-    <div className="relative group w-[320px] sm:w-[400px] md:w-[440px] h-[430px] sm:h-[500px] md:h-[540px] flex items-center justify-center">
+    <div className={`relative group flex items-center justify-center ${sizeClass}`}>
       <div
         ref={containerRef}
         className={`w-full h-full cursor-grab active:cursor-grabbing touch-none transition-opacity duration-700 ${
@@ -289,21 +458,61 @@ export function PharaohModel3D() {
         }`}
       />
 
-      {/* Sleek Golden Loading Indicator while 13MB GLB streams in */}
+      {/* Golden Loading Progress Ring */}
       {!loaded && (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3">
           <div className="w-14 h-14 rounded-full border-2 border-amber-500/20 border-t-amber-400 animate-spin" />
-          <span className="font-mono2 text-[11px] uppercase tracking-[0.24em] text-amber-300/90">
-            Loading 3D Model · {loadProgress}%
+          <span className="font-mono2 text-[11px] uppercase tracking-[0.22em] text-amber-500 dark:text-amber-300/90">
+            Loading 3D Avatar · {loadProgress}%
           </span>
         </div>
       )}
 
-      {/* Subtle 360° orbit hint */}
+      {/* Interactive Animation & Orbit Controls */}
       {loaded && (
-        <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 border border-amber-400/35 font-mono2 text-[9px] uppercase tracking-[0.22em] text-amber-200/85 opacity-70 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-          Drag to rotate 360°
-        </span>
+        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
+          {variant === "hero" ? (
+            <>
+              <button
+                type="button"
+                onClick={() => handlePlayAnim("salute")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono2 text-[9px] uppercase tracking-widest border transition-all ${
+                  activeAnim === "salute"
+                    ? "bg-amber-500 text-stone-950 border-amber-400 font-bold"
+                    : "bg-black/65 border-amber-400/35 text-amber-200 hover:bg-amber-500/25"
+                }`}
+              >
+                <Hand size={10} /> Salute
+              </button>
+              <span className="pointer-events-none px-2.5 py-1 rounded-full bg-black/55 border border-amber-400/25 font-mono2 text-[9px] uppercase tracking-[0.18em] text-amber-200/75 whitespace-nowrap">
+                Drag 360°
+              </span>
+            </>
+          ) : (
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-black/70 backdrop-blur-md border border-amber-400/35">
+              {(
+                [
+                  { id: "talking", label: "Talking", icon: MessageSquare },
+                  { id: "idle", label: "Idle", icon: Sparkles },
+                  { id: "salute", label: "Salute", icon: Hand },
+                ] as const
+              ).map((btn) => (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => handlePlayAnim(btn.id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono2 text-[9px] uppercase tracking-wider transition-all ${
+                    activeAnim === btn.id
+                      ? "bg-amber-500 text-stone-950 font-bold"
+                      : "text-amber-200/85 hover:text-amber-200"
+                  }`}
+                >
+                  <btn.icon size={10} /> {btn.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       )}
     </div>
   );
