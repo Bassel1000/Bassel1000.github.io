@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 38 92% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --background: 40 33% 94%;
+    --foreground: 28 20% 10%;
+    --card: 40 43% 97%;
+    --card-foreground: 28 20% 10%;
+    --popover: 40 43% 97%;
+    --popover-foreground: 28 20% 10%;
+    --primary: 38 82% 44%;
+    --primary-foreground: 40 43% 98%;
+    --secondary: 38 26% 89%;
+    --secondary-foreground: 28 20% 15%;
+    --muted: 38 26% 89%;
+    --muted-foreground: 30 12% 40%;
+    --accent: 38 26% 89%;
+    --accent-foreground: 28 20% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 38 92% 50%;
-    --radius: 0.625rem;
+    --border: 36 24% 82%;
+    --input: 36 24% 82%;
+    --ring: 38 82% 44%;
+    --radius: 0.5rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 38 92% 50%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
+    --background: 225 26% 4%;
+    --foreground: 40 20% 94%;
+    --card: 224 28% 7%;
+    --card-foreground: 40 20% 94%;
+    --popover: 224 28% 7%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 41 72% 55%;
+    --primary-foreground: 225 26% 6%;
+    --secondary: 224 20% 12%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 224 20% 12%;
+    --muted-foreground: 220 12% 60%;
+    --accent: 224 20% 12%;
+    --accent-foreground: 40 20% 94%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 38 92% 50%;
+    --border: 38 24% 18%;
+    --input: 224 20% 14%;
+    --ring: 41 72% 55%;
   }
 }
 
@@ -58,24 +58,24 @@
   }
   body {
     font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    background-color: #f8fafc;
-    color: #1e293b;
+    background-color: #f6f1e7;
+    color: #1c1917;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
   .dark body,
   html.dark body {
-    background-color: #070b14;
-    color: #e2e8f0;
+    background-color: #07080c;
+    color: #e7e5e4;
   }
   ::selection {
-    background-color: rgba(245, 158, 11, 0.35);
-    color: #78350f;
+    background-color: rgba(212, 168, 67, 0.35);
+    color: #451a03;
   }
   .dark ::selection,
   html.dark ::selection {
-    background-color: rgba(245, 158, 11, 0.35);
-    color: #fff7ed;
+    background-color: rgba(212, 168, 67, 0.32);
+    color: #fef3c7;
   }
 }
 
@@ -102,56 +102,100 @@
   .font-display {
     font-family: 'Space Grotesk', 'Inter', sans-serif;
   }
+  .font-pharaoh {
+    font-family: 'Cinzel', Georgia, serif;
+  }
   .font-mono2 {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
+
+  /* Gold + Thermal Ember Metallic Gradient */
   .text-gradient {
-    background: linear-gradient(120deg, #d97706 0%, #ea580c 55%, #f97316 100%);
+    background: linear-gradient(120deg, #b47b1b 0%, #d97706 48%, #ea580c 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .dark .text-gradient {
-    background: linear-gradient(120deg, #fbbf24 0%, #f97316 55%, #fb923c 100%);
+    background: linear-gradient(120deg, #fef08a 0%, #d4a843 45%, #f97316 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+
+  /* Telemetry coordinate grid */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-    background-size: 44px 44px;
+      linear-gradient(to right, rgba(180, 123, 27, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(180, 123, 27, 0.075) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
   .dark .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(212, 168, 67, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212, 168, 67, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
+
+  /* Chamfered Neo-Pharaonic Architectural Surface */
+  .chamfer-card {
+    clip-path: polygon(
+      14px 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0 calc(100% - 14px),
+      0 14px
+    );
+  }
+
+  .chamfer-sm {
+    clip-path: polygon(
+      8px 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% calc(100% - 8px),
+      calc(100% - 8px) 100%,
+      8px 100%,
+      0 calc(100% - 8px),
+      0 8px
+    );
+  }
+
+  /* Neo-Pharaonic Obsidian & Sandstone Panels */
   .card-dark {
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid rgba(226, 232, 240, 0.95);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    background: rgba(252, 249, 242, 0.84);
+    border: 1px solid rgba(180, 123, 27, 0.22);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px -12px rgba(92, 62, 18, 0.12);
   }
   .dark .card-dark {
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(51, 65, 85, 0.55);
-    backdrop-filter: blur(8px);
-    box-shadow: none;
+    background: linear-gradient(155deg, rgba(16, 19, 28, 0.78) 0%, rgba(10, 12, 18, 0.86) 100%);
+    border: 1px solid rgba(212, 168, 67, 0.2);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 36px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(254, 240, 138, 0.06);
   }
+
   .card-dark-hover {
     transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
   .card-dark-hover:hover {
-    border-color: rgba(245, 158, 11, 0.5);
-    transform: translateY(-4px);
-    box-shadow: 0 16px 36px -12px rgba(245, 158, 11, 0.18);
+    border-color: rgba(180, 123, 27, 0.55);
+    box-shadow: 0 20px 40px -16px rgba(180, 123, 27, 0.22);
   }
   .dark .card-dark-hover:hover {
-    border-color: rgba(245, 158, 11, 0.45);
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px -18px rgba(245, 158, 11, 0.22);
+    border-color: rgba(212, 168, 67, 0.55);
+    box-shadow: 0 22px 46px -18px rgba(212, 168, 67, 0.22), 0 0 20px -6px rgba(34, 211, 238, 0.12);
+  }
+
+  /* Section Divider Hairline with Gold Diamond */
+  .pharaoh-divider {
+    background: linear-gradient(90deg, transparent 0%, rgba(180, 123, 27, 0.35) 50%, transparent 100%);
+  }
+  .dark .pharaoh-divider {
+    background: linear-gradient(90deg, transparent 0%, rgba(212, 168, 67, 0.32) 50%, transparent 100%);
   }
 
   .phoenix-glow-fire {
@@ -162,7 +206,7 @@
 
   @keyframes flame-pulse-glow {
     0%, 100% {
-      opacity: 0.5;
+      opacity: 0.48;
       transform: scale(0.98);
       filter: blur(28px);
     }
@@ -175,5 +219,18 @@
 
   .animate-flame-pulse {
     animation: flame-pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes scanline-sweep {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(400%);
+    }
+  }
+
+  .animate-scanline {
+    animation: scanline-sweep 6s linear infinite;
   }
 }

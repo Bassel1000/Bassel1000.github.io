@@ -3,13 +3,20 @@ import { Github, Linkedin, Mail, Copy, Check, ArrowUpRight, Download } from "luc
 import { useState, type ComponentType } from "react";
 import { links, emails, cv } from "@/data/content";
 import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
 
-const profiles: { name: string; handle: string; href: string; icon: ComponentType<{ size?: number }>; color: string }[] = [
-  { name: "GitHub", handle: "@Bassel1000", href: links.github, icon: Github, color: "hover:border-slate-400/70" },
-  { name: "LinkedIn", handle: "bassel-elbahnasy", href: links.linkedin, icon: Linkedin, color: "hover:border-sky-500/70" },
-  { name: "Kaggle", handle: "basselashraf", href: links.kaggle, icon: KaggleIcon, color: "hover:border-cyan-500/70" },
-  { name: "Credly", handle: "bassel-el-bahnasy", href: links.credly, icon: CredlyIcon, color: "hover:border-orange-500/70" },
-  { name: "Upwork", handle: "Freelance services", href: links.upwork, icon: UpworkIcon, color: "hover:border-emerald-500/70" },
+const profiles: {
+  name: string;
+  handle: string;
+  href: string;
+  icon: ComponentType<{ size?: number }>;
+  color: string;
+}[] = [
+  { name: "GitHub", handle: "@Bassel1000", href: links.github, icon: Github, color: "hover:border-amber-500/60" },
+  { name: "LinkedIn", handle: "bassel-elbahnasy", href: links.linkedin, icon: Linkedin, color: "hover:border-sky-500/60" },
+  { name: "Kaggle", handle: "basselashraf", href: links.kaggle, icon: KaggleIcon, color: "hover:border-cyan-500/60" },
+  { name: "Credly", handle: "bassel-el-bahnasy", href: links.credly, icon: CredlyIcon, color: "hover:border-orange-500/60" },
+  { name: "Upwork", handle: "Freelance services", href: links.upwork, icon: UpworkIcon, color: "hover:border-emerald-500/60" },
 ];
 
 export function Contact() {
@@ -23,7 +30,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[70rem] h-[20rem] bg-gradient-to-t from-orange-500/10 dark:from-orange-600/10 to-transparent blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[70rem] h-[22rem] bg-gradient-to-t from-amber-500/12 dark:from-amber-600/12 to-transparent blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
@@ -33,19 +40,21 @@ export function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto"
         >
-          <p className="font-mono2 text-sm text-amber-600 dark:text-amber-400 tracking-widest uppercase mb-3">// Get in touch</p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          <p className="font-mono2 text-xs sm:text-sm text-amber-700 dark:text-amber-400 tracking-[0.2em] uppercase mb-3">
+            06 // Establish Uplink
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
             The future is data-driven.
             <br />
             <span className="text-gradient">And it starts today.</span>
           </h2>
-          <p className="mt-5 text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="mt-5 text-stone-600 dark:text-stone-400 leading-relaxed">
             Whether it's a data project, an ML problem, a robotics build, or a freelance engagement —
             my inbox is open. I usually reply within a day.
           </p>
         </motion.div>
 
-        {/* emails */}
+        {/* Emails */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,29 +66,39 @@ export function Contact() {
             <div
               key={e.address}
               className={`card-dark rounded-xl px-5 py-3.5 flex items-center justify-between gap-3 ${
-                e.primary ? "border-amber-500/50 dark:border-amber-500/40 shadow-md shadow-amber-500/5" : ""
+                e.primary ? "border-amber-500/55 dark:border-amber-400/50 shadow-md shadow-amber-500/10" : ""
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <Mail size={17} className={e.primary ? "text-amber-500 dark:text-amber-400" : "text-slate-400 dark:text-slate-500"} />
-                <span className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">{e.address}</span>
+                <Mail
+                  size={17}
+                  className={e.primary ? "text-amber-600 dark:text-amber-400" : "text-stone-400 dark:text-stone-500"}
+                />
+                <span className="font-mono2 text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 truncate">
+                  {e.address}
+                </span>
                 {e.primary && (
-                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0">
+                  <span className="font-mono2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 chamfer-sm bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35 shrink-0">
                     Primary
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
+                  type="button"
                   onClick={() => copy(e.address)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-colors"
+                  className="p-1.5 rounded-lg text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-500/10 transition-colors"
                   aria-label={`Copy ${e.address}`}
                 >
-                  {copied === e.address ? <Check size={15} className="text-emerald-500 dark:text-emerald-400" /> : <Copy size={15} />}
+                  {copied === e.address ? (
+                    <Check size={15} className="text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Copy size={15} />
+                  )}
                 </button>
                 <a
                   href={`mailto:${e.address}`}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-colors"
+                  className="p-1.5 rounded-lg text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-500/10 transition-colors"
                   aria-label={`Email ${e.address}`}
                 >
                   <ArrowUpRight size={15} />
@@ -89,7 +108,7 @@ export function Contact() {
           ))}
         </motion.div>
 
-        {/* CV download */}
+        {/* CV Download */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -100,53 +119,57 @@ export function Contact() {
           <a
             href={cv.href}
             download={cv.fileName}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-600 text-slate-950 font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-orange-600/20"
+            className="chamfer-sm inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/25"
           >
             <Download size={17} />
             Download my CV
           </a>
-          <p className="text-xs text-slate-500 dark:text-slate-500 font-medium tracking-wide">
+          <p className="font-mono2 text-xs text-stone-500 dark:text-stone-400 tracking-wider uppercase">
             {cv.detail}
           </p>
         </motion.div>
 
-        {/* profiles */}
+        {/* 3D Tilt Profile Tiles */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 max-w-4xl mx-auto"
+          className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 max-w-4xl mx-auto"
         >
           {profiles.map((p) => (
-            <a
+            <Tilt3DCard
               key={p.name}
-              href={p.href}
-              target="_blank"
-              rel="noreferrer"
-              className={`card-dark card-dark-hover rounded-xl px-4 py-5 text-center transition-all border border-slate-200/90 dark:border-slate-800 ${p.color} group`}
+              maxTilt={8}
+              reticles={false}
+              asLink={{ href: p.href, target: "_blank", rel: "noreferrer" }}
+              className={`card-dark card-dark-hover rounded-xl px-4 py-5 text-center ${p.color}`}
             >
-              <div className="w-10 h-10 mx-auto rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors shadow-sm dark:shadow-none">
+              <div className="w-10 h-10 mx-auto chamfer-sm bg-amber-500/12 border border-amber-500/30 flex items-center justify-center text-stone-700 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
                 <p.icon size={18} />
               </div>
-              <div className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100">{p.name}</div>
-              <div className="mt-0.5 text-[11px] text-slate-500 truncate font-medium">{p.handle}</div>
-            </a>
+              <div className="mt-3 font-display text-sm font-bold text-stone-900 dark:text-stone-100">
+                {p.name}
+              </div>
+              <div className="mt-0.5 font-mono2 text-[10px] text-stone-500 dark:text-stone-400 truncate">
+                {p.handle}
+              </div>
+            </Tilt3DCard>
           ))}
         </motion.div>
       </div>
 
-      {/* footer */}
-      <footer className="relative mt-20 border-t border-slate-200 dark:border-slate-800/70">
+      {/* Footer */}
+      <footer className="relative mt-20 border-t border-amber-600/20 dark:border-amber-400/15">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-amber-400/50 dark:border-amber-500/40 flex items-center justify-center shadow-sm shadow-amber-500/10">
-              <span className="font-display font-black text-xs bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 dark:from-amber-300 dark:via-amber-400 dark:to-orange-500 bg-clip-text text-transparent">
+            <div className="w-7 h-7 chamfer-sm bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/45 flex items-center justify-center">
+              <span className="font-pharaoh font-bold text-xs bg-gradient-to-br from-amber-600 to-orange-600 dark:from-amber-200 dark:to-orange-400 bg-clip-text text-transparent">
                 BE
               </span>
             </div>
-            <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">
-              © {new Date().getFullYear()} Bassel Elbahnasy · Built with React & Tailwind
+            <span className="font-mono2 text-xs text-stone-500 dark:text-stone-400">
+              © {new Date().getFullYear()} Bassel Elbahnasy · 30.0131° N, 31.2089° E
             </span>
           </div>
           <div className="flex items-center gap-1">
@@ -164,9 +187,9 @@ export function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={item.label}
-                className="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/60 transition-colors"
+                className="p-2 rounded-lg text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-500/10 transition-colors"
               >
-                <item.icon size={17} />
+                <item.icon size={16} />
               </a>
             ))}
           </div>

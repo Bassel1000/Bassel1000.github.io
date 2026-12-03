@@ -9,18 +9,36 @@ import { Credentials } from "@/sections/Credentials";
 import { Contact } from "@/sections/Contact";
 import { HieroglyphicSideRails } from "@/components/HieroglyphicSideRails";
 
+function SectionDivider() {
+  return (
+    <div aria-hidden="true" className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center gap-4 opacity-80">
+      <div className="h-px flex-1 pharaoh-divider" />
+      <span className="text-[10px] font-mono2 text-amber-600/70 dark:text-amber-400/60 tracking-widest">
+        ◆
+      </span>
+      <div className="h-px flex-1 pharaoh-divider" />
+    </div>
+  );
+}
+
 function AppContent() {
   return (
-    <div className="relative min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-200 antialiased transition-colors duration-300 overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f6f1e7] dark:bg-[#07080c] text-stone-900 dark:text-stone-200 antialiased transition-colors duration-300 overflow-x-hidden">
       <HieroglyphicSideRails />
       <Nav />
       <main className="relative z-10">
         <Hero />
+        <SectionDivider />
         <About />
+        <SectionDivider />
         <Phoenix />
+        <SectionDivider />
         <Projects />
+        <SectionDivider />
         <Experience />
+        <SectionDivider />
         <Credentials />
+        <SectionDivider />
         <Contact />
       </main>
     </div>
