@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Download, Github, Linkedin, Mail, GraduationCap, Compass } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin, Mail, GraduationCap } from "lucide-react";
 import { links, cv } from "@/data/content";
 import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
 import { PharaonicTelemetryScene } from "@/components/PharaonicTelemetryScene";
@@ -35,14 +35,10 @@ export function Hero() {
           transition={{ duration: 0.75, ease: "easeOut" }}
         >
           {/* Telemetry Status Strip */}
-          <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 chamfer-sm border border-amber-600/35 dark:border-amber-400/35 bg-[#fcf9f2]/85 dark:bg-[#0d1018]/80 backdrop-blur-md text-xs font-mono2 tracking-wider mb-6 shadow-sm">
+          <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-amber-600/35 dark:border-amber-400/35 bg-[#fcf9f2]/85 dark:bg-[#0d1018]/80 backdrop-blur-md text-xs font-mono2 tracking-wider mb-6 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-amber-800 dark:text-amber-300 font-semibold uppercase">
               SYS ONLINE · AVAILABLE FOR WORK
-            </span>
-            <span className="hidden sm:inline text-stone-400 dark:text-stone-600">|</span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-stone-600 dark:text-cyan-300/85">
-              <Compass size={12} /> 30.0131° N, 31.2089° E
             </span>
           </div>
 
@@ -73,14 +69,14 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href="#projects"
-              className="chamfer-sm px-6 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/25"
+              className="rounded-xl px-6 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/25"
             >
               Explore Systems
             </a>
             <a
               href={cv.href}
               download={cv.fileName}
-              className="chamfer-sm px-5 py-3 border border-amber-600/45 dark:border-amber-400/40 text-amber-800 dark:text-amber-200 font-semibold text-sm hover:bg-amber-500/10 transition-colors bg-[#fcf9f2]/75 dark:bg-[#0e1119]/75 backdrop-blur-md inline-flex items-center gap-2"
+              className="rounded-xl px-5 py-3 border border-amber-600/45 dark:border-amber-400/40 text-amber-800 dark:text-amber-200 font-semibold text-sm hover:bg-amber-500/10 transition-colors bg-[#fcf9f2]/75 dark:bg-[#0e1119]/75 backdrop-blur-md inline-flex items-center gap-2"
             >
               <Download size={15} />
               {cv.label}
@@ -89,7 +85,7 @@ export function Hero() {
               href={links.upwork}
               target="_blank"
               rel="noreferrer"
-              className="chamfer-sm px-5 py-3 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 font-semibold text-sm hover:border-amber-500/60 hover:text-amber-700 dark:hover:text-amber-300 transition-colors bg-[#fcf9f2]/70 dark:bg-[#0e1119]/70 backdrop-blur-md"
+              className="rounded-xl px-5 py-3 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 font-semibold text-sm hover:border-amber-500/60 hover:text-amber-700 dark:hover:text-amber-300 transition-colors bg-[#fcf9f2]/70 dark:bg-[#0e1119]/70 backdrop-blur-md"
             >
               Hire on Upwork
             </a>
@@ -164,7 +160,7 @@ export function Hero() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07080c]/85 via-transparent to-transparent" />
 
                 {/* Floating HUD footer card */}
-                <div className="absolute bottom-4 left-4 right-4 bg-[#fcf9f2]/90 dark:bg-[#090c14]/88 backdrop-blur-md border border-amber-500/35 rounded-xl px-4 py-3 flex items-center justify-between shadow-lg">
+                <div className="absolute bottom-4 left-4 right-4 bg-[#fcf9f2]/95 dark:bg-[#090c14]/90 backdrop-blur-md border border-amber-500/35 rounded-xl px-4 py-3 flex items-center justify-between shadow-lg">
                   <div>
                     <div className="text-xs font-mono2 uppercase tracking-wider text-amber-700 dark:text-amber-400">
                       King Salman International Univ.

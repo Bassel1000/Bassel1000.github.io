@@ -38,7 +38,7 @@ export function Experience() {
                 transition={{ duration: 0.55, delay: i * 0.08 }}
                 className="relative pl-14"
               >
-                <div className="absolute left-0 top-1.5 w-10 h-10 chamfer-sm bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/45 flex items-center justify-center shadow-md shadow-amber-500/10">
+                <div className="absolute left-0 top-1.5 w-10 h-10 rounded-lg bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/45 flex items-center justify-center shadow-md shadow-amber-500/10">
                   <Briefcase size={16} className="text-amber-700 dark:text-amber-400" />
                 </div>
 
@@ -47,7 +47,7 @@ export function Experience() {
                     <h3 className="font-display text-lg font-bold text-stone-900 dark:text-stone-100">
                       {e.role}
                     </h3>
-                    <span className="font-mono2 text-xs text-amber-700 dark:text-amber-300 font-semibold px-2.5 py-0.5 chamfer-sm bg-amber-500/12 border border-amber-500/25">
+                    <span className="font-mono2 text-xs text-amber-700 dark:text-amber-300 font-semibold px-2.5 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/25">
                       {e.period}
                     </span>
                   </div>

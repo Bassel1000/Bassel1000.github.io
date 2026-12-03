@@ -30,7 +30,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[70rem] h-[22rem] bg-gradient-to-t from-amber-500/12 dark:from-amber-600/12 to-transparent blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[70rem] h-[22rem] bg-gradient-to-t from-amber-500/15 dark:from-amber-600/15 to-transparent blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
@@ -78,7 +78,7 @@ export function Contact() {
                   {e.address}
                 </span>
                 {e.primary && (
-                  <span className="font-mono2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 chamfer-sm bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35 shrink-0">
+                  <span className="font-mono2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35 shrink-0">
                     Primary
                   </span>
                 )}
@@ -119,7 +119,7 @@ export function Contact() {
           <a
             href={cv.href}
             download={cv.fileName}
-            className="chamfer-sm inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/25"
+            className="rounded-lg inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/25"
           >
             <Download size={17} />
             Download my CV
@@ -145,7 +145,7 @@ export function Contact() {
               asLink={{ href: p.href, target: "_blank", rel: "noreferrer" }}
               className={`card-dark card-dark-hover rounded-xl px-4 py-5 text-center ${p.color}`}
             >
-              <div className="w-10 h-10 mx-auto chamfer-sm bg-amber-500/12 border border-amber-500/30 flex items-center justify-center text-stone-700 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+              <div className="w-10 h-10 mx-auto rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-stone-700 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
                 <p.icon size={18} />
               </div>
               <div className="mt-3 font-display text-sm font-bold text-stone-900 dark:text-stone-100">
@@ -163,13 +163,13 @@ export function Contact() {
       <footer className="relative mt-20 border-t border-amber-600/20 dark:border-amber-400/15">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 chamfer-sm bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/45 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/45 flex items-center justify-center">
               <span className="font-pharaoh font-bold text-xs bg-gradient-to-br from-amber-600 to-orange-600 dark:from-amber-200 dark:to-orange-400 bg-clip-text text-transparent">
                 BE
               </span>
             </div>
             <span className="font-mono2 text-xs text-stone-500 dark:text-stone-400">
-              © {new Date().getFullYear()} Bassel Elbahnasy · 30.0131° N, 31.2089° E
+              © {new Date().getFullYear()} Bassel Elbahnasy · Built with React & Three.js
             </span>
           </div>
           <div className="flex items-center gap-1">

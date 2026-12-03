@@ -124,13 +124,6 @@ export function HieroglyphicSideRails() {
             </span>
           ))}
         </motion.div>
-
-        <div
-          className="absolute bottom-6 font-mono2 text-[9px] tracking-[0.22em] text-stone-500/70 dark:text-amber-400/45 uppercase"
-          style={{ writingMode: "vertical-rl" }}
-        >
-          30.0131°N · 31.2089°E
-        </div>
       </div>
     </aside>
   );

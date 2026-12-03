@@ -24,7 +24,7 @@ export function Phoenix() {
   return (
     <section id="phoenix" className="relative py-24 sm:py-32 overflow-hidden">
       {/* Ambient fire + gold glow */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[70rem] h-[34rem] bg-gradient-to-b from-orange-500/12 dark:from-orange-600/15 via-amber-500/10 to-transparent blur-3xl animate-flame-pulse" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[70rem] h-[34rem] bg-gradient-to-b from-orange-500/15 dark:from-orange-600/15 via-amber-500/10 to-transparent blur-3xl animate-flame-pulse" />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         {/* Hero Header */}
@@ -56,19 +56,19 @@ export function Phoenix() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#phoenix-lidar"
-              className="chamfer-sm inline-flex items-center gap-2 px-5 py-2.5 border border-cyan-600/40 dark:border-cyan-400/40 bg-cyan-500/10 text-sm font-semibold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+              className="rounded-lg inline-flex items-center gap-2 px-5 py-2.5 border border-cyan-600/40 dark:border-cyan-400/40 bg-cyan-500/10 text-sm font-semibold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors"
             >
               <Radar size={15} /> 3D LiDAR Sim
             </a>
             <a
               href="#phoenix-video"
-              className="chamfer-sm inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-sm font-semibold text-stone-950 hover:brightness-110 transition-all shadow-lg shadow-orange-500/20"
+              className="rounded-lg inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-sm font-semibold text-stone-950 hover:brightness-110 transition-all shadow-lg shadow-orange-500/20"
             >
               <Play size={15} fill="currentColor" /> Watch Mission Demo
             </a>
             <a
               href="#phoenix-architecture"
-              className="chamfer-sm inline-flex items-center gap-2 px-4 py-2.5 border border-amber-500/35 bg-amber-500/10 text-sm font-medium text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors"
+              className="rounded-lg inline-flex items-center gap-2 px-4 py-2.5 border border-amber-500/35 bg-amber-500/10 text-sm font-medium text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors"
             >
               <Layers size={15} /> System Architecture
             </a>
@@ -76,7 +76,7 @@ export function Phoenix() {
               href={phoenix.repo}
               target="_blank"
               rel="noreferrer"
-              className="chamfer-sm inline-flex items-center gap-2 px-5 py-2.5 border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300 transition-colors bg-[#fcf9f2]/75 dark:bg-[#0e1118]/75"
+              className="rounded-lg inline-flex items-center gap-2 px-5 py-2.5 border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300 transition-colors bg-[#fcf9f2]/75 dark:bg-[#0e1118]/75"
             >
               <Github size={16} /> Repository
             </a>
@@ -171,7 +171,7 @@ export function Phoenix() {
                 className="card-dark card-dark-hover rounded-xl p-5"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono2 text-amber-800 dark:text-amber-300 text-[11px] font-bold px-2.5 py-0.5 chamfer-sm bg-amber-500/15 border border-amber-500/35">
+                  <span className="font-mono2 text-amber-800 dark:text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/35">
                     STAGE {m.step}
                   </span>
                   <span className="text-[11px] font-mono2 text-stone-400 dark:text-stone-500">
@@ -212,7 +212,7 @@ export function Phoenix() {
                   transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
                 >
                   <Tilt3DCard maxTilt={6} className="card-dark card-dark-hover rounded-xl p-6 h-full">
-                    <div className="w-10 h-10 chamfer-sm bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center mb-4">
                       <Icon size={19} className="text-amber-700 dark:text-amber-400" />
                     </div>
                     <h4 className="font-display font-semibold text-base text-stone-900 dark:text-stone-100">
@@ -243,7 +243,7 @@ export function Phoenix() {
             {phoenix.stack.map((t) => (
               <span
                 key={t}
-                className="px-3 py-1.5 chamfer-sm text-xs font-mono2 bg-[#fcf9f2]/85 dark:bg-[#0f131d]/85 border border-amber-500/25 text-stone-700 dark:text-stone-300"
+                className="px-3 py-1.5 rounded-lg text-xs font-mono2 bg-[#fcf9f2]/85 dark:bg-[#0f131d]/85 border border-amber-500/25 text-stone-700 dark:text-stone-300"
               >
                 {t}
               </span>

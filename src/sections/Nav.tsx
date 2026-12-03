@@ -51,9 +51,9 @@ export function Nav() {
                 duration: isLogoHovered ? 1.8 : 4,
                 ease: "easeInOut",
               }}
-              className="absolute -inset-1 chamfer-sm bg-gradient-to-tr from-amber-500 via-yellow-300 to-orange-500 blur-sm pointer-events-none"
+              className="absolute -inset-1 rounded-xl bg-gradient-to-tr from-amber-500 via-yellow-300 to-orange-500 blur-sm pointer-events-none"
             />
-            <div className="relative w-full h-full chamfer-sm bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/50 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full h-full rounded-xl bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/50 flex items-center justify-center overflow-hidden">
               <span className="font-pharaoh font-bold text-sm tracking-tight bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600 dark:from-amber-200 dark:via-amber-400 dark:to-orange-500 bg-clip-text text-transparent">
                 BE
               </span>
@@ -107,7 +107,7 @@ export function Nav() {
             href={links.upwork}
             target="_blank"
             rel="noreferrer"
-            className="chamfer-sm px-4 py-1.5 bg-gradient-to-r from-amber-500 to-orange-600 text-stone-950 font-semibold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-md shadow-amber-500/20"
+            className="rounded-lg px-4 py-1.5 bg-gradient-to-r from-amber-500 to-orange-600 text-stone-950 font-semibold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-md shadow-amber-500/20"
           >
             Hire Me
           </a>

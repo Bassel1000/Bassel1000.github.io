@@ -98,7 +98,7 @@ export function About() {
                   className="card-dark card-dark-hover rounded-xl px-4 py-3.5"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 chamfer-sm bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
                       <f.icon size={17} className="text-amber-700 dark:text-amber-400" />
                     </div>
                     <div>

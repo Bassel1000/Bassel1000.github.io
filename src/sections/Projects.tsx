@@ -15,15 +15,15 @@ const categories: Array<"All" | Project["category"]> = [
 
 const categoryColors: Record<string, string> = {
   "Machine Learning":
-    "text-cyan-800 bg-cyan-500/12 border-cyan-600/30 dark:text-cyan-300 dark:bg-cyan-500/10 dark:border-cyan-400/30",
+    "text-cyan-800 bg-cyan-500/15 border-cyan-600/30 dark:text-cyan-300 dark:bg-cyan-500/10 dark:border-cyan-400/30",
   Hardware:
-    "text-orange-800 bg-orange-500/12 border-orange-600/30 dark:text-orange-300 dark:bg-orange-500/10 dark:border-orange-400/30",
+    "text-orange-800 bg-orange-500/15 border-orange-600/30 dark:text-orange-300 dark:bg-orange-500/10 dark:border-orange-400/30",
   "Data Engineering":
-    "text-violet-800 bg-violet-500/12 border-violet-600/30 dark:text-violet-300 dark:bg-violet-500/10 dark:border-violet-400/30",
+    "text-violet-800 bg-violet-500/15 border-violet-600/30 dark:text-violet-300 dark:bg-violet-500/10 dark:border-violet-400/30",
   Systems:
-    "text-emerald-800 bg-emerald-500/12 border-emerald-600/30 dark:text-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-400/30",
+    "text-emerald-800 bg-emerald-500/15 border-emerald-600/30 dark:text-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-400/30",
   Software:
-    "text-amber-800 bg-amber-500/12 border-amber-600/35 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-400/30",
+    "text-amber-800 bg-amber-500/15 border-amber-600/35 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-400/30",
 };
 
 export function Projects() {
@@ -76,7 +76,7 @@ export function Projects() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`chamfer-sm px-3.5 py-1.5 font-mono2 text-xs uppercase tracking-wider transition-all flex items-center gap-2 ${
+                className={`rounded-lg px-3.5 py-1.5 font-mono2 text-xs uppercase tracking-wider transition-all flex items-center gap-2 ${
                   active
                     ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-semibold shadow-md shadow-amber-500/20"
                     : "card-dark text-stone-600 dark:text-stone-300 hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300"
@@ -124,7 +124,7 @@ export function Projects() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
-                          className={`font-mono2 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 chamfer-sm border ${
+                          className={`font-mono2 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-lg border ${
                             categoryColors[p.category] ||
                             "text-stone-700 bg-stone-100 border-stone-300 dark:text-stone-300 dark:bg-stone-800 dark:border-stone-700"
                           }`}

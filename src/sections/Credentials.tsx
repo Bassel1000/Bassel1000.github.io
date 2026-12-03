@@ -40,7 +40,7 @@ export function Credentials() {
           >
             <Tilt3DCard maxTilt={5} className="card-dark rounded-xl p-7 h-full relative overflow-hidden">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 chamfer-sm bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/35 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/35 flex items-center justify-center">
                   <GraduationCap size={19} className="text-amber-700 dark:text-amber-400" />
                 </div>
                 <h3 className="font-display font-bold text-stone-900 dark:text-stone-100">
@@ -86,7 +86,7 @@ export function Credentials() {
           >
             <Tilt3DCard maxTilt={5} className="card-dark rounded-xl p-7 h-full">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 chamfer-sm bg-gradient-to-br from-cyan-500/20 to-teal-600/20 border border-cyan-500/35 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500/20 to-teal-600/20 border border-cyan-500/35 flex items-center justify-center">
                   <Wrench size={18} className="text-cyan-700 dark:text-cyan-300" />
                 </div>
                 <h3 className="font-display font-bold text-stone-900 dark:text-stone-100">
@@ -103,7 +103,7 @@ export function Credentials() {
                       {g.skills.map((s) => (
                         <span
                           key={s}
-                          className="font-mono2 text-[11px] px-2.5 py-1 chamfer-sm bg-stone-200/70 dark:bg-[#0e121b] border border-amber-500/20 text-stone-800 dark:text-stone-200 font-medium"
+                          className="font-mono2 text-[11px] px-2.5 py-1 rounded-lg bg-stone-200/70 dark:bg-[#0e121b] border border-amber-500/20 text-stone-800 dark:text-stone-200 font-medium"
                         >
                           {s}
                         </span>
@@ -126,7 +126,7 @@ export function Credentials() {
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 chamfer-sm bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/35 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/35 flex items-center justify-center">
                 <BadgeCheck size={19} className="text-amber-700 dark:text-amber-400" />
               </div>
               <div>
