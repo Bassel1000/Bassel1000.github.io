@@ -203,6 +203,15 @@ export const moreProjects = [
 
 export const experience = [
   {
+    role: "Xbox Technical Support Expert (Freelance)",
+    org: "Directly / Movate",
+    period: "Oct 2026 — Present",
+    points: [
+      "Resolve complex customer, account, billing, and technical troubleshooting inquiries for Xbox users with clear, empathetic communication.",
+      "Troubleshoot hardware, network, and service issues systematically while maintaining strict SLA and quality benchmarks.",
+    ],
+  },
+  {
     role: "Freelance AI Data Trainer & Annotator",
     org: "Outlier · Alignerr · Telus International · Upwork · Silencio AI",
     period: "Apr 2023 — Present",
