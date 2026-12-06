@@ -1,253 +1,209 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Github,
+  ArrowUpRight,
   Flame,
-  ShieldAlert,
   Navigation,
-  Cpu,
   Droplets,
   MonitorSmartphone,
   Play,
-  Layers,
-  Radar,
+  Camera,
+  Trophy,
 } from "lucide-react";
 import { phoenix } from "@/data/content";
 import { PhoenixFlameLogo } from "@/components/PhoenixFlameLogo";
-import { PhoenixVideoShowcase } from "@/components/PhoenixVideoShowcase";
-import { PhoenixSystemArchitecture } from "@/components/PhoenixSystemArchitecture";
-import { PhoenixLidar3D } from "@/components/PhoenixLidar3D";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
 
-const highlightIcons = [Flame, ShieldAlert, Navigation, Cpu, Droplets, MonitorSmartphone];
+const coreHighlights = [
+  {
+    icon: Flame,
+    title: "AI Fire & Casualty Vision",
+    text: "PyTorch flame detection paired with real-time fallen-person recognition.",
+  },
+  {
+    icon: Navigation,
+    title: "Autonomous ROS 2 Navigation",
+    text: "Nav2, SLAM Toolbox & rf2o laser odometry with a 30 cm thermal standoff.",
+  },
+  {
+    icon: Droplets,
+    title: "2-DOF Suppression Turret",
+    text: "Precision pan-tilt gimbal driving a 24V pump with safety interlock.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Web Command Center HUD",
+    text: "Local MQTT telemetry, dual camera feeds, and instant manual override.",
+  },
+];
+
+const coreStack = [
+  "ROS 2",
+  "Nav2 & SLAM",
+  "PyTorch",
+  "OpenCV",
+  "MQTT",
+  "Raspberry Pi 4",
+  "LD06 LiDAR",
+  "Gazebo",
+];
 
 export function Phoenix() {
+  const [mediaTab, setMediaTab] = useState<"video" | "hardware">("video");
+
   return (
     <section id="phoenix" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Ambient fire + gold glow */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[70rem] h-[34rem] bg-gradient-to-b from-orange-500/15 dark:from-orange-600/15 via-amber-500/10 to-transparent blur-3xl animate-flame-pulse" />
+      {/* Subtle ambient glow */}
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[56rem] h-[24rem] bg-gradient-to-b from-orange-500/12 via-amber-500/8 to-transparent blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Hero Header */}
+        {/* Clean Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto flex flex-col items-center"
+          transition={{ duration: 0.55 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
         >
-          <div className="mb-4 relative flex flex-col items-center">
-            <PhoenixFlameLogo size="lg" interactive={true} showParticles={true} />
-          </div>
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 mb-3">
+              <PhoenixFlameLogo size="sm" interactive={false} showParticles={false} />
+              <p className="font-mono2 text-xs sm:text-sm text-amber-700 dark:text-amber-400 tracking-[0.2em] uppercase">
+                02 // Graduation Capstone · KSIU
+              </p>
+            </div>
 
-          <p className="font-mono2 text-xs sm:text-sm text-amber-700 dark:text-amber-400 tracking-[0.2em] uppercase mb-3">
-            02 // Senior Graduation Capstone · KSIU
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
-            Meet <span className="text-gradient">Phoenix</span>
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-stone-700 dark:text-stone-300 font-medium">
-            {phoenix.title}
-          </p>
-          <p className="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed text-sm sm:text-base">
-            {phoenix.description}
-          </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
+              Meet <span className="text-gradient">Phoenix</span>
+            </h2>
 
-          {/* Action CTAs */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#phoenix-lidar"
-              className="rounded-lg inline-flex items-center gap-2 px-5 py-2.5 border border-cyan-600/40 dark:border-cyan-400/40 bg-cyan-500/10 text-sm font-semibold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors"
-            >
-              <Radar size={15} /> 3D LiDAR Sim
-            </a>
-            <a
-              href="#phoenix-video"
-              className="rounded-lg inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-sm font-semibold text-stone-950 hover:brightness-110 transition-all shadow-lg shadow-orange-500/20"
-            >
-              <Play size={15} fill="currentColor" /> Watch Mission Demo
-            </a>
-            <a
-              href="#phoenix-architecture"
-              className="rounded-lg inline-flex items-center gap-2 px-4 py-2.5 border border-amber-500/35 bg-amber-500/10 text-sm font-medium text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors"
-            >
-              <Layers size={15} /> System Architecture
-            </a>
-            <a
-              href={phoenix.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg inline-flex items-center gap-2 px-5 py-2.5 border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300 transition-colors bg-[#fcf9f2]/75 dark:bg-[#0e1118]/75"
-            >
-              <Github size={16} /> Repository
-            </a>
-          </div>
-        </motion.div>
-
-        {/* Interactive 3D LiDAR Arena & Target-Lock Radar */}
-        <motion.div
-          id="phoenix-lidar"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <PhoenixLidar3D />
-        </motion.div>
-
-        {/* Video Showcase Section */}
-        <motion.div
-          id="phoenix-video"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-        >
-          <PhoenixVideoShowcase />
-        </motion.div>
-
-        {/* System Architecture & Hardware Anatomy Section */}
-        <motion.div
-          id="phoenix-architecture"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-        >
-          <PhoenixSystemArchitecture />
-        </motion.div>
-
-        {/* Key System Statistics (3D Tilt Telemetry Tiles) */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5"
-        >
-          {phoenix.stats.map((s) => (
-            <Tilt3DCard
-              key={s.label}
-              maxTilt={8}
-              reticles={false}
-              className="card-dark card-dark-hover rounded-xl px-4 py-5 text-center"
-            >
-              <div className="flex-1 flex flex-col justify-center">
-                <div className="font-pharaoh text-2xl sm:text-3xl font-bold text-gradient">
-                  {s.value}
-                </div>
-                <div className="mt-1.5 font-mono2 text-[10px] uppercase tracking-wider text-stone-600 dark:text-stone-400 leading-snug">
-                  {s.label}
-                </div>
-              </div>
-            </Tilt3DCard>
-          ))}
-        </motion.div>
-
-        {/* 6-Stage Mission Workflow */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="mt-16"
-        >
-          <div className="text-center max-w-xl mx-auto mb-8">
-            <span className="font-mono2 text-xs uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400 font-semibold">
-              // Turnkey Autonomous Sequence
-            </span>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100 mt-1">
-              6-Stage Mission Architecture
-            </h3>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1.5">
-              From overhead AI hazard identification to standoff lock and targeted water cannon discharge.
+            <p className="mt-3 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
+              An autonomous AI fire-detection, casualty assessment, and precision suppression robot
+              built with ROS 2, LiDAR SLAM, and a real-time web command center.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {phoenix.mission.map((m, i) => (
-              <Tilt3DCard
-                key={m.step}
-                maxTilt={6}
-                className="card-dark card-dark-hover rounded-xl p-5"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono2 text-amber-800 dark:text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/35">
-                    STAGE {m.step}
-                  </span>
-                  <span className="text-[11px] font-mono2 text-stone-400 dark:text-stone-500">
-                    0{i + 1} / 06
-                  </span>
-                </div>
-                <div className="font-display font-semibold text-base text-stone-900 dark:text-stone-100">
-                  {m.title}
-                </div>
-                <p className="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                  {m.text}
-                </p>
-              </Tilt3DCard>
-            ))}
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/12 border border-amber-500/30 font-mono2 text-[11px] text-amber-800 dark:text-amber-300 font-semibold">
+              <Trophy size={13} />
+              8th Place · Egypt AI & IoT 2026
+            </span>
           </div>
         </motion.div>
 
-        {/* Key Capabilities Highlights */}
-        <div className="mt-16">
-          <div className="text-center max-w-xl mx-auto mb-8">
-            <span className="font-mono2 text-xs uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400 font-semibold">
-              // Engineering Highlights
-            </span>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100 mt-1">
-              Key Capabilities & System Innovations
-            </h3>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {phoenix.highlights.map((h, i) => {
-              const Icon = highlightIcons[i % highlightIcons.length];
-              return (
-                <motion.div
-                  key={h.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-                >
-                  <Tilt3DCard maxTilt={6} className="card-dark card-dark-hover rounded-xl p-6 h-full">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center mb-4">
-                      <Icon size={19} className="text-amber-700 dark:text-amber-400" />
-                    </div>
-                    <h4 className="font-display font-semibold text-base text-stone-900 dark:text-stone-100">
-                      {h.title}
-                    </h4>
-                    <p className="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                      {h.text}
-                    </p>
-                  </Tilt3DCard>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Technical Software & Hardware Stack */}
+        {/* Single Unified Showcase Card */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-14 text-center"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, delay: 0.05 }}
+          className="mt-10 card-dark rounded-2xl p-5 sm:p-7 border border-amber-500/30"
         >
-          <div className="text-xs font-mono2 text-stone-500 dark:text-stone-400 uppercase tracking-[0.2em] mb-3.5">
-            Hardware, Firmware & Neural Frameworks
-          </div>
-          <div className="flex flex-wrap justify-center gap-2">
-            {phoenix.stack.map((t) => (
-              <span
-                key={t}
-                className="px-3 py-1.5 rounded-lg text-xs font-mono2 bg-[#fcf9f2]/85 dark:bg-[#0f131d]/85 border border-amber-500/25 text-stone-700 dark:text-stone-300"
-              >
-                {t}
-              </span>
-            ))}
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
+            {/* Left: Clean Tabbed Media Frame */}
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <div className="inline-flex p-1 rounded-lg bg-stone-200/70 dark:bg-stone-900/90 border border-amber-500/20">
+                  <button
+                    type="button"
+                    onClick={() => setMediaTab("video")}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-mono2 text-[11px] uppercase tracking-wider transition-all ${
+                      mediaTab === "video"
+                        ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-semibold shadow-sm"
+                        : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300"
+                    }`}
+                  >
+                    <Play size={12} fill={mediaTab === "video" ? "currentColor" : "none"} />
+                    Mission Demo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMediaTab("hardware")}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-mono2 text-[11px] uppercase tracking-wider transition-all ${
+                      mediaTab === "hardware"
+                        ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-semibold shadow-sm"
+                        : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300"
+                    }`}
+                  >
+                    <Camera size={12} />
+                    Physical Robot
+                  </button>
+                </div>
+
+                <span className="font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400 hidden sm:inline">
+                  {mediaTab === "video" ? "Gazebo & Command HUD" : "Hardware Prototype"}
+                </span>
+              </div>
+
+              <div className="rounded-xl overflow-hidden bg-stone-950 border border-amber-500/20 aspect-video shadow-lg">
+                {mediaTab === "video" ? (
+                  <video
+                    src={phoenix.videoSrc || "/Phoenix_Demo.mp4"}
+                    poster={phoenix.videoPoster || "/Phoenix_Overview.png"}
+                    playsInline
+                    controls
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src="/phoenix_robot_physical.png"
+                    alt="Phoenix physical autonomous firefighting robot"
+                    className="w-full h-full object-contain bg-stone-950"
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* Right: 4 Key Points + Core Stack + GitHub CTA */}
+            <div className="flex flex-col justify-between h-full">
+              <div className="space-y-4">
+                {coreHighlights.map((item) => (
+                  <div key={item.title} className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <item.icon size={17} className="text-amber-700 dark:text-amber-400" />
+                    </div>
+                    <div>
+                      <h3 className="font-display font-semibold text-sm sm:text-base text-stone-900 dark:text-stone-100 leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Core Stack */}
+              <div className="mt-6 pt-5 border-t border-amber-500/15 flex flex-wrap gap-1.5">
+                {coreStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-md text-[11px] font-mono2 bg-stone-200/70 dark:bg-stone-900/90 border border-amber-500/20 text-stone-700 dark:text-stone-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {/* Primary GitHub Button for Full Technical Details */}
+              <div className="mt-6">
+                <a
+                  href={phoenix.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full rounded-xl inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/20"
+                >
+                  <Github size={17} />
+                  <span>Full Architecture & Source on GitHub</span>
+                  <ArrowUpRight size={16} />
+                </a>
+                <p className="mt-2 text-center font-mono2 text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                  System diagrams, ROS 2 packages, firmware & full documentation
+                </p>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

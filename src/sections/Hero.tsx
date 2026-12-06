@@ -1,7 +1,17 @@
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { PharaonicTelemetryScene } from "@/components/PharaonicTelemetryScene";
-import { PharaohModel3D } from "@/components/PharaohModel3D";
+import { links, cv } from "@/data/content";
+import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
+
+const socials = [
+  { icon: Github, href: links.github, label: "GitHub" },
+  { icon: Linkedin, href: links.linkedin, label: "LinkedIn" },
+  { icon: KaggleIcon, href: links.kaggle, label: "Kaggle" },
+  { icon: CredlyIcon, href: links.credly, label: "Credly" },
+  { icon: UpworkIcon, href: links.upwork, label: "Upwork" },
+  { icon: Mail, href: "mailto:basselashraftmd@gmail.com", label: "Email" },
+];
 
 export function Hero() {
   return (
@@ -12,51 +22,114 @@ export function Hero() {
       {/* Interactive 3D WebGL Pharaonic Telemetry Backdrop */}
       <PharaonicTelemetryScene />
 
-      {/* Radial vignette so the real 3D GLB Avatar & monumental name own the stage */}
+      {/* Radial vignette so typography and CTAs stay crisp */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,168,67,0.12)_0%,rgba(7,8,12,0.52)_54%,rgba(7,8,12,0.96)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,168,67,0.12)_0%,rgba(7,8,12,0.58)_54%,rgba(7,8,12,0.96)_100%)]"
       />
 
-      {/* Minimalist Centerpiece Stage: Real 3D GLB Pharaonic Bassel + Monumental Name */}
-      <div className="relative z-10 mx-auto max-w-5xl w-full px-5 pt-16 pb-16 flex flex-col items-center text-center">
+      {/* Centerpiece Stage */}
+      <div className="relative z-10 mx-auto max-w-4xl w-full px-5 pt-24 pb-20 flex flex-col items-center text-center">
+        {/* Availability Pill */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: "easeOut" }}
-          className="relative"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/35 bg-amber-500/10 backdrop-blur-md text-[11px] font-mono2 tracking-wider text-amber-200 uppercase mb-7"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-12 rounded-full bg-gradient-to-tr from-amber-500/25 via-yellow-300/15 to-cyan-400/15 blur-3xl"
-          />
-          <PharaohModel3D variant="hero" />
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          Available for freelance & full-time opportunities
         </motion.div>
 
         {/* Monumental Engraved Name */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
-          className="-mt-3 sm:-mt-4 relative z-20"
+          transition={{ duration: 0.75, delay: 0.1, ease: "easeOut" }}
         >
-          <h1 className="font-pharaoh text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] font-bold tracking-[0.14em] uppercase leading-none">
+          <h1 className="font-pharaoh text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold tracking-[0.14em] uppercase leading-[1.06]">
             <span className="bg-gradient-to-b from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent drop-shadow-[0_6px_28px_rgba(212,168,67,0.38)]">
               Bassel Elbahnasy
             </span>
           </h1>
 
-          <div className="mt-3.5 flex items-center justify-center gap-3">
+          <div className="mt-4 flex items-center justify-center gap-3">
             <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-amber-400/70" />
-            <span className="font-mono2 text-[11px] sm:text-xs uppercase tracking-[0.32em] text-amber-200/80">
+            <span className="font-mono2 text-xs sm:text-sm uppercase tracking-[0.32em] text-amber-200/85">
               Computer Engineer
             </span>
             <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-amber-400/70" />
           </div>
         </motion.div>
+
+        {/* Concise Positioning */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.2, ease: "easeOut" }}
+          className="mt-6 max-w-2xl text-sm sm:text-base text-stone-300/90 leading-relaxed"
+        >
+          Building intelligent systems across{" "}
+          <span className="text-amber-200 font-medium">Data Science</span>,{" "}
+          <span className="text-amber-200 font-medium">Autonomous Robotics</span>,{" "}
+          <span className="text-amber-200 font-medium">Cybersecurity</span>, and{" "}
+          <span className="text-amber-200 font-medium">Cloud Engineering</span>.
+        </motion.p>
+
+        {/* Primary CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.3, ease: "easeOut" }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-3"
+        >
+          <a
+            href="#projects"
+            className="rounded-xl px-6 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/20"
+          >
+            Explore Systems
+          </a>
+          <a
+            href={cv.href}
+            download={cv.fileName}
+            className="rounded-xl px-5 py-3 border border-amber-400/40 bg-black/30 backdrop-blur-md text-amber-200 font-semibold text-sm hover:bg-amber-500/15 transition-colors inline-flex items-center gap-2"
+          >
+            <Download size={15} />
+            {cv.label}
+          </a>
+          <a
+            href={links.upwork}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-xl px-5 py-3 border border-stone-700 bg-black/30 backdrop-blur-md text-stone-200 font-semibold text-sm hover:border-amber-500/60 hover:text-amber-200 transition-colors"
+          >
+            Hire on Upwork
+          </a>
+        </motion.div>
+
+        {/* Social Links */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.75, delay: 0.42 }}
+          className="mt-8 flex items-center justify-center gap-1.5"
+        >
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={s.label}
+              className="p-2.5 rounded-lg border border-transparent hover:border-amber-400/35 text-stone-400 hover:text-amber-300 hover:bg-amber-500/10 transition-all"
+            >
+              <s.icon size={18} />
+            </a>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Scroll-to-Reveal Cue (Dead-Centered) */}
+      {/* Scroll-to-Reveal Cue */}
       <div className="pointer-events-none absolute z-20 bottom-6 inset-x-0 flex justify-center">
         <motion.a
           href="#about"
