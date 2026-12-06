@@ -10,7 +10,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useState, type ComponentType } from "react";
-import { links, emails, cv } from "@/data/content";
+import { links, emails, cv, roleCvs } from "@/data/content";
 import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
 import { SpotlightCard } from "@/components/SpotlightCard";
 
@@ -31,6 +31,7 @@ const profiles: {
 export function Contact() {
   const [copied, setCopied] = useState<string | null>(null);
   const [showAltEmails, setShowAltEmails] = useState(false);
+  const [showRoleCvs, setShowRoleCvs] = useState(false);
 
   const primaryEmail = emails.find((e) => e.primary) ?? emails[0];
   const altEmails = emails.filter((e) => e.address !== primaryEmail.address);
@@ -167,13 +168,13 @@ export function Contact() {
           )}
         </motion.div>
 
-        {/* CV Download */}
+        {/* CV Download + Role-Tailored CV Picker */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.55, delay: 0.05 }}
-          className="mt-8 flex flex-col items-center gap-2.5"
+          className="mt-8 max-w-2xl mx-auto flex flex-col items-center gap-2.5"
         >
           <a
             href={cv.href}
@@ -181,11 +182,50 @@ export function Contact() {
             className="rounded-xl inline-flex items-center gap-2.5 px-6 py-3 border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/15 text-amber-800 dark:text-amber-200 font-semibold text-sm tracking-wide transition-all"
           >
             <Download size={16} />
-            Download my CV
+            Download Flagship CV
           </a>
           <p className="font-mono2 text-[11px] text-stone-500 dark:text-stone-400 tracking-wider uppercase">
             {cv.detail}
           </p>
+
+          <button
+            type="button"
+            onClick={() => setShowRoleCvs((v) => !v)}
+            className="mt-1 inline-flex items-center gap-1.5 font-mono2 text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors"
+          >
+            <span>
+              {showRoleCvs ? "Hide role-tailored CVs" : "Or download a role-tailored CV (6 tracks)"}
+            </span>
+            <ChevronDown
+              size={13}
+              className={`transition-transform duration-200 ${showRoleCvs ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          <AnimatePresence>
+            {showRoleCvs && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="w-full overflow-hidden"
+              >
+                <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {roleCvs.map((item) => (
+                    <a
+                      key={item.role}
+                      href={item.href}
+                      download={item.fileName}
+                      className="card-dark card-dark-hover rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-medium text-stone-700 dark:text-stone-200 hover:text-amber-700 dark:hover:text-amber-200 transition-colors"
+                    >
+                      <span className="truncate">{item.role}</span>
+                      <Download size={13} className="text-amber-600 dark:text-amber-400 shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
 
         {/* Spotlight Profile Tiles */}

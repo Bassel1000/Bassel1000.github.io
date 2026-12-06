@@ -13,11 +13,44 @@ export const links = {
  * To publish an updated CV, replace that PDF — no code change needed.
  */
 export const cv = {
-  href: "/Bassel_Elbahnasy_CV.pdf",
-  fileName: "Bassel_Elbahnasy_CV.pdf",
+  href: "/cv/Bassel_Elbahnasy_CV_Computer_Engineer.pdf",
+  fileName: "Bassel_Elbahnasy_CV_Computer_Engineer.pdf",
   label: "Download CV",
-  detail: "PDF · 302 KB",
+  detail: "PDF · 101 KB · Computer Engineer (Full Overview)",
 };
+
+export const roleCvs = [
+  {
+    role: "AI Engineer",
+    href: "/cv/Bassel_Elbahnasy_CV_AI_Engineer.pdf",
+    fileName: "Bassel_Elbahnasy_CV_AI_Engineer.pdf",
+  },
+  {
+    role: "Data Scientist",
+    href: "/cv/Bassel_Elbahnasy_CV_Data_Scientist.pdf",
+    fileName: "Bassel_Elbahnasy_CV_Data_Scientist.pdf",
+  },
+  {
+    role: "Data Engineer",
+    href: "/cv/Bassel_Elbahnasy_CV_Data_Engineer.pdf",
+    fileName: "Bassel_Elbahnasy_CV_Data_Engineer.pdf",
+  },
+  {
+    role: "Data Analyst",
+    href: "/cv/Bassel_Elbahnasy_CV_Data_Analyst.pdf",
+    fileName: "Bassel_Elbahnasy_CV_Data_Analyst.pdf",
+  },
+  {
+    role: "Robotics Engineer",
+    href: "/cv/Bassel_Elbahnasy_CV_Robotics_Engineer.pdf",
+    fileName: "Bassel_Elbahnasy_CV_Robotics_Engineer.pdf",
+  },
+  {
+    role: "Cybersecurity Engineer",
+    href: "/cv/Bassel_Elbahnasy_CV_Cybersecurity_Engineer.pdf",
+    fileName: "Bassel_Elbahnasy_CV_Cybersecurity_Engineer.pdf",
+  },
+];
 
 export const emails = [
   { address: "basselashraftmd@gmail.com", primary: true },
