@@ -74,7 +74,7 @@ export function Phoenix() {
             </div>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
-              Meet <span className="text-gradient">Phoenix</span>
+              Meet <span className="text-gradient-fire">Phoenix</span>
             </h2>
 
             <p className="mt-3 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">

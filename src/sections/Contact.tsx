@@ -1,9 +1,18 @@
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Copy, Check, ArrowUpRight, Download } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  Copy,
+  Check,
+  ArrowUpRight,
+  Download,
+  ChevronDown,
+} from "lucide-react";
 import { useState, type ComponentType } from "react";
 import { links, emails, cv } from "@/data/content";
 import { KaggleIcon, CredlyIcon, UpworkIcon } from "@/components/BrandIcons";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 const profiles: {
   name: string;
@@ -12,15 +21,19 @@ const profiles: {
   icon: ComponentType<{ size?: number }>;
   color: string;
 }[] = [
-  { name: "GitHub", handle: "@Bassel1000", href: links.github, icon: Github, color: "hover:border-amber-500/60" },
-  { name: "LinkedIn", handle: "bassel-elbahnasy", href: links.linkedin, icon: Linkedin, color: "hover:border-sky-500/60" },
-  { name: "Kaggle", handle: "basselashraf", href: links.kaggle, icon: KaggleIcon, color: "hover:border-cyan-500/60" },
-  { name: "Credly", handle: "bassel-el-bahnasy", href: links.credly, icon: CredlyIcon, color: "hover:border-orange-500/60" },
-  { name: "Upwork", handle: "Freelance services", href: links.upwork, icon: UpworkIcon, color: "hover:border-emerald-500/60" },
+  { name: "GitHub", handle: "@Bassel1000", href: links.github, icon: Github, color: "hover:border-amber-400/50" },
+  { name: "LinkedIn", handle: "bassel-elbahnasy", href: links.linkedin, icon: Linkedin, color: "hover:border-sky-400/50" },
+  { name: "Kaggle", handle: "basselashraf", href: links.kaggle, icon: KaggleIcon, color: "hover:border-cyan-400/50" },
+  { name: "Credly", handle: "bassel-el-bahnasy", href: links.credly, icon: CredlyIcon, color: "hover:border-orange-400/50" },
+  { name: "Upwork", handle: "Freelance services", href: links.upwork, icon: UpworkIcon, color: "hover:border-emerald-400/50" },
 ];
 
 export function Contact() {
   const [copied, setCopied] = useState<string | null>(null);
+  const [showAltEmails, setShowAltEmails] = useState(false);
+
+  const primaryEmail = emails.find((e) => e.primary) ?? emails[0];
+  const altEmails = emails.filter((e) => e.address !== primaryEmail.address);
 
   const copy = (addr: string) => {
     navigator.clipboard?.writeText(addr).catch(() => {});
@@ -30,7 +43,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[70rem] h-[22rem] bg-gradient-to-t from-amber-500/15 dark:from-amber-600/15 to-transparent blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[64rem] h-[20rem] bg-gradient-to-t from-amber-500/12 dark:from-amber-400/10 to-transparent blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
@@ -44,68 +57,114 @@ export function Contact() {
             06 // Establish Uplink
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
-            The future is data-driven.
-            <br />
-            <span className="text-gradient">And it starts today.</span>
+            Let&apos;s engineer something{" "}
+            <span className="text-gradient">remarkable.</span>
           </h2>
           <p className="mt-5 text-stone-600 dark:text-stone-400 leading-relaxed">
-            Whether it's a data project, an ML problem, a robotics build, or a freelance engagement —
-            my inbox is open. I usually reply within a day.
+            Whether it&apos;s a data pipeline, an ML model, a robotics build, or a full-time role —
+            my inbox is open and I typically reply within a day.
           </p>
         </motion.div>
 
-        {/* Emails */}
+        {/* Streamlined Primary Email + CV Action Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.55 }}
-          className="mt-12 max-w-2xl mx-auto space-y-3"
+          className="mt-12 max-w-2xl mx-auto"
         >
-          {emails.map((e) => (
-            <div
-              key={e.address}
-              className={`card-dark rounded-xl px-5 py-3.5 flex items-center justify-between gap-3 ${
-                e.primary ? "border-amber-500/55 dark:border-amber-400/50 shadow-md shadow-amber-500/10" : ""
-              }`}
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <Mail
-                  size={17}
-                  className={e.primary ? "text-amber-600 dark:text-amber-400" : "text-stone-400 dark:text-stone-500"}
-                />
-                <span className="font-mono2 text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 truncate">
-                  {e.address}
-                </span>
-                {e.primary && (
-                  <span className="font-mono2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35 shrink-0">
-                    Primary
-                  </span>
-                )}
+          <div className="card-dark rounded-2xl p-4 sm:p-5 border border-amber-500/35 dark:border-amber-300/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/12 border border-amber-500/25 flex items-center justify-center shrink-0">
+                <Mail size={18} className="text-amber-700 dark:text-amber-300" />
               </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => copy(e.address)}
-                  className="p-1.5 rounded-lg text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-500/10 transition-colors"
-                  aria-label={`Copy ${e.address}`}
-                >
-                  {copied === e.address ? (
-                    <Check size={15} className="text-emerald-600 dark:text-emerald-400" />
-                  ) : (
-                    <Copy size={15} />
-                  )}
-                </button>
-                <a
-                  href={`mailto:${e.address}`}
-                  className="p-1.5 rounded-lg text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-500/10 transition-colors"
-                  aria-label={`Email ${e.address}`}
-                >
-                  <ArrowUpRight size={15} />
-                </a>
+              <div className="min-w-0">
+                <div className="font-mono2 text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400">
+                  Primary Email
+                </div>
+                <div className="font-mono2 text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+                  {primaryEmail.address}
+                </div>
               </div>
             </div>
-          ))}
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => copy(primaryEmail.address)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-900/10 dark:border-white/10 text-xs font-mono2 uppercase tracking-wider text-stone-700 dark:text-stone-200 hover:border-amber-500/45 hover:text-amber-700 dark:hover:text-amber-300 transition-colors"
+              >
+                {copied === primaryEmail.address ? (
+                  <>
+                    <Check size={14} className="text-emerald-500" /> Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy size={14} /> Copy
+                  </>
+                )}
+              </button>
+              <a
+                href={`mailto:${primaryEmail.address}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-stone-950 font-semibold text-xs uppercase tracking-wider hover:brightness-105 transition-all shadow-sm"
+              >
+                Email Me <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </div>
+
+          {/* Optional Alternative Addresses Toggle */}
+          {altEmails.length > 0 && (
+            <div className="mt-3 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAltEmails((v) => !v)}
+                className="inline-flex items-center gap-1.5 font-mono2 text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors"
+              >
+                <span>
+                  {showAltEmails
+                    ? "Hide alternative addresses"
+                    : `${altEmails.length} alternative addresses`}
+                </span>
+                <ChevronDown
+                  size={13}
+                  className={`transition-transform duration-200 ${showAltEmails ? "rotate-180" : ""}`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {showAltEmails && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-3 grid sm:grid-cols-3 gap-2">
+                      {altEmails.map((e) => (
+                        <button
+                          key={e.address}
+                          type="button"
+                          onClick={() => copy(e.address)}
+                          className="card-dark rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:border-amber-500/40 transition-colors"
+                        >
+                          <span className="font-mono2 text-[11px] text-stone-700 dark:text-stone-300 truncate">
+                            {e.address}
+                          </span>
+                          {copied === e.address ? (
+                            <Check size={13} className="text-emerald-500 shrink-0" />
+                          ) : (
+                            <Copy size={13} className="text-stone-400 shrink-0" />
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
         </motion.div>
 
         {/* CV Download */}
@@ -114,22 +173,22 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.55, delay: 0.05 }}
-          className="mt-10 flex flex-col items-center gap-3"
+          className="mt-8 flex flex-col items-center gap-2.5"
         >
           <a
             href={cv.href}
             download={cv.fileName}
-            className="rounded-lg inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/25"
+            className="rounded-xl inline-flex items-center gap-2.5 px-6 py-3 border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/15 text-amber-800 dark:text-amber-200 font-semibold text-sm tracking-wide transition-all"
           >
-            <Download size={17} />
+            <Download size={16} />
             Download my CV
           </a>
-          <p className="font-mono2 text-xs text-stone-500 dark:text-stone-400 tracking-wider uppercase">
+          <p className="font-mono2 text-[11px] text-stone-500 dark:text-stone-400 tracking-wider uppercase">
             {cv.detail}
           </p>
         </motion.div>
 
-        {/* 3D Tilt Profile Tiles */}
+        {/* Spotlight Profile Tiles */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -138,14 +197,12 @@ export function Contact() {
           className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 max-w-4xl mx-auto"
         >
           {profiles.map((p) => (
-            <Tilt3DCard
+            <SpotlightCard
               key={p.name}
-              maxTilt={8}
-              reticles={false}
               asLink={{ href: p.href, target: "_blank", rel: "noreferrer" }}
-              className={`card-dark card-dark-hover rounded-xl px-4 py-5 text-center ${p.color}`}
+              className={`card-dark card-dark-hover rounded-2xl px-4 py-5 text-center ${p.color}`}
             >
-              <div className="w-10 h-10 mx-auto rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-stone-700 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+              <div className="w-10 h-10 mx-auto rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-stone-700 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
                 <p.icon size={18} />
               </div>
               <div className="mt-3 font-display text-sm font-bold text-stone-900 dark:text-stone-100">
@@ -154,17 +211,17 @@ export function Contact() {
               <div className="mt-0.5 font-mono2 text-[10px] text-stone-500 dark:text-stone-400 truncate">
                 {p.handle}
               </div>
-            </Tilt3DCard>
+            </SpotlightCard>
           ))}
         </motion.div>
       </div>
 
       {/* Footer */}
-      <footer className="relative mt-20 border-t border-amber-600/20 dark:border-amber-400/15">
+      <footer className="relative mt-20 border-t border-stone-900/10 dark:border-white/[0.08]">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 rounded-lg bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/45 flex items-center justify-center">
-              <span className="font-pharaoh font-bold text-xs bg-gradient-to-br from-amber-600 to-orange-600 dark:from-amber-200 dark:to-orange-400 bg-clip-text text-transparent">
+            <div className="w-7 h-7 rounded-lg bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/40 flex items-center justify-center">
+              <span className="font-pharaoh font-bold text-xs bg-gradient-to-br from-amber-600 to-amber-800 dark:from-amber-200 dark:to-amber-400 bg-clip-text text-transparent">
                 BE
               </span>
             </div>

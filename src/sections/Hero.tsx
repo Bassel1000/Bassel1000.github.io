@@ -85,14 +85,14 @@ export function Hero() {
         >
           <a
             href="#projects"
-            className="rounded-xl px-6 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-lg shadow-amber-500/20"
+            className="rounded-xl px-6 py-3 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 text-stone-950 font-semibold text-sm tracking-wide hover:brightness-105 transition-all shadow-lg shadow-amber-500/15"
           >
             Explore Systems
           </a>
           <a
             href={cv.href}
             download={cv.fileName}
-            className="rounded-xl px-5 py-3 border border-amber-400/40 bg-black/30 backdrop-blur-md text-amber-200 font-semibold text-sm hover:bg-amber-500/15 transition-colors inline-flex items-center gap-2"
+            className="rounded-xl px-5 py-3 border border-amber-300/30 bg-white/[0.04] backdrop-blur-md text-amber-100 font-semibold text-sm hover:bg-amber-400/15 hover:border-amber-300/50 transition-colors inline-flex items-center gap-2"
           >
             <Download size={15} />
             {cv.label}
@@ -101,7 +101,7 @@ export function Hero() {
             href={links.upwork}
             target="_blank"
             rel="noreferrer"
-            className="rounded-xl px-5 py-3 border border-stone-700 bg-black/30 backdrop-blur-md text-stone-200 font-semibold text-sm hover:border-amber-500/60 hover:text-amber-200 transition-colors"
+            className="rounded-xl px-5 py-3 border border-white/15 bg-white/[0.03] backdrop-blur-md text-stone-200 font-semibold text-sm hover:border-amber-300/45 hover:text-amber-200 transition-colors"
           >
             Hire on Upwork
           </a>
@@ -128,6 +128,12 @@ export function Hero() {
           ))}
         </motion.div>
       </div>
+
+      {/* Smooth bottom transition into page surface */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#f6f1e7] dark:to-[#07080c] z-10"
+      />
 
       {/* Scroll-to-Reveal Cue */}
       <div className="pointer-events-none absolute z-20 bottom-6 inset-x-0 flex justify-center">

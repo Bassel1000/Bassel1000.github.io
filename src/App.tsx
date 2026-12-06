@@ -24,6 +24,11 @@ function SectionDivider() {
 function AppContent() {
   return (
     <div className="relative min-h-screen bg-[#f6f1e7] dark:bg-[#07080c] text-stone-900 dark:text-stone-200 antialiased transition-colors duration-300 overflow-x-hidden">
+      {/* Subtle tactile film grain overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[5] bg-grain opacity-[0.03] dark:opacity-[0.04]"
+      />
       <HieroglyphicSideRails />
       <Nav />
       <main className="relative z-10">

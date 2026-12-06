@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Github, Star, Cpu } from "lucide-react";
 import { projects, moreProjects, links, type Project } from "@/data/content";
-import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 const categories: Array<"All" | Project["category"]> = [
   "All",
@@ -15,16 +15,125 @@ const categories: Array<"All" | Project["category"]> = [
 
 const categoryColors: Record<string, string> = {
   "Machine Learning":
-    "text-cyan-800 bg-cyan-500/15 border-cyan-600/30 dark:text-cyan-300 dark:bg-cyan-500/10 dark:border-cyan-400/30",
+    "text-cyan-800 bg-cyan-500/12 border-cyan-600/25 dark:text-cyan-300 dark:bg-cyan-500/10 dark:border-cyan-400/25",
   Hardware:
-    "text-orange-800 bg-orange-500/15 border-orange-600/30 dark:text-orange-300 dark:bg-orange-500/10 dark:border-orange-400/30",
+    "text-orange-800 bg-orange-500/12 border-orange-600/25 dark:text-orange-300 dark:bg-orange-500/10 dark:border-orange-400/25",
   "Data Engineering":
-    "text-violet-800 bg-violet-500/15 border-violet-600/30 dark:text-violet-300 dark:bg-violet-500/10 dark:border-violet-400/30",
+    "text-violet-800 bg-violet-500/12 border-violet-600/25 dark:text-violet-300 dark:bg-violet-500/10 dark:border-violet-400/25",
   Systems:
-    "text-emerald-800 bg-emerald-500/15 border-emerald-600/30 dark:text-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-400/30",
+    "text-emerald-800 bg-emerald-500/12 border-emerald-600/25 dark:text-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-400/25",
   Software:
-    "text-amber-800 bg-amber-500/15 border-amber-600/35 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-400/30",
+    "text-amber-800 bg-amber-500/12 border-amber-600/30 dark:text-amber-200 dark:bg-amber-500/10 dark:border-amber-400/25",
 };
+
+function KyberVisual() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-full min-h-[168px] rounded-xl bg-stone-950/90 border border-white/[0.08] p-4 flex flex-col justify-between overflow-hidden"
+    >
+      <div className="flex items-center justify-between font-mono2 text-[10px] uppercase tracking-widest text-amber-300/80">
+        <span>NTT Butterfly · RTL</span>
+        <span className="text-emerald-400">ML-KEM</span>
+      </div>
+      <svg viewBox="0 0 220 96" className="w-full h-24 my-1">
+        <defs>
+          <linearGradient id="kyberGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#fde68a" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#d97706" stopOpacity="0.9" />
+          </linearGradient>
+        </defs>
+        {/* Butterfly cross connections */}
+        <g stroke="url(#kyberGold)" strokeWidth="1.2" strokeOpacity="0.55" fill="none">
+          <path d="M24 20 L84 20 M24 76 L84 76 M24 20 L84 76 M24 76 L84 20" />
+          <path d="M84 20 L144 48 M84 76 L144 48 M144 48 L196 24 M144 48 L196 72" />
+        </g>
+        {/* Nodes */}
+        {[
+          [24, 20, "a₀"],
+          [24, 76, "a₁"],
+          [84, 20, "ω"],
+          [84, 76, "mod q"],
+          [144, 48, "ALU"],
+          [196, 24, "y₀"],
+          [196, 72, "y₁"],
+        ].map(([cx, cy, label]) => (
+          <g key={String(label)}>
+            <circle
+              cx={Number(cx)}
+              cy={Number(cy)}
+              r="11"
+              fill="#0c0e15"
+              stroke="#e2be6d"
+              strokeOpacity="0.7"
+              strokeWidth="1.2"
+            />
+            <text
+              x={Number(cx)}
+              y={Number(cy) + 3}
+              textAnchor="middle"
+              fill="#fef3c7"
+              fontSize="7.5"
+              fontFamily="JetBrains Mono, monospace"
+            >
+              {label}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <div className="flex items-center justify-between font-mono2 text-[9px] text-stone-400 uppercase tracking-wider">
+        <span>Dual-Port RAM</span>
+        <span>FSM Verified</span>
+      </div>
+    </div>
+  );
+}
+
+function AnkhvaultVisual() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-full min-h-[168px] rounded-xl bg-stone-950/90 border border-white/[0.08] p-4 flex flex-col justify-between overflow-hidden"
+    >
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-amber-400/75" />
+          <span className="w-2 h-2 rounded-full bg-stone-600" />
+          <span className="w-2 h-2 rounded-full bg-stone-700" />
+        </div>
+        <span className="font-mono2 text-[10px] uppercase tracking-widest text-amber-300/80">
+          AES-256 · Tauri 2.0
+        </span>
+      </div>
+
+      <div className="my-2 space-y-2">
+        <div className="flex items-center justify-between rounded-lg bg-white/[0.04] border border-white/[0.07] px-3 py-2">
+          <span className="font-mono2 text-[10px] text-stone-300">RUST CORE ENGINE</span>
+          <span className="font-mono2 text-[10px] text-emerald-400">95% REV SPLIT</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-lg bg-amber-500/10 border border-amber-400/20 px-2.5 py-2">
+            <div className="font-mono2 text-[9px] text-amber-300/80 uppercase">Protocol</div>
+            <div className="font-display text-xs font-semibold text-stone-100 mt-0.5">
+              x402 Web3
+            </div>
+          </div>
+          <div className="rounded-lg bg-cyan-500/10 border border-cyan-400/20 px-2.5 py-2">
+            <div className="font-mono2 text-[9px] text-cyan-300/80 uppercase">Vault DB</div>
+            <div className="font-display text-xs font-semibold text-stone-100 mt-0.5">
+              Binary Enc
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between font-mono2 text-[9px] text-stone-400 uppercase tracking-wider">
+        <span>Native Desktop</span>
+        <span>Zero-Bloat UI</span>
+      </div>
+    </div>
+  );
+}
 
 export function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | Project["category"]>("All");
@@ -78,8 +187,8 @@ export function Projects() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-lg px-3.5 py-1.5 font-mono2 text-xs uppercase tracking-wider transition-all flex items-center gap-2 ${
                   active
-                    ? "bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-semibold shadow-md shadow-amber-500/20"
-                    : "card-dark text-stone-600 dark:text-stone-300 hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300"
+                    ? "bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-stone-950 font-semibold shadow-sm"
+                    : "card-dark text-stone-600 dark:text-stone-300 hover:border-amber-500/45 hover:text-amber-700 dark:hover:text-amber-300"
                 }`}
               >
                 <span>{cat}</span>
@@ -97,81 +206,99 @@ export function Projects() {
           })}
         </div>
 
-        {/* 3D Tilt Project Grid */}
+        {/* Bento Spotlight Project Grid */}
         <motion.div layout className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((p, i) => {
-              const isFlagship =
-                selectedCategory === "All" &&
-                (p.name === "CRYSTALS-Kyber NTT Accelerator" || p.name === "Ankhvault");
+              const isKyber = p.name === "CRYSTALS-Kyber NTT Accelerator";
+              const isAnkhvault = p.name === "Ankhvault";
+              const isBentoWide = selectedCategory === "All" && (isKyber || isAnkhvault);
+
               return (
                 <motion.div
                   layout
                   key={p.name}
-                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35, delay: (i % 3) * 0.05 }}
-                  className={isFlagship ? "md:col-span-2 lg:col-span-1" : ""}
+                  transition={{ duration: 0.32, delay: (i % 3) * 0.04 }}
+                  className={isBentoWide ? "md:col-span-2" : ""}
                 >
-                  <Tilt3DCard
-                    maxTilt={7}
+                  <SpotlightCard
                     asLink={{ href: p.repo, target: "_blank", rel: "noreferrer" }}
-                    className={`card-dark card-dark-hover rounded-xl p-6 h-full flex flex-col ${
-                      isFlagship ? "border-amber-500/45 dark:border-amber-400/45" : ""
+                    className={`card-dark card-dark-hover rounded-2xl p-6 h-full ${
+                      isBentoWide
+                        ? "border-amber-600/25 dark:border-amber-300/20"
+                        : ""
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span
-                          className={`font-mono2 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-lg border ${
-                            categoryColors[p.category] ||
-                            "text-stone-700 bg-stone-100 border-stone-300 dark:text-stone-300 dark:bg-stone-800 dark:border-stone-700"
-                          }`}
-                        >
-                          {p.category}
-                        </span>
-                        <span className="font-mono2 text-[10px] text-stone-400 dark:text-stone-500">
-                          {p.language}
-                        </span>
+                    <div
+                      className={
+                        isBentoWide
+                          ? "grid sm:grid-cols-[1.15fr_0.85fr] gap-6 h-full items-stretch"
+                          : "flex flex-col h-full"
+                      }
+                    >
+                      <div className="flex flex-col h-full">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span
+                              className={`font-mono2 text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-md border ${
+                                categoryColors[p.category] ||
+                                "text-stone-700 bg-stone-100 border-stone-300 dark:text-stone-300 dark:bg-stone-800 dark:border-stone-700"
+                              }`}
+                            >
+                              {p.category}
+                            </span>
+                            <span className="font-mono2 text-[10px] text-stone-400 dark:text-stone-500">
+                              {p.language}
+                            </span>
+                          </div>
+                          <ArrowUpRight
+                            size={18}
+                            className="text-stone-400 dark:text-stone-500 group-hover:text-amber-600 dark:group-hover:text-amber-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                          />
+                        </div>
+
+                        <h3 className="mt-4 font-display text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-200 transition-colors">
+                          {p.name}
+                        </h3>
+                        <p className="font-mono2 text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                          {p.tagline}
+                        </p>
+                        <p className="mt-3 text-sm text-stone-600 dark:text-stone-400 leading-relaxed flex-1">
+                          {p.description}
+                        </p>
+
+                        {p.highlight && (
+                          <div className="mt-4 inline-flex items-center gap-1.5 font-mono2 text-xs text-amber-700 dark:text-amber-300 font-semibold">
+                            <Star
+                              size={13}
+                              className="fill-amber-500 text-amber-500 dark:fill-amber-300 dark:text-amber-300"
+                            />
+                            {p.highlight}
+                          </div>
+                        )}
+
+                        <div className="mt-4 pt-4 border-t border-stone-900/10 dark:border-white/[0.08] flex flex-wrap gap-1.5">
+                          {p.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="font-mono2 text-[10px] px-2 py-1 rounded bg-stone-200/70 dark:bg-white/[0.04] text-stone-700 dark:text-stone-300 border border-stone-900/10 dark:border-white/[0.08]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                      <ArrowUpRight
-                        size={18}
-                        className="text-stone-400 dark:text-stone-500 group-hover:text-amber-600 dark:group-hover:text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                      />
+
+                      {isBentoWide && (
+                        <div className="hidden sm:block">
+                          {isKyber ? <KyberVisual /> : <AnkhvaultVisual />}
+                        </div>
+                      )}
                     </div>
-
-                    <h3 className="mt-4 font-display text-lg font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
-                      {p.name}
-                    </h3>
-                    <p className="font-mono2 text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
-                      {p.tagline}
-                    </p>
-                    <p className="mt-3 text-sm text-stone-600 dark:text-stone-400 leading-relaxed flex-1">
-                      {p.description}
-                    </p>
-
-                    {p.highlight && (
-                      <div className="mt-4 inline-flex items-center gap-1.5 font-mono2 text-xs text-amber-700 dark:text-amber-300 font-semibold">
-                        <Star
-                          size={13}
-                          className="fill-amber-500 text-amber-500 dark:fill-amber-400 dark:text-amber-400"
-                        />
-                        {p.highlight}
-                      </div>
-                    )}
-
-                    <div className="mt-4 pt-4 border-t border-amber-500/15 flex flex-wrap gap-1.5">
-                      {p.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono2 text-[10px] px-2 py-1 rounded bg-stone-200/70 dark:bg-stone-900/90 text-stone-700 dark:text-stone-300 border border-amber-500/15"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </Tilt3DCard>
+                  </SpotlightCard>
                 </motion.div>
               );
             })}
@@ -184,7 +311,7 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-10 card-dark rounded-xl p-6 sm:p-8 border border-amber-500/20"
+          className="mt-10 card-dark rounded-2xl p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-display font-bold text-stone-900 dark:text-stone-100">
@@ -211,7 +338,7 @@ export function Projects() {
             href={`${links.github}?tab=repositories`}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-2 font-mono2 text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-400 hover:text-orange-600 dark:hover:text-amber-300 transition-colors"
+            className="mt-6 inline-flex items-center gap-2 font-mono2 text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-300 hover:text-amber-600 dark:hover:text-amber-200 transition-colors"
           >
             <Github size={15} /> Browse all repositories
           </a>

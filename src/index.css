@@ -109,58 +109,81 @@
     font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 
-  /* Gold + Thermal Ember Metallic Gradient */
+  /* Brushed Champagne Gold Gradient */
   .text-gradient {
-    background: linear-gradient(120deg, #b47b1b 0%, #d97706 48%, #ea580c 100%);
+    background: linear-gradient(120deg, #9a6b19 0%, #c6922c 50%, #a16207 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .dark .text-gradient {
-    background: linear-gradient(120deg, #fef08a 0%, #d4a843 45%, #f97316 100%);
+    background: linear-gradient(120deg, #fcf4d9 0%, #e2be6d 48%, #b9892f 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  /* Thermal Ember Gradient (reserved for Phoenix) */
+  .text-gradient-fire {
+    background: linear-gradient(120deg, #b45309 0%, #ea580c 55%, #dc2626 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .text-gradient-fire {
+    background: linear-gradient(120deg, #fef08a 0%, #f59e0b 48%, #f97316 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Subtle Editorial Film Grain */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
   /* Telemetry coordinate grid */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(180, 123, 27, 0.075) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(180, 123, 27, 0.075) 1px, transparent 1px);
+      linear-gradient(to right, rgba(180, 123, 27, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(180, 123, 27, 0.065) 1px, transparent 1px);
     background-size: 48px 48px;
   }
   .dark .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(212, 168, 67, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(212, 168, 67, 0.055) 1px, transparent 1px);
+      linear-gradient(to right, rgba(212, 168, 67, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212, 168, 67, 0.045) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
-  /* Neo-Pharaonic Obsidian & Sandstone Panels */
+  /* Refined Obsidian & Sandstone Surfaces (hairline default, gold glow on hover) */
   .card-dark {
-    background: rgba(252, 249, 242, 0.84);
-    border: 1px solid rgba(180, 123, 27, 0.22);
+    background: rgba(252, 249, 242, 0.86);
+    border: 1px solid rgba(28, 25, 23, 0.09);
     backdrop-filter: blur(14px);
-    box-shadow: 0 8px 30px -12px rgba(92, 62, 18, 0.12);
+    box-shadow: 0 4px 20px -10px rgba(45, 32, 12, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   }
   .dark .card-dark {
-    background: linear-gradient(155deg, rgba(16, 19, 28, 0.78) 0%, rgba(10, 12, 18, 0.86) 100%);
-    border: 1px solid rgba(212, 168, 67, 0.2);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 12px 36px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(254, 240, 138, 0.06);
+    background: linear-gradient(160deg, rgba(17, 20, 29, 0.82) 0%, rgba(10, 12, 18, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .card-dark-hover {
-    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
   }
   .card-dark-hover:hover {
-    border-color: rgba(180, 123, 27, 0.55);
-    box-shadow: 0 20px 40px -16px rgba(180, 123, 27, 0.22);
+    border-color: rgba(180, 123, 27, 0.48);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -14px rgba(154, 107, 25, 0.18);
   }
   .dark .card-dark-hover:hover {
-    border-color: rgba(212, 168, 67, 0.55);
-    box-shadow: 0 22px 46px -18px rgba(212, 168, 67, 0.22), 0 0 20px -6px rgba(34, 211, 238, 0.12);
+    border-color: rgba(226, 190, 109, 0.42);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 42px -18px rgba(212, 168, 67, 0.18), 0 0 0 1px rgba(226, 190, 109, 0.12);
   }
 
   /* Section Divider Hairline with Gold Diamond */

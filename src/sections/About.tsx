@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import portraitImg from "@/assets/hero.webp";
 
 const facts = [
@@ -88,18 +89,20 @@ export function About() {
             />
             <Tilt3DCard
               maxTilt={4}
-              className="relative card-dark rounded-2xl p-3 border border-amber-500/35 overflow-hidden shadow-xl"
+              className="relative card-dark rounded-2xl p-2.5 overflow-hidden shadow-xl"
             >
-              <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-stone-950">
+              <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-stone-950 group/portrait">
                 <img
                   src={portraitImg}
                   alt="Bassel Elbahnasy"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top brightness-[0.94] contrast-[1.06] saturate-[0.86] sepia-[0.08] transition-all duration-500 group-hover/portrait:saturate-[0.98] group-hover/portrait:brightness-100"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono2 text-[10px] uppercase tracking-widest text-amber-200/95">
+                {/* Soft editorial vignette so bright sky blends smoothly into dark obsidian/gold */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07080c]/45 via-transparent to-[#07080c]/85" />
+                <div className="pointer-events-none absolute inset-0 bg-amber-500/[0.06] mix-blend-soft-light" />
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono2 text-[10px] uppercase tracking-widest text-amber-100/95">
                   <span>Bassel Elbahnasy</span>
-                  <span className="text-stone-300">KSIU · 2026</span>
+                  <span className="text-amber-300/85">KSIU · 2026</span>
                 </div>
               </div>
             </Tilt3DCard>
@@ -136,15 +139,13 @@ export function About() {
             {/* 3 Core Engineering Pillar Cards */}
             <div className="mt-7 space-y-3.5">
               {pillars.map((pillar) => (
-                <Tilt3DCard
+                <SpotlightCard
                   key={pillar.title}
-                  maxTilt={4}
-                  reticles={false}
                   className="card-dark card-dark-hover rounded-xl p-4 sm:p-5"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/15 border border-amber-500/35 flex items-center justify-center shrink-0 mt-0.5">
-                      <pillar.icon size={19} className="text-amber-700 dark:text-amber-400" />
+                    <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                      <pillar.icon size={19} className="text-amber-700 dark:text-amber-300" />
                     </div>
                     <div>
                       <h3 className="font-display font-bold text-base text-stone-900 dark:text-stone-100">
@@ -155,7 +156,7 @@ export function About() {
                       </p>
                     </div>
                   </div>
-                </Tilt3DCard>
+                </SpotlightCard>
               ))}
             </div>
 
