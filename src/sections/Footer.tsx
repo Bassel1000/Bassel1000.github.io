@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-
 import { cv, emails, links, roleCvs } from "@/data/content";
 import { CredlyIcon, KaggleIcon, UpworkIcon } from "@/components/BrandIcons";
 import { FooterHorizonArtwork } from "@/components/FooterHorizonArtwork";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const sectionLinks = [
   { label: "About", href: "#about" },
@@ -51,11 +52,7 @@ export function Footer() {
                 }}
                 className="inline-flex items-center gap-3 group"
               >
-                <div className="w-9 h-9 rounded-xl bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-600/40 dark:border-amber-400/40 flex items-center justify-center shadow-sm">
-                  <span className="font-pharaoh font-bold text-sm tracking-tight bg-gradient-to-br from-amber-700 via-amber-600 to-amber-800 dark:from-amber-100 dark:via-amber-300 dark:to-amber-500 bg-clip-text text-transparent">
-                    BE
-                  </span>
-                </div>
+                <BrandLogo sizeClassName="w-10 h-10" />
                 <span className="font-pharaoh text-lg font-bold tracking-wide text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
                   Bassel Elbahnasy
                 </span>

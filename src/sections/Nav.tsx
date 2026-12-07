@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { links, cv } from "@/data/content";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const navItems = [
   { id: "about", code: "01", label: "About", href: "#about" },
@@ -67,64 +68,38 @@ export function Nav() {
       }`}
     >
       <nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between">
-        {/* Top-Left Brand Monogram */}
+        {/* Top-Left Brand Logo */}
         <a
           href="#top"
           onMouseEnter={() => setIsLogoHovered(true)}
           onMouseLeave={() => setIsLogoHovered(false)}
           className="flex items-center gap-3 group select-none py-1"
         >
-          <div className="relative w-9 h-9 flex items-center justify-center">
+          <div className="relative flex items-center justify-center">
             <motion.div
               animate={{
-                scale: isLogoHovered ? [1.08, 1.2, 1.08] : [1, 1.05, 1],
-                opacity: isLogoHovered ? [0.65, 0.9, 0.65] : [0.22, 0.38, 0.22],
+                scale: isLogoHovered ? [1.06, 1.18, 1.06] : [1, 1.04, 1],
+                opacity: isLogoHovered ? [0.55, 0.85, 0.55] : [0.18, 0.34, 0.18],
               }}
               transition={{
                 repeat: Infinity,
                 duration: isLogoHovered ? 1.8 : 4,
                 ease: "easeInOut",
               }}
-              className="absolute -inset-1 rounded-xl bg-gradient-to-tr from-amber-500 via-yellow-200 to-amber-600 blur-sm pointer-events-none"
+              className="absolute -inset-1 rounded-xl bg-gradient-to-tr from-amber-500 via-yellow-200 to-amber-600 blur-md pointer-events-none"
             />
-            <div
-              className={`relative w-full h-full rounded-xl border flex items-center justify-center overflow-hidden transition-colors ${
-                onHero
-                  ? "bg-[#0e1118]/90 border-amber-400/45"
-                  : "bg-[#fcf9f2] dark:bg-[#0e1118] border-amber-600/40 dark:border-amber-400/45"
-              }`}
-            >
-              <span
-                className={`font-pharaoh font-bold text-sm tracking-tight bg-clip-text text-transparent ${
-                  onHero
-                    ? "bg-gradient-to-br from-amber-100 via-amber-300 to-amber-500"
-                    : "bg-gradient-to-br from-amber-700 via-amber-600 to-amber-800 dark:from-amber-100 dark:via-amber-300 dark:to-amber-500"
-                }`}
-              >
-                BE
-              </span>
-            </div>
+            <BrandLogo onDark={onHero} sizeClassName="w-10 h-10" />
           </div>
 
-          <div className="flex flex-col">
-            <span
-              className={`font-display text-[15px] font-bold tracking-tight transition-colors leading-tight ${
-                onHero
-                  ? "text-stone-100 group-hover:text-amber-300"
-                  : "text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-300"
-              }`}
-            >
-              Bassel Elbahnasy
-            </span>
-            <span
-              className={`font-mono2 text-[10px] tracking-wider flex items-center gap-1.5 leading-none mt-0.5 uppercase ${
-                onHero ? "text-stone-400" : "text-stone-500 dark:text-stone-400"
-              }`}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Computer Engineer
-            </span>
-          </div>
+          <span
+            className={`font-pharaoh text-[16px] sm:text-[17px] font-bold tracking-wide transition-colors leading-none ${
+              onHero
+                ? "text-stone-100 group-hover:text-amber-300"
+                : "text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-300"
+            }`}
+          >
+            Bassel Elbahnasy
+          </span>
         </a>
 
         {/* Desktop Nav */}
