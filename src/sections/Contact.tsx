@@ -255,43 +255,6 @@ export function Contact() {
           ))}
         </motion.div>
       </div>
-
-      {/* Footer */}
-      <footer className="relative mt-20 border-t border-stone-900/10 dark:border-white/[0.08]">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-7 h-7 rounded-lg bg-[#fcf9f2] dark:bg-[#0e1118] border border-amber-500/40 flex items-center justify-center">
-              <span className="font-pharaoh font-bold text-xs bg-gradient-to-br from-amber-600 to-amber-800 dark:from-amber-200 dark:to-amber-400 bg-clip-text text-transparent">
-                BE
-              </span>
-            </div>
-            <span className="font-mono2 text-xs text-stone-500 dark:text-stone-400">
-              © {new Date().getFullYear()} Bassel Elbahnasy · Built with React & Three.js
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
-            {[
-              { icon: Github, href: links.github, label: "GitHub" },
-              { icon: Linkedin, href: links.linkedin, label: "LinkedIn" },
-              { icon: KaggleIcon, href: links.kaggle, label: "Kaggle" },
-              { icon: CredlyIcon, href: links.credly, label: "Credly" },
-              { icon: UpworkIcon, href: links.upwork, label: "Upwork" },
-              { icon: Mail, href: "mailto:basselashraftmd@gmail.com", label: "Email" },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={item.label}
-                className="p-2 rounded-lg text-stone-500 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-500/10 transition-colors"
-              >
-                <item.icon size={16} />
-              </a>
-            ))}
-          </div>
-        </div>
-      </footer>
     </section>
   );
 }

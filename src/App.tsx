@@ -7,6 +7,7 @@ import { Projects } from "@/sections/Projects";
 import { Experience } from "@/sections/Experience";
 import { Credentials } from "@/sections/Credentials";
 import { Contact } from "@/sections/Contact";
+import { Footer } from "@/sections/Footer";
 import { HieroglyphicSideRails } from "@/components/HieroglyphicSideRails";
 
 function SectionDivider() {
@@ -46,6 +47,9 @@ function AppContent() {
         <SectionDivider />
         <Contact />
       </main>
+      <div className="relative z-20">
+        <Footer />
+      </div>
     </div>
   );
 }
