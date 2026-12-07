@@ -215,13 +215,14 @@ export const projects: Project[] = [
   },
   {
     name: "Ankhvault",
-    tagline: "Desktop gaming launcher & store",
+    tagline: "Post-quantum desktop gaming launcher & store",
     description:
-      "A next-generation desktop gaming launcher and store built with Rust, Tauri 2.0, and React CSS Glassmorphism — featuring AES-256 binary database encryption, x402 Web3 payment protocol, and 95% developer revenue split.",
-    tags: ["Rust", "Tauri 2.0", "React", "Desktop App"],
+      "A next-generation desktop gaming launcher and store by Duat Studio built with Rust, Tauri 2.0, and React Neo-Egyptian Glassmorphism — featuring a post-quantum ML-KEM-768 + ML-DSA-65 & ChaCha20-Poly1305 encrypted/signed vault, SHAKE256-KDF auth, x402 Web3 payment demo, and 95% developer revenue split.",
+    tags: ["Rust", "Tauri 2.0", "ML-KEM-768", "ML-DSA-65", "React"],
     repo: "https://github.com/Bassel1000/Ankhvault",
     category: "Software",
     language: "Rust",
+    highlight: "v1.1.0 · NIST FIPS 203/204 PQC",
   },
 ];
 

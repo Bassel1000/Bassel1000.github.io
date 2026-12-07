@@ -102,34 +102,34 @@ function AnkhvaultVisual() {
           <span className="w-2 h-2 rounded-full bg-stone-700" />
         </div>
         <span className="font-mono2 text-[10px] uppercase tracking-widest text-amber-300/80">
-          AES-256 · Tauri 2.0
+          ML-KEM-768 · ML-DSA-65
         </span>
       </div>
 
       <div className="my-2 space-y-2">
         <div className="flex items-center justify-between rounded-lg bg-white/[0.04] border border-white/[0.07] px-3 py-2">
-          <span className="font-mono2 text-[10px] text-stone-300">RUST CORE ENGINE</span>
+          <span className="font-mono2 text-[10px] text-stone-300">RUST + TAURI 2.0</span>
           <span className="font-mono2 text-[10px] text-emerald-400">95% REV SPLIT</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div className="rounded-lg bg-amber-500/10 border border-amber-400/20 px-2.5 py-2">
-            <div className="font-mono2 text-[9px] text-amber-300/80 uppercase">Protocol</div>
+            <div className="font-mono2 text-[9px] text-amber-300/80 uppercase">PQC Vault</div>
             <div className="font-display text-xs font-semibold text-stone-100 mt-0.5">
-              x402 Web3
+              FIPS 203 · 204
             </div>
           </div>
           <div className="rounded-lg bg-cyan-500/10 border border-cyan-400/20 px-2.5 py-2">
-            <div className="font-mono2 text-[9px] text-cyan-300/80 uppercase">Vault DB</div>
+            <div className="font-mono2 text-[9px] text-cyan-300/80 uppercase">Cipher / KDF</div>
             <div className="font-display text-xs font-semibold text-stone-100 mt-0.5">
-              Binary Enc
+              ChaCha20 · SHAKE
             </div>
           </div>
         </div>
       </div>
 
       <div className="flex items-center justify-between font-mono2 text-[9px] text-stone-400 uppercase tracking-wider">
-        <span>Native Desktop</span>
-        <span>Zero-Bloat UI</span>
+        <span>x402 Web3 Demo</span>
+        <span>Neo-Egyptian UI</span>
       </div>
     </div>
   );
