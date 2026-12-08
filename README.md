@@ -2,18 +2,18 @@
 
 Personal portfolio website, live at **https://bassel1000.github.io**
 
-Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Three.js** (WebGL 3D), styled in a refined **Neo-Pharaonic Telemetry** design language with Obsidian Dark and Warm Sandstone Light themes, brushed champagne-gold accents, and a subtle editorial film-grain overlay. Deployed to GitHub Pages via GitHub Actions (see `.github/workflows/deploy.yml`).
+Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, and **Three.js** (WebGL 3D), styled as an architectural engineering monograph in **Plus Jakarta Sans** and **IBM Plex Mono**. Features cohesive **Nile Basalt Dark** (brushed brass accents) and **Cool Limestone Light** (Egyptian lapis & patinated bronze accents) themes, native CSS scroll-driven progress, and accessible `<dialog>` modals. Deployed to GitHub Pages via GitHub Actions (see `.github/workflows/deploy.yml`).
 
 ## Highlights & Sections
 
-- **Interactive Telemetry Hero** — Real-time Three.js Pharaonic telemetry backdrop with monumental champagne-gold typography, availability status, primary CTAs (`Explore Systems`, `Download CV`, `Hire on Upwork`), social links, and a smooth surface transition into the page
-- **Navbar & Hieroglyphic Telemetry Rail** — Transparent-to-frosted top bar with active section tracking and reading progress bar, paired with a scroll-synced vertical cartouche navigation rail on desktop
-- **About** — Key metrics strip, warm editorial portrait card, 3 spotlight engineering pillars (*AI/ML & Data*, *Robotics & Embedded*, *Cybersecurity & Silicon*), and quick facts
-- **Phoenix** — Clean, uncluttered graduation capstone showcase featuring a tabbed media frame (**Mission Demo** video & **Physical Robot** photo), 4 core highlights, key stack chips, and a direct link to the GitHub repository for full architecture & documentation
-- **Selected Projects** — Filterable Bento grid (`Machine Learning`, `Hardware`, `Data Engineering`, `Systems`, `Software`) with wide architectural visual cards for flagship builds (*CRYSTALS-Kyber NTT Accelerator* & *Ankhvault*) and cursor-tracking spotlight cards
-- **Experience** — Scroll-linked progressive gold career timeline with domain-specific role icons and spotlight cards
-- **The Credentials Museum (Hall of Records)** — Interactive 3D Egyptian Temple museum + searchable catalog displaying 58 verified exhibits across 6 curated wings, with clickable skill filters and a full-screen lightbox
-- **Contact & CVs** — Streamlined primary email bar (with expandable alternative addresses), 1-click **Flagship CV** download, expandable **6 role-tailored engineering CVs**, and spotlight profile tiles (GitHub, LinkedIn, Kaggle, Credly, Upwork)
+- **Interactive 3-Mode Three.js Hero** — Drag-to-orbit stepped basalt-and-brass pyramid monolith lit with `RoomEnvironment` studio IBL, a custom GLSL Fresnel capstone, and an instanced 48-tick brass gimbal. Includes a live **Basalt / CAD / LiDAR** render mode switcher (with an animated GLSL LiDAR scan sweep) and a WCAG-compliant **Pause / Resume motion** toggle.
+- **Floating Studio Dock Navbar** — Detached translucent pill navigation bar with a live **Giza local time** readout, pill-track active section indicator, native CSS scroll-driven top progress hairline, quick CV download, Upwork link, and View-Transition theme toggle.
+- **About** — Asymmetric editorial dossier with sticky portrait frame, narrative summary, hairline-separated engineering disciplines (*AI/ML & Data*, *Robotics & Embedded*, *Cybersecurity & Digital Hardware*), and quick facts.
+- **Phoenix** — Dedicated dark obsidian engineering stage featuring the `PhoenixFlameLogo` and a 2-tab interactive showcase: **Mission demo** video and a redesigned **System architecture** view (switching between the **3-Node ROS 2/MQTT topology** and the **Hardware BOM**), alongside subsystem specs, stack tags, and GitHub source link.
+- **Selected Projects** — Category-filterable engineering index (`Machine Learning`, `Hardware`, `Data Engineering`, `Systems`, `Software`) with wide technical diagram cards for flagship builds (*CRYSTALS-Kyber NTT Accelerator* & *Ankhvault*) and an archive of additional open-source repositories.
+- **Experience** — Chronological editorial ledger pairing dates and organizations with concise technical impact points.
+- **Credentials & 3D Temple Museum** — Walkable 3D Ancient Egyptian temple hall (`EgyptianMuseum3D`) paired with a searchable catalog of 58 verified exhibits across 6 wings, clickable skill filters, and a native `<dialog closedby="any">` inspection lightbox with keyboard navigation.
+- **Contact, CVs & Architectural Footer** — Direct email bar with clipboard copy feedback and expandable alternative addresses, 1-click **Flagship CV** download + 6 role-tailored engineering CVs, profile directory, and a structured footer resting over a bespoke textless architectural Giza Plateau elevation graphic.
 
 ## Local development
 
