@@ -31,9 +31,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (newTheme === "dark") {
       root.classList.add("dark");
       root.classList.remove("light");
+      root.style.colorScheme = "dark";
     } else {
       root.classList.remove("dark");
       root.classList.add("light");
+      root.style.colorScheme = "light";
     }
     localStorage.setItem("portfolio_theme", newTheme);
   }, []);
@@ -41,6 +43,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     applyThemeToDOM(theme);
   }, [theme, applyThemeToDOM]);
+
+  // Listen to OS color-scheme changes when no explicit preference is saved
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!localStorage.getItem("portfolio_theme")) {
+        setThemeState(e.matches ? "dark" : "light");
+      }
+    };
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
 
   const toggleTheme = useCallback(
     (event?: React.MouseEvent) => {

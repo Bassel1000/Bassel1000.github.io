@@ -300,7 +300,7 @@ export function PhoenixLidar3D() {
   const current = modeMeta[mode];
 
   return (
-    <div className="mt-12 card-dark rounded-2xl overflow-hidden border border-amber-500/25 relative">
+    <div className="rounded overflow-hidden border border-white/15 bg-[#090b10] relative">
       {/* Top HUD Bar */}
       <div className="px-4 sm:px-6 py-3 border-b border-amber-500/15 flex flex-wrap items-center justify-between gap-3 bg-stone-950/5 dark:bg-black/40">
         <div className="flex items-center gap-2.5">

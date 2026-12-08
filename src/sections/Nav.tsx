@@ -1,247 +1,226 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, Download, ArrowUpRight } from "lucide-react";
 import { links, cv } from "@/data/content";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { BrandLogo } from "@/components/BrandLogo";
 
 const navItems = [
-  { id: "about", code: "01", label: "About", href: "#about" },
-  { id: "phoenix", code: "02", label: "Phoenix", href: "#phoenix" },
-  { id: "projects", code: "03", label: "Projects", href: "#projects" },
-  { id: "experience", code: "04", label: "Experience", href: "#experience" },
-  { id: "credentials", code: "05", label: "Museum", href: "#credentials" },
-  { id: "contact", code: "06", label: "Contact", href: "#contact" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "phoenix", label: "Phoenix", href: "#phoenix" },
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "credentials", label: "Museum", href: "#credentials" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
+
+function useCairoTime() {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Cairo",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return time;
+}
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
   const [open, setOpen] = useState(false);
-  const [isLogoHovered, setIsLogoHovered] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 28,
-    restDelta: 0.001,
-  });
+  const progressRef = useRef<HTMLDivElement>(null);
+  const cairoTime = useCairoTime();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const updateActive = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 24);
 
-  useEffect(() => {
-    const els = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (!els.length) return;
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+      const offset = scrollY + 160;
+      let current = "";
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= offset) {
+          current = item.id;
         }
-      },
-      { rootMargin: "-25% 0px -50% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
+      }
+      setActiveId(current);
+    };
 
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    return () => window.removeEventListener("scroll", updateActive);
   }, []);
 
-  // Over the dark Hero (before scrolling), keep text crisp light even in Light Mode
-  const onHero = !scrolled;
+  // Fallback for browsers without native CSS scroll-driven animations
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar) return;
+    if (typeof CSS !== "undefined" && CSS.supports("animation-timeline", "scroll()")) {
+      return;
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      bar.style.transform = `scaleX(${pct})`;
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    return () => window.removeEventListener("scroll", updateProgress);
+  }, []);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#f6f1e7]/88 dark:bg-[#07080c]/85 backdrop-blur-xl border-b border-stone-900/10 dark:border-white/[0.08] shadow-sm dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between">
-        {/* Top-Left Brand Logo */}
-        <a
-          href="#top"
-          onMouseEnter={() => setIsLogoHovered(true)}
-          onMouseLeave={() => setIsLogoHovered(false)}
-          className="flex items-center gap-3 group select-none py-1"
-        >
-          <div className="relative flex items-center justify-center">
-            <motion.div
-              animate={{
-                scale: isLogoHovered ? [1.06, 1.18, 1.06] : [1, 1.04, 1],
-                opacity: isLogoHovered ? [0.55, 0.85, 0.55] : [0.18, 0.34, 0.18],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: isLogoHovered ? 1.8 : 4,
-                ease: "easeInOut",
-              }}
-              className="absolute -inset-1 rounded-xl bg-gradient-to-tr from-amber-500 via-yellow-200 to-amber-600 blur-md pointer-events-none"
-            />
-            <BrandLogo onDark={onHero} sizeClassName="w-10 h-10" />
-          </div>
-
-          <span
-            className={`font-pharaoh text-[16px] sm:text-[17px] font-bold tracking-wide transition-colors leading-none ${
-              onHero
-                ? "text-stone-100 group-hover:text-amber-300"
-                : "text-stone-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-300"
-            }`}
-          >
-            Bassel Elbahnasy
-          </span>
-        </a>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-5">
-          {navItems.map((item) => {
-            const isActive = scrolled && activeId === item.id;
-            const isPhoenix = item.label === "Phoenix";
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`relative text-sm transition-colors flex items-center gap-1.5 py-1 ${
-                  isActive
-                    ? "text-amber-700 dark:text-amber-300 font-semibold"
-                    : onHero
-                    ? isPhoenix
-                      ? "text-amber-300 hover:text-amber-200 font-medium"
-                      : "text-stone-300 hover:text-amber-200"
-                    : isPhoenix
-                    ? "text-amber-700 dark:text-amber-300 hover:text-orange-600 dark:hover:text-amber-200 font-medium"
-                    : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300"
-                }`}
-              >
-                <span
-                  className={`font-mono2 text-[10px] ${
-                    isActive
-                      ? "text-amber-600 dark:text-amber-300"
-                      : onHero
-                      ? "text-amber-300/60"
-                      : "text-amber-700/60 dark:text-amber-400/55"
-                  }`}
-                >
-                  {item.code}
-                </span>
-                {isPhoenix && (
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                )}
-                {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-underline"
-                    className="absolute -bottom-0.5 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-500 to-transparent"
-                  />
-                )}
-              </a>
-            );
-          })}
-
-          <a
-            href={cv.href}
-            download={cv.fileName}
-            title={cv.label}
-            className={`text-sm transition-colors inline-flex items-center gap-1.5 font-medium ${
-              onHero
-                ? "text-stone-200 hover:text-amber-300"
-                : "text-stone-700 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-300"
-            }`}
-          >
-            <Download size={14} />
-            CV
-          </a>
-
-          <a
-            href={links.upwork}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-lg px-4 py-1.5 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-stone-950 font-semibold text-xs uppercase tracking-wider hover:brightness-105 transition-all shadow-md shadow-amber-500/15"
-          >
-            Hire Me
-          </a>
-
-          <ThemeToggle />
-        </div>
-
-        {/* Mobile Controls */}
-        <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-            className={`p-2 rounded-lg border transition-colors ${
-              onHero
-                ? "border-white/15 text-stone-100 bg-black/40 backdrop-blur-md"
-                : "border-stone-900/15 dark:border-white/15 text-stone-700 dark:text-stone-200 bg-[#fcf9f2]/80 dark:bg-[#0e1118]/80"
-            }`}
-          >
-            {open ? <X size={19} /> : <Menu size={19} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Subtle top-bar reading progress indicator */}
-      <motion.div
-        style={{ scaleX, transformOrigin: "left" }}
-        className="h-[1.5px] w-full bg-gradient-to-r from-amber-500/80 via-amber-300 to-amber-500/80 opacity-80"
+    <>
+      {/* Top-edge native CSS scroll-driven progress hairline */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="scroll-progress-bar fixed top-0 inset-x-0 z-[60] h-[2px] bg-[#1b3b6f] dark:bg-[#c9a04f] pointer-events-none"
       />
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
+      <header className="fixed top-3.5 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
+        <div
+          className={`pointer-events-auto mx-auto max-w-6xl rounded-full border transition-all duration-200 ${
+            scrolled ? "nav-dock-scrolled" : "nav-dock"
+          }`}
+        >
+          <div className="px-4 sm:px-5 h-13 py-2 flex items-center justify-between gap-4">
+            {/* Left: Wordmark + Live Giza Clock */}
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href="#top"
+                className="font-display text-sm sm:text-[15px] font-bold tracking-tight whitespace-nowrap text-[#141517] dark:text-[#efece6] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+              >
+                Bassel Elbahnasy
+              </a>
+              {cairoTime && (
+                <span className="hidden xl:inline-flex items-center gap-1.5 pl-3 border-l border-black/10 dark:border-white/10 font-mono2 text-[11px] text-[#5a5d64] dark:text-[#8e95a2] whitespace-nowrap">
+                  <span>Giza</span>
+                  <span>{cairoTime}</span>
+                </span>
+              )}
+            </div>
+
+            {/* Center: Pill Track Navigation */}
+            <nav aria-label="Primary" className="hidden lg:flex items-center">
+              <ul className="flex items-center gap-0.5 p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.06]">
+                {navItems.map((item) => {
+                  const isActive = scrolled && activeId === item.id;
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        onClick={() => setActiveId(item.id)}
+                        aria-current={isActive ? "location" : undefined}
+                        className={`block px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                          isActive
+                            ? "bg-[#141517] dark:bg-[#efece6] text-[#f2f2ee] dark:text-[#0b0d11]"
+                            : "text-[#5a5d64] dark:text-[#9aa1ae] hover:text-[#141517] dark:hover:text-[#efece6]"
+                        }`}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            {/* Right: Actions + Theme */}
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
+              <a
+                href={cv.href}
+                download={cv.fileName}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#141517] dark:text-[#efece6] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap"
+              >
+                <Download size={13} aria-hidden="true" />
+                <span>CV</span>
+              </a>
+
+              <a
+                href={links.upwork}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#141517] dark:bg-[#efece6] text-[#f2f2ee] dark:text-[#0b0d11] text-xs font-medium hover:bg-[#1b3b6f] dark:hover:bg-[#c9a04f] transition-colors whitespace-nowrap"
+              >
+                <span>Hire</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+
+              <ThemeToggle />
+            </div>
+
+            {/* Mobile Controls */}
+            <div className="flex lg:hidden items-center gap-2 shrink-0">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-label={open ? "Close menu" : "Open menu"}
+                aria-expanded={open}
+                aria-controls="mobile-nav"
+                className="p-2 rounded-full border border-black/15 dark:border-white/15 text-[#141517] dark:text-[#efece6]"
+              >
+                {open ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Floating Menu Card */}
         {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden border-b border-stone-900/10 dark:border-white/10 bg-[#f6f1e7]/95 dark:bg-[#07080c]/95 backdrop-blur-xl"
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile"
+            className="pointer-events-auto lg:hidden mt-2 mx-auto max-w-6xl rounded-2xl border border-black/15 dark:border-white/15 bg-[#f2f2ee]/95 dark:bg-[#0e1118]/95 backdrop-blur-xl shadow-xl overflow-hidden"
           >
-            <div className="px-5 py-4 space-y-2">
+            <div className="p-4 space-y-1">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-2 text-sm font-medium text-stone-800 dark:text-stone-200 hover:text-amber-600 dark:hover:text-amber-300 border-b border-stone-900/10 dark:border-white/10"
+                  onClick={() => {
+                    setActiveId(item.id);
+                    setOpen(false);
+                  }}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#141517] dark:text-[#efece6] hover:bg-black/[0.05] dark:hover:bg-white/[0.06]"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono2 text-xs text-amber-600/70 dark:text-amber-400/70">
-                    //{item.code}
-                  </span>
+                  <ArrowUpRight size={14} aria-hidden="true" className="opacity-45" />
                 </a>
               ))}
-              <div className="pt-3 flex items-center gap-3">
+              <div className="pt-3 mt-2 border-t border-black/10 dark:border-white/10 flex items-center gap-2.5">
                 <a
                   href={cv.href}
                   download={cv.fileName}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-amber-500/40 text-amber-700 dark:text-amber-300 text-xs font-semibold uppercase tracking-wider"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-black/15 dark:border-white/15 text-xs font-medium"
                 >
-                  <Download size={14} /> {cv.label}
+                  <Download size={14} aria-hidden="true" />
+                  <span>Download CV</span>
                 </a>
                 <a
                   href={links.upwork}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 text-center px-4 py-2.5 rounded-lg bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-stone-950 text-xs font-semibold uppercase tracking-wider"
+                  className="flex-1 text-center px-4 py-2.5 rounded-full bg-[#141517] dark:bg-[#efece6] text-[#f2f2ee] dark:text-[#0b0d11] text-xs font-medium"
                 >
                   Hire on Upwork
                 </a>
               </div>
             </div>
-          </motion.div>
+          </nav>
         )}
-      </AnimatePresence>
-    </header>
+      </header>
+    </>
   );
 }
