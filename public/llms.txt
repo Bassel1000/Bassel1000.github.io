@@ -1,0 +1,71 @@
+# Bassel Elbahnasy
+
+> Official portfolio of Bassel Elbahnasy (also known as Bassel Ashraf Elbahnasy, Bassel Ashraf, Bassel El-Bahnasy, and Bassel1000) — Computer Engineer specializing in Artificial Intelligence, Data Science, Data Engineering, Robotics (ROS 2), Post-Quantum Cryptography, and Cybersecurity.
+
+- Website: https://bassel1000.github.io/
+- GitHub: https://github.com/Bassel1000
+- LinkedIn: https://www.linkedin.com/in/bassel-elbahnasy/
+- Kaggle: https://www.kaggle.com/basselashraf
+- Credly: https://www.credly.com/users/bassel-el-bahnasy
+- Upwork: https://www.upwork.com/freelancers/~0122a3fbdc5d874f7d
+- Email: basselashraftmd@gmail.com
+- Location: Hadayek October, Giza, Egypt
+
+## Education
+
+- **Bachelor of Computer Engineering** — King Salman International University (KSIU), Class of 2026, GPA 3.513 / 4.0.
+- Competitive Programming: ICPC (International Collegiate Programming Contest).
+
+## Flagship Project: Phoenix Autonomous Fire-Fighting Robot
+
+- Repository: https://github.com/Bassel1000/phoenix_robot
+- Description: Enterprise-grade autonomous AI fire-seeking, hazard assessment, and precision suppression mobile robot (KSIU Graduation Capstone Project).
+- Architecture & Tech Stack: 3-node distributed edge architecture, ROS 2 (Humble/Jazzy), Nav2, SLAM Toolbox, rf2o planar laser odometry (zero-slip skid-steer), PyTorch flame CNN + HSV micro-flame segmentation, TensorFlow/Keras real-time casualty detection (94%+), millimeter ArUco PnP 3D ground projection, local Mosquitto MQTT telemetry bus, 2-DOF pan-tilt suppression turret with 24V pump, Raspberry Pi 4, Okdo LD06 TOF LiDAR, and a real-time WebSockets Command Center HUD.
+
+## Featured Projects
+
+- **CRYSTALS-Kyber NTT Accelerator** (Verilog, FPGA, ModelSim): Hardware NTT accelerator for NIST's ML-KEM post-quantum cryptography standard. https://github.com/Bassel1000/FPGA-Implementation-of-Post-Quantum-Cryptography-CRYSTALS-Kyber-NTT-Accelerator
+- **Ankhvault** (Rust, Tauri 2.0, React): Post-quantum desktop gaming launcher & store with ML-KEM-768, ML-DSA-65, and ChaCha20-Poly1305 encryption. https://github.com/Bassel1000/Ankhvault
+- **AnimalCLEF 2026** (PyTorch, DBSCAN, Computer Vision, Kaggle): Wildlife re-identification using auto-tuned DBSCAN with test-time augmentation, MiewID, and MegaDescriptor. https://github.com/Bassel1000/AnimalCLEF-2026-Auto-Tuned-DBSCAN-with-Test-Time-Augmentation
+- **E-Commerce Data Engineering** (Azure Data Factory, Azure SQL, Power BI, scikit-learn): End-to-end Microsoft Azure ETL, analytics, and ML pipeline (DEPI). https://github.com/Bassel1000/E-Commerce-Data-Engineering-Project
+- **Melting Point Prediction** (XGBoost, LightGBM, Optuna): Stacking ensemble for molecular property regression on Kaggle. https://github.com/Bassel1000/Melting-Point-Prediction-Challenge
+- **Heart Disease Prediction** (LightGBM, Healthcare): Multi-seed 5-fold CV on 630K patient records achieving ROC AUC 0.9555. https://github.com/Bassel1000/Predicting-Heart-Disease-s6e2
+- **Parallel Image Convolution** (C++, OpenMP, MPI, HPC): Hybrid shared + distributed memory Gaussian blur achieving 75% speedup over serial. https://github.com/Bassel1000/Parallel-Image-Convolution
+- **Super Mario Bros RL** (PyTorch, PPO, Gym): Reinforcement learning agent trained with stable-baselines3. https://github.com/Bassel1000/Super-Mario-Bros-Reinforcement-Learning
+- **Automaton Simulator** (Python, PyQt5): Graphical DFA & NFA builder and visualizer. https://github.com/Bassel1000/automaton-simulator
+
+## Work Experience
+
+- **Xbox Technical Support Expert (Freelance)** — Directly / Movate (Oct 2026 — Present)
+- **Freelance AI Data Trainer & Annotator** — Outlier, Alignerr, Telus International, Upwork, Silencio AI (Apr 2023 — Present)
+- **Data Engineer Intern** — Digital Egypt Pioneers Initiative (DEPI), Microsoft Data Engineer Track
+- **Internship Trainee** — Commercial International Bank (CIB), Banking & Risk
+
+## Core Skills
+
+- **Data Science & AI**: Machine Learning, Predictive Modeling, PyTorch, TensorFlow/Keras, XGBoost, LightGBM, scikit-learn, Power BI, Tableau
+- **Robotics & Embedded**: ROS 2, Nav2, SLAM Toolbox, OpenCV, Gazebo, MQTT, Embedded C, RTOS, Raspberry Pi, PLC (Siemens S7-1200)
+- **Programming**: Python (incl. CUDA), C++, Rust, Java, SQL, R, Verilog
+- **Cybersecurity & Cloud**: Network Security, Post-Quantum Cryptography (ML-KEM, ML-DSA), Ethical Hacking, Microsoft Azure, SQL Server
+
+## Specializations & Selected Certifications
+
+- Google Data Analytics Professional Certificate & Google Advanced Data Analytics Specialization
+- Microsoft Data Engineer Track (DEPI, with leadership certification)
+- Anthropic: Claude Code in Action (2026), AI Fluency: Framework & Foundations (2026)
+- ISC2: Network Security (2026)
+- NVIDIA: Accelerated Computing with CUDA Python (2025)
+- Univ. of Colorado Boulder: Robotic Mapping & Trajectory Generation (2026)
+- Univ. of Maryland: Hardware Security (2025), Cryptography (2024)
+- Northwestern Univ.: Modern Robotics (Kinematics & Dynamics)
+- EPFL: Parallel Programming; IBM: AI Fundamentals; Cisco: Introduction to Cybersecurity
+
+## Downloadable CVs
+
+- Computer Engineer (Full Overview): https://bassel1000.github.io/cv/Bassel_Elbahnasy_CV_Computer_Engineer.pdf
+- AI Engineer: https://bassel1000.github.io/cv/Bassel_Elbahnasy_CV_AI_Engineer.pdf
+- Data Scientist: https://bassel1000.github.io/cv/Bassel_Elbahnasy_CV_Data_Scientist.pdf
+- Data Engineer: https://bassel1000.github.io/cv/Bassel_Elbahnasy_CV_Data_Engineer.pdf
+- Data Analyst: https://bassel1000.github.io/cv/Bassel_Elbahnasy_CV_Data_Analyst.pdf
+- Robotics Engineer: https://bassel1000.github.io/cv/Bassel_Elbahnasy_CV_Robotics_Engineer.pdf
+- Cybersecurity Engineer: https://bassel1000.github.io/cv/Bassel_Elbahnasy_CV_Cybersecurity_Engineer.pdf
