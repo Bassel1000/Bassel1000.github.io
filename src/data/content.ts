@@ -247,7 +247,7 @@ export const experience = [
   },
   {
     role: "Freelance AI Data Trainer & Annotator",
-    org: "Outlier · Alignerr · Telus International · Upwork · Silencio AI",
+    org: "Outlier · Alignerr · Telus International · Upwork · Silencio AI · RWS",
     period: "Apr 2023 — Present",
     points: [
       "Contribute to large-scale AI model training and evaluation across multiple platforms — reviewing model outputs and labeling data for ML fine-tuning.",

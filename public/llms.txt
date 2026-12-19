@@ -37,7 +37,7 @@
 ## Work Experience
 
 - **Xbox Technical Support Expert (Freelance)** — Directly / Movate (Oct 2026 — Present)
-- **Freelance AI Data Trainer & Annotator** — Outlier, Alignerr, Telus International, Upwork, Silencio AI (Apr 2023 — Present)
+- **Freelance AI Data Trainer & Annotator** — Outlier, Alignerr, Telus International, Upwork, Silencio AI, RWS (Apr 2023 — Present)
 - **Data Engineer Intern** — Digital Egypt Pioneers Initiative (DEPI), Microsoft Data Engineer Track
 - **Internship Trainee** — Commercial International Bank (CIB), Banking & Risk
 
