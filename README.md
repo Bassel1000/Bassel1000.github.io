@@ -13,7 +13,19 @@ Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS**, and **Three
 - **Selected Projects** — Category-filterable engineering index (`Machine Learning`, `Hardware`, `Data Engineering`, `Systems`, `Software`) with wide technical diagram cards for flagship builds (*CRYSTALS-Kyber NTT Accelerator* & *Ankhvault*) and an archive of additional open-source repositories.
 - **Experience** — Chronological editorial ledger pairing dates and organizations with concise technical impact points.
 - **Credentials & 3D Temple Museum** — Walkable 3D Ancient Egyptian temple hall (`EgyptianMuseum3D`) paired with a searchable catalog of 58 verified exhibits across 6 wings, clickable skill filters, and a native `<dialog closedby="any">` inspection lightbox with keyboard navigation.
-- **Contact, CVs & Architectural Footer** — Direct email bar with clipboard copy feedback and expandable alternative addresses, 1-click **Flagship CV** download + 6 role-tailored engineering CVs, profile directory, and a structured footer resting over a bespoke textless architectural Giza Plateau elevation graphic.
+- **Contact, CVs & Architectural Footer** — Direct email bar with clipboard copy feedback and expandable alternative addresses, 1-click **Flagship CV** download + 6 role-tailored engineering CVs, profile directory, an interactive **Agent Interface** inspector modal, and a structured footer resting over a bespoke textless architectural Giza Plateau elevation graphic.
+
+## Agent-Native Web Interface
+
+In addition to the human UI, the site exposes a first-class, static-compatible **Agent Interface** for browser AI agents, LLMs, and crawlers:
+
+- **WebMCP (`navigator.modelContext`)** — Registers 7 callable browser tools (`get_profile`, `search_projects`, `get_phoenix_robot`, `get_experience_and_skills`, `get_cv`, `get_contact_info`, `navigate_to_section`) automatically on load (`src/agent/webmcp.ts`), with a `window.__BASSEL_AGENT__` fallback.
+- **Auto-Generated Static Endpoints** — Emitted at build time by a custom Vite plugin (`src/agent/viteAgentPlugin.ts`) directly from `src/data/content.ts` so machine-readable data never drifts from the human UI:
+  - `/llms.txt` — Concise LLM profile
+  - `/llms-full.txt` — Complete portfolio knowledge base in Markdown
+  - `/api/portfolio.json` — Structured JSON data for programmatic agents
+  - `/.well-known/agent-card.json` — A2A-style Agent Card & WebMCP capability manifest
+- **Interactive Agent View** — Click **Agent Interface** in the footer to inspect WebMCP status, test-run tools live, copy endpoint URLs, or preview the raw Markdown / JSON payload.
 
 ## Local development
 

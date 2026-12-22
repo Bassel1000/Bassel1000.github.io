@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Bot, Download, Github, Linkedin, Mail } from "lucide-react";
 import { cv, emails, links, roleCvs } from "@/data/content";
 import { CredlyIcon, KaggleIcon, UpworkIcon } from "@/components/BrandIcons";
 import { FooterHorizonArtwork } from "@/components/FooterHorizonArtwork";
@@ -21,7 +21,11 @@ const socialLinks = [
   { label: "Email", href: `mailto:${emails[0].address}`, icon: Mail },
 ];
 
-export function Footer() {
+interface FooterProps {
+  onOpenAgentInterface?: () => void;
+}
+
+export function Footer({ onOpenAgentInterface }: FooterProps) {
   const year = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -153,14 +157,27 @@ export function Footer() {
 
         {/* Bottom Metadata Row */}
         <div className="mt-14 pt-6 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#5a5d64] dark:text-[#8e95a2]">
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 text-[#141517] dark:text-[#efece6] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors font-medium"
-          >
-            <span>Back to top</span>
-            <ArrowUp size={13} aria-hidden="true" />
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 text-[#141517] dark:text-[#efece6] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors font-medium"
+            >
+              <span>Back to top</span>
+              <ArrowUp size={13} aria-hidden="true" />
+            </button>
+
+            {onOpenAgentInterface && (
+              <button
+                type="button"
+                onClick={onOpenAgentInterface}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 font-mono2 text-[11px] text-[#141517] dark:text-[#efece6] hover:border-[#1b3b6f] dark:hover:border-[#c9a04f] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+              >
+                <Bot size={12} aria-hidden="true" />
+                <span>Agent Interface</span>
+              </button>
+            )}
+          </div>
 
           <p className="font-mono2">Bassel Elbahnasy © {year}</p>
         </div>

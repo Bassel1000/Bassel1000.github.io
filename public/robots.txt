@@ -37,3 +37,6 @@ Allow: /
 
 Sitemap: https://bassel1000.github.io/sitemap.xml
 # AI / LLM structured profile: https://bassel1000.github.io/llms.txt
+# AI / LLM full portfolio: https://bassel1000.github.io/llms-full.txt
+# Structured JSON API: https://bassel1000.github.io/api/portfolio.json
+# Agent Card: https://bassel1000.github.io/.well-known/agent-card.json
