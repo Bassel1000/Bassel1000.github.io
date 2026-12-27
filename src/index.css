@@ -5,46 +5,44 @@
 @layer base {
   :root {
     color-scheme: light;
-    --surface-ground-light: #f2f2ee;
-    --surface-ground-dark: #0b0d11;
-    --surface-elevated-light: #eaeae3;
-    --surface-elevated-dark: #13161d;
-    --ink-primary-light: #141517;
-    --ink-primary-dark: #efece6;
-    --ink-muted-light: #5a5d64;
-    --ink-muted-dark: #8e95a2;
-    --accent-brand-light: #1b3b6f;
-    --accent-brand-dark: #c9a04f;
-    --accent-brass-light: #9a7228;
-    --accent-brass-dark: #c9a04f;
+    --surface-ground-light: #fafaf9;
+    --surface-ground-dark: #09090b;
+    --surface-elevated-light: #f2f2ef;
+    --surface-elevated-dark: #111114;
+    --ink-primary-light: #09090b;
+    --ink-primary-dark: #fafafa;
+    --ink-muted-light: #52525b;
+    --ink-muted-dark: #a1a1aa;
+    --accent-brand-light: #8a6828;
+    --accent-brand-dark: #d4af63;
     --accent-phoenix-light: #c2410c;
-    --accent-phoenix-dark: #e06b3b;
+    --accent-phoenix-dark: #ea580c;
 
     --accent-color: var(--accent-brand-light);
-    --scrollbar-track: #e6e5de;
-    --scrollbar-thumb: #95989f;
+    --scrollbar-track: #f0f0ec;
+    --scrollbar-thumb: #a1a1aa;
 
     /* Shadcn/Tailwind HSL tokens */
-    --background: 60 14% 94%;
-    --foreground: 220 8% 9%;
-    --card: 60 15% 91%;
-    --card-foreground: 220 8% 9%;
-    --popover: 60 14% 94%;
-    --popover-foreground: 220 8% 9%;
-    --primary: 217 61% 27%;
-    --primary-foreground: 60 14% 96%;
-    --secondary: 60 12% 88%;
-    --secondary-foreground: 220 8% 12%;
-    --muted: 60 12% 88%;
-    --muted-foreground: 220 5% 37%;
-    --accent: 60 12% 88%;
-    --accent-foreground: 220 8% 12%;
+    --background: 60 9% 98%;
+    --foreground: 240 10% 4%;
+    --card: 60 9% 95%;
+    --card-foreground: 240 10% 4%;
+    --popover: 60 9% 98%;
+    --popover-foreground: 240 10% 4%;
+    --primary: 240 10% 4%;
+    --primary-foreground: 60 9% 98%;
+    --secondary: 60 6% 92%;
+    --secondary-foreground: 240 10% 8%;
+    --muted: 60 6% 92%;
+    --muted-foreground: 240 4% 36%;
+    --accent: 60 6% 92%;
+    --accent-foreground: 240 10% 8%;
     --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 60 8% 81%;
-    --input: 60 8% 81%;
-    --ring: 217 61% 27%;
-    --radius: 0.375rem;
+    --border: 240 6% 88%;
+    --input: 240 6% 88%;
+    --ring: 39 55% 35%;
+    --radius: 0.5rem;
 
     accent-color: var(--accent-color);
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -53,28 +51,28 @@
   .dark {
     color-scheme: dark;
     --accent-color: var(--accent-brand-dark);
-    --scrollbar-track: #101319;
-    --scrollbar-thumb: #464c58;
+    --scrollbar-track: #0c0c0f;
+    --scrollbar-thumb: #27272a;
 
-    --background: 220 21% 5%;
-    --foreground: 40 21% 92%;
-    --card: 222 20% 9%;
-    --card-foreground: 40 21% 92%;
-    --popover: 222 20% 9%;
-    --popover-foreground: 40 21% 92%;
-    --primary: 40 53% 55%;
-    --primary-foreground: 220 21% 6%;
-    --secondary: 222 16% 13%;
-    --secondary-foreground: 40 21% 92%;
-    --muted: 222 16% 13%;
-    --muted-foreground: 219 10% 60%;
-    --accent: 222 16% 13%;
-    --accent-foreground: 40 21% 92%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 6% 11%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 6% 11%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 6% 11%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 62% 38%;
     --destructive-foreground: 0 0% 98%;
-    --border: 222 14% 17%;
-    --input: 222 14% 17%;
-    --ring: 40 53% 55%;
+    --border: 240 5% 16%;
+    --input: 240 5% 16%;
+    --ring: 40 57% 61%;
   }
 
   * {
@@ -92,7 +90,7 @@
   }
 
   body {
-    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
     background-color: var(--surface-ground-light);
     color: var(--ink-primary-light);
     -webkit-font-smoothing: antialiased;
@@ -106,24 +104,22 @@
   }
 
   ::selection {
-    background-color: rgba(27, 59, 111, 0.18);
-    color: #0e1e3a;
+    background-color: rgba(138, 104, 40, 0.18);
+    color: #09090b;
   }
 
   .dark ::selection,
   html.dark ::selection {
-    background-color: rgba(201, 160, 79, 0.28);
-    color: #fdf6e3;
+    background-color: rgba(212, 175, 99, 0.25);
+    color: #fafafa;
   }
 
-  /* High-contrast accessible focus ring */
   :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 3px;
   }
 }
 
-/* Legacy scrollbar fallback for browsers without scrollbar-color */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 10px;
@@ -160,7 +156,7 @@
   color: var(--surface-ground-light);
   font-size: 0.875rem;
   font-weight: 500;
-  border-radius: 0.25rem;
+  border-radius: 0.375rem;
 }
 
 .dark .skip-link:focus-visible {
@@ -208,107 +204,180 @@
 /* Native <dialog> lightbox styling */
 dialog.exhibit-dialog {
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #0d1016;
-  color: #efece6;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #111114;
+  color: #fafafa;
   max-width: min(66rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   overflow: auto;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
 }
 
 dialog.exhibit-dialog::backdrop {
-  background-color: rgba(7, 9, 13, 0.82);
-  backdrop-filter: blur(4px);
+  background-color: rgba(5, 5, 7, 0.85);
+  backdrop-filter: blur(6px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.exhibit-dialog {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px) scale(0.985);
     transition:
-      opacity 0.2s ease-out,
-      transform 0.2s ease-out,
-      display 0.2s,
-      overlay 0.2s;
+      opacity 0.22s ease-out,
+      transform 0.22s ease-out,
+      display 0.22s,
+      overlay 0.22s;
     transition-behavior: allow-discrete;
   }
 
   dialog.exhibit-dialog[open] {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
   @starting-style {
     dialog.exhibit-dialog[open] {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(10px) scale(0.985);
     }
+  }
+}
+
+/* Quiet background aliases (clean, distraction-free) */
+.lab-grid-bg {
+  background-image: none;
+}
+
+.lab-dots-bg {
+  background-image: none;
+}
+
+/* Smooth infinite horizontal project marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 54s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 58s linear infinite;
+}
+
+.marquee-paused,
+.marquee-viewport:hover .marquee-track-left,
+.marquee-viewport:hover .marquee-track-right,
+.marquee-viewport:focus-within .marquee-track-left,
+.marquee-viewport:focus-within .marquee-track-right {
+  animation-play-state: paused !important;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
   .font-pharaoh {
-    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
   .font-mono2 {
-    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Architectural surface — quiet hairline, no glassmorphic blur */
+  /* Refined gallery surface */
   .surface-panel {
-    background-color: #eaeae3;
-    border: 1px solid rgba(20, 21, 23, 0.11);
+    background-color: #f3f3f0;
+    border: 1px solid rgba(9, 9, 11, 0.09);
   }
 
   .dark .surface-panel {
-    background-color: #13161d;
-    border: 1px solid rgba(239, 236, 230, 0.09);
+    background-color: #111114;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  /* Floating Studio Dock — explicit light & dark rules immune to opacity-modifier edge cases */
+  /* Floating Studio Dock */
   .nav-dock {
-    background-color: rgba(242, 242, 238, 0.82);
-    border-color: rgba(20, 21, 23, 0.11);
-    backdrop-filter: blur(14px);
+    background-color: rgba(250, 250, 249, 0.82);
+    border-color: rgba(9, 9, 11, 0.09);
+    backdrop-filter: blur(16px);
   }
 
   .nav-dock-scrolled {
-    background-color: rgba(242, 242, 238, 0.94);
-    border-color: rgba(20, 21, 23, 0.16);
-    box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.22);
-    backdrop-filter: blur(18px);
+    background-color: rgba(250, 250, 249, 0.94);
+    border-color: rgba(9, 9, 11, 0.14);
+    box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(20px);
   }
 
   .dark .nav-dock {
-    background-color: rgba(14, 17, 24, 0.82);
-    border-color: rgba(239, 236, 230, 0.12);
-    backdrop-filter: blur(14px);
+    background-color: rgba(14, 14, 17, 0.78);
+    border-color: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(16px);
   }
 
   .dark .nav-dock-scrolled {
-    background-color: rgba(14, 17, 24, 0.94);
-    border-color: rgba(239, 236, 230, 0.16);
-    box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(18px);
+    background-color: rgba(14, 14, 17, 0.92);
+    border-color: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
   }
 
-  /* Legacy alias kept for untouched 3D museum sub-elements */
+  /* Legacy aliases */
   .card-dark {
-    background-color: #eaeae3;
-    border: 1px solid rgba(20, 21, 23, 0.11);
+    background-color: #f3f3f0;
+    border: 1px solid rgba(9, 9, 11, 0.09);
   }
 
   .dark .card-dark {
-    background-color: #13161d;
-    border: 1px solid rgba(239, 236, 230, 0.09);
+    background-color: #111114;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .card-dark-hover {
@@ -316,10 +385,10 @@ dialog.exhibit-dialog::backdrop {
   }
 
   .card-dark-hover:hover {
-    border-color: rgba(27, 59, 111, 0.4);
+    border-color: rgba(138, 104, 40, 0.45);
   }
 
   .dark .card-dark-hover:hover {
-    border-color: rgba(201, 160, 79, 0.38);
+    border-color: rgba(212, 175, 99, 0.4);
   }
 }

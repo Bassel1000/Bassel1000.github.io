@@ -12,15 +12,11 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    // Check localStorage first
+    // Check localStorage first; default to dark-first Mission Control aesthetic
     if (typeof window !== "undefined") {
       const savedTheme = localStorage.getItem("portfolio_theme") as Theme | null;
       if (savedTheme === "dark" || savedTheme === "light") {
         return savedTheme;
-      }
-      // If system prefers light, return light, else default to dark
-      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-        return "light";
       }
     }
     return "dark";

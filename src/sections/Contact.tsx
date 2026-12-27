@@ -39,47 +39,58 @@ export function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      className="py-20 sm:py-28"
-    >
+    <section id="contact" className="py-24 sm:py-32 lab-grid-bg">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left column: direct message */}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Left column: Direct Dispatch */}
           <div className="lg:col-span-5">
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#141517] dark:text-[#efece6]">
-              Get in touch
-            </h2>
-            <p className="mt-4 max-w-[46ch] text-base text-[#3f4248] dark:text-[#b5bac4] leading-relaxed">
-              Available for full-time engineering roles and technical freelance work across data
-              engineering, machine learning, and robotics. I reply to email within a day.
+            <p className="font-mono2 text-xs text-[#8a6828] dark:text-[#d4af63]">
+              Available for 2026 roles · Replies within 24h
             </p>
 
-            {/* Primary CV download */}
-            <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10">
-              <a
-                href={cv.href}
-                download={cv.fileName}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#141517] dark:bg-[#efece6] text-[#f2f2ee] dark:text-[#0b0d11] text-sm font-medium hover:bg-[#1b3b6f] dark:hover:bg-[#c9a04f] transition-colors"
-              >
-                <Download size={15} aria-hidden="true" />
-                <span>Download flagship CV</span>
-              </a>
-              <p className="mt-2 text-xs text-[#5a5d64] dark:text-[#8e95a2]">{cv.detail}</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#09090b] dark:text-[#fafafa]">
+              Get in touch
+            </h2>
+
+            <p className="mt-4 max-w-[44ch] text-base text-[#52525b] dark:text-[#a1a1aa] leading-relaxed">
+              Available for full-time engineering roles and technical freelance work across
+              robotics, embedded systems, data engineering, and applied ML.
+            </p>
+
+            {/* Primary CV download card */}
+            <div className="mt-8 surface-panel rounded-xl p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-display text-sm font-bold text-[#12141a] dark:text-[#f1efe9]">
+                    Flagship Engineering CV
+                  </p>
+                  <p className="mt-0.5 font-mono2 text-[11px] text-[#525866] dark:text-[#8d96a8]">
+                    {cv.detail}
+                  </p>
+                </div>
+                <a
+                  href={cv.href}
+                  download={cv.fileName}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#09090b] dark:bg-[#fafafa] text-[#fafafa] dark:text-[#09090b] text-xs font-medium hover:opacity-85 transition-opacity"
+                >
+                  <Download size={14} aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+              </div>
 
               <button
                 type="button"
                 aria-expanded={showRoleCvs}
                 onClick={() => setShowRoleCvs((v) => !v)}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#1b3b6f] dark:text-[#c9a04f] hover:underline underline-offset-4"
+                className="mt-4 pt-3.5 w-full border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono2 text-[11px] text-[#b36b00] dark:text-[#e5a93c] hover:opacity-80 transition-opacity"
               >
                 <span>
                   {showRoleCvs
                     ? "Hide role-tailored CVs"
-                    : "Download a role-tailored CV (6 tracks)"}
+                    : "Need a specialized track? (6 role-tailored CVs)"}
                 </span>
                 <ChevronDown
-                  size={13}
+                  size={14}
                   aria-hidden="true"
                   className={`transition-transform duration-200 ${showRoleCvs ? "rotate-180" : ""}`}
                 />
@@ -92,10 +103,10 @@ export function Contact() {
                       key={item.role}
                       href={item.href}
                       download={item.fileName}
-                      className="surface-panel rounded px-3 py-2 flex items-center justify-between gap-2 text-xs font-medium text-[#141517] dark:text-[#efece6] hover:border-[#1b3b6f] dark:hover:border-[#c9a04f] transition-colors"
+                      className="rounded-lg border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.03] px-3 py-2 flex items-center justify-between gap-2 text-xs font-medium text-[#12141a] dark:text-[#f1efe9] hover:border-[#b36b00] dark:hover:border-[#e5a93c] transition-colors"
                     >
                       <span className="truncate">{item.role}</span>
-                      <Download size={13} aria-hidden="true" className="shrink-0 opacity-70" />
+                      <Download size={12} aria-hidden="true" className="shrink-0 opacity-70" />
                     </a>
                   ))}
                 </div>
@@ -103,12 +114,14 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Right column: email & profiles */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="surface-panel rounded p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Right column: Email Terminal & Profile Directory */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="surface-panel rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-xs text-[#5a5d64] dark:text-[#8e95a2]">Primary email</p>
-                <p className="mt-1 font-mono2 text-sm font-medium text-[#141517] dark:text-[#efece6] truncate">
+                <p className="font-mono2 text-[11px] text-[#525866] dark:text-[#8d96a8]">
+                  PRIMARY DISPATCH ADDRESS
+                </p>
+                <p className="mt-1.5 font-mono2 text-sm sm:text-base font-medium text-[#12141a] dark:text-[#f1efe9] truncate">
                   {primaryEmail.address}
                 </p>
               </div>
@@ -117,11 +130,11 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={() => copy(primaryEmail.address)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-black/15 dark:border-white/15 text-xs font-medium text-[#141517] dark:text-[#efece6] hover:border-[#1b3b6f] dark:hover:border-[#c9a04f] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-black/15 dark:border-white/15 text-xs font-medium text-[#12141a] dark:text-[#f1efe9] hover:border-[#b36b00] dark:hover:border-[#e5a93c] transition-colors"
                 >
                   {copied === primaryEmail.address ? (
                     <>
-                      <Check size={14} aria-hidden="true" />
+                      <Check size={14} className="text-[#22d3ee]" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -133,7 +146,7 @@ export function Contact() {
                 </button>
                 <a
                   href={`mailto:${primaryEmail.address}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#141517] dark:bg-[#efece6] text-[#f2f2ee] dark:text-[#0b0d11] text-xs font-medium hover:bg-[#1b3b6f] dark:hover:bg-[#c9a04f] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#09090b] dark:bg-[#fafafa] text-[#fafafa] dark:text-[#09090b] text-xs font-medium hover:opacity-85 transition-opacity"
                 >
                   <span>Send email</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
@@ -151,11 +164,11 @@ export function Contact() {
                   type="button"
                   aria-expanded={showAltEmails}
                   onClick={() => setShowAltEmails((v) => !v)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5a5d64] dark:text-[#8e95a2] hover:text-[#141517] dark:hover:text-[#efece6] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-mono2 text-xs text-[#525866] dark:text-[#8d96a8] hover:text-[#12141a] dark:hover:text-[#f1efe9] transition-colors"
                 >
                   <span>
                     {showAltEmails
-                      ? "Hide alternative addresses"
+                      ? "Hide backup addresses"
                       : `${altEmails.length} alternative email addresses`}
                   </span>
                   <ChevronDown
@@ -172,15 +185,15 @@ export function Contact() {
                         key={e.address}
                         type="button"
                         onClick={() => copy(e.address)}
-                        className="surface-panel rounded px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:border-[#1b3b6f] dark:hover:border-[#c9a04f] transition-colors"
+                        className="surface-panel rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:border-[#b36b00] dark:hover:border-[#e5a93c] transition-colors"
                       >
-                        <span className="font-mono2 text-xs text-[#3f4248] dark:text-[#b5bac4] truncate">
+                        <span className="font-mono2 text-xs text-[#3d424d] dark:text-[#b4bccb] truncate">
                           {e.address}
                         </span>
                         {copied === e.address ? (
-                          <Check size={13} aria-hidden="true" className="shrink-0" />
+                          <Check size={13} className="text-[#22d3ee] shrink-0" aria-hidden="true" />
                         ) : (
-                          <Copy size={13} aria-hidden="true" className="shrink-0 opacity-60" />
+                          <Copy size={13} className="shrink-0 opacity-60" aria-hidden="true" />
                         )}
                       </button>
                     ))}
@@ -189,21 +202,21 @@ export function Contact() {
               </div>
             )}
 
-            {/* Profile directory */}
-            <div className="divide-y divide-black/10 dark:divide-white/10 border-y border-black/10 dark:border-white/10">
+            {/* Profile Directory */}
+            <div className="surface-panel rounded-xl divide-y divide-black/10 dark:divide-white/10 overflow-hidden">
               {profiles.map((p) => (
                 <a
                   key={p.name}
                   href={p.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group py-3.5 flex items-center justify-between gap-4 hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+                  className="group px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-colors"
                 >
-                  <div className="flex items-center gap-3">
-                    <p.icon size={16} />
-                    <span className="text-sm font-medium">{p.name}</span>
+                  <div className="flex items-center gap-3.5 text-[#12141a] dark:text-[#f1efe9] group-hover:text-[#b36b00] dark:group-hover:text-[#e5a93c] transition-colors">
+                    <p.icon size={17} />
+                    <span className="font-display text-sm font-semibold">{p.name}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-mono2 text-[#5a5d64] dark:text-[#8e95a2] group-hover:text-[#1b3b6f] dark:group-hover:text-[#c9a04f]">
+                  <div className="flex items-center gap-2 font-mono2 text-xs text-[#525866] dark:text-[#8d96a8] group-hover:text-[#b36b00] dark:group-hover:text-[#e5a93c] transition-colors">
                     <span>{p.handle}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </div>

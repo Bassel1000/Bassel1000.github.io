@@ -33,9 +33,9 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
   };
 
   return (
-    <footer className="relative w-full overflow-hidden bg-[#f2f2ee] dark:bg-[#0b0d11] border-t border-black/10 dark:border-white/10">
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-20 pb-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+    <footer className="relative w-full overflow-hidden bg-[#fafaf9] dark:bg-[#09090b] text-[#09090b] dark:text-[#fafafa] border-t border-black/10 dark:border-white/10">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-20 pb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10">
           {/* Left: Identity & Direct Summary */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
@@ -45,22 +45,22 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
                   e.preventDefault();
                   scrollToTop();
                 }}
-                className="inline-block font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#141517] dark:text-[#efece6] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+                className="inline-flex items-center gap-2.5 font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#09090b] dark:text-[#fafafa] hover:text-[#8a6828] dark:hover:text-[#d4af63] transition-colors"
               >
-                Bassel Elbahnasy
+                <span>Bassel Elbahnasy</span>
               </a>
 
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#5a5d64] dark:text-[#9aa1ae]">
-                Computer Engineer working across autonomous robotics, FPGA post-quantum hardware,
-                and production data systems in Giza, Egypt.
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#525866] dark:text-[#949dae]">
+                Computer Engineer building autonomous ROS 2 robotics, FPGA post-quantum hardware,
+                and production data &amp; machine learning systems.
               </p>
 
-              <p className="mt-4 font-mono2 text-xs text-[#1b3b6f] dark:text-[#c9a04f]">
+              <p className="mt-4 font-mono2 text-xs font-medium text-[#8a6828] dark:text-[#d4af63]">
                 {emails[0].address}
               </p>
             </div>
 
-            <div className="mt-7 flex items-center gap-1.5">
+            <div className="mt-7 flex items-center gap-2">
               {socialLinks.map((item) => (
                 <a
                   key={item.label}
@@ -68,7 +68,7 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
                   target={item.href.startsWith("mailto:") ? undefined : "_blank"}
                   rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
                   aria-label={item.label}
-                  className="inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded border border-black/10 dark:border-white/10 bg-[#eaeae3] dark:bg-[#13161d] text-[#5a5d64] dark:text-[#9aa1ae] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] hover:border-[#1b3b6f] dark:hover:border-[#c9a04f] transition-colors"
+                  className="inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-lg border border-black/12 dark:border-white/12 bg-[#eae8df] dark:bg-[#0e1219] text-[#3d424d] dark:text-[#949dae] hover:text-[#b36b00] dark:hover:text-[#e5a93c] hover:border-[#b36b00] dark:hover:border-[#e5a93c] transition-colors"
                 >
                   <item.icon size={16} />
                 </a>
@@ -79,15 +79,15 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
           {/* Right: 3-Column Directory */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10">
             <div>
-              <h3 className="font-mono2 text-[11px] text-[#5a5d64] dark:text-[#8e95a2] mb-4">
-                Sections
+              <h3 className="font-mono2 text-[11px] font-medium text-[#525866] dark:text-[#7c8596] mb-4">
+                Navigation
               </h3>
               <ul className="space-y-2.5">
                 {sectionLinks.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="text-sm text-[#3f4248] dark:text-[#c7cbd4] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+                      className="text-sm text-[#3d424d] dark:text-[#c7cdd8] hover:text-[#b36b00] dark:hover:text-[#e5a93c] transition-colors"
                     >
                       {item.label}
                     </a>
@@ -97,17 +97,17 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="font-mono2 text-[11px] text-[#5a5d64] dark:text-[#8e95a2] mb-4">
-                Resumes
+              <h3 className="font-mono2 text-[11px] font-medium text-[#525866] dark:text-[#7c8596] mb-4">
+                Role Resumes
               </h3>
               <ul className="space-y-2.5">
                 <li>
                   <a
                     href={cv.href}
                     download={cv.fileName}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1b3b6f] dark:text-[#c9a04f] hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b36b00] dark:text-[#e5a93c] hover:underline underline-offset-4"
                   >
-                    <span>Flagship CV</span>
+                    <span>Computer Engineer</span>
                     <Download size={13} aria-hidden="true" />
                   </a>
                 </li>
@@ -116,7 +116,7 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
                     <a
                       href={item.href}
                       download={item.fileName}
-                      className="text-sm text-[#3f4248] dark:text-[#c7cbd4] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+                      className="text-sm text-[#3d424d] dark:text-[#c7cdd8] hover:text-[#b36b00] dark:hover:text-[#e5a93c] transition-colors"
                     >
                       {item.role}
                     </a>
@@ -126,8 +126,8 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="font-mono2 text-[11px] text-[#5a5d64] dark:text-[#8e95a2] mb-4">
-                Connect
+              <h3 className="font-mono2 text-[11px] font-medium text-[#525866] dark:text-[#7c8596] mb-4">
+                Verified Profiles
               </h3>
               <ul className="space-y-2.5">
                 {[
@@ -143,7 +143,7 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
                       href={item.href}
                       target={item.href.startsWith("mailto:") ? undefined : "_blank"}
                       rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
-                      className="inline-flex items-center gap-1 text-sm text-[#3f4248] dark:text-[#c7cbd4] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+                      className="inline-flex items-center gap-1 text-sm text-[#3d424d] dark:text-[#c7cdd8] hover:text-[#b36b00] dark:hover:text-[#e5a93c] transition-colors"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight size={12} aria-hidden="true" className="opacity-60" />
@@ -156,12 +156,12 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
         </div>
 
         {/* Bottom Metadata Row */}
-        <div className="mt-14 pt-6 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#5a5d64] dark:text-[#8e95a2]">
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="mt-12 pt-6 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#525866] dark:text-[#8d96a8]">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-[#141517] dark:text-[#efece6] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors font-medium"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black/12 dark:border-white/12 bg-black/[0.02] dark:bg-white/[0.03] text-[#12141a] dark:text-[#f1efe9] hover:border-[#b36b00] dark:hover:border-[#e5a93c] hover:text-[#b36b00] dark:hover:text-[#e5a93c] transition-colors font-medium"
             >
               <span>Back to top</span>
               <ArrowUp size={13} aria-hidden="true" />
@@ -171,19 +171,19 @@ export function Footer({ onOpenAgentInterface }: FooterProps) {
               <button
                 type="button"
                 onClick={onOpenAgentInterface}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 font-mono2 text-[11px] text-[#141517] dark:text-[#efece6] hover:border-[#1b3b6f] dark:hover:border-[#c9a04f] hover:text-[#1b3b6f] dark:hover:text-[#c9a04f] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black/12 dark:border-white/12 bg-black/[0.02] dark:bg-white/[0.03] font-mono2 text-[11px] text-[#12141a] dark:text-[#f1efe9] hover:border-[#0e7490] dark:hover:border-[#22d3ee] hover:text-[#0e7490] dark:hover:text-[#22d3ee] transition-colors"
               >
-                <Bot size={12} aria-hidden="true" />
+                <Bot size={13} aria-hidden="true" />
                 <span>Agent Interface</span>
               </button>
             )}
           </div>
 
-          <p className="font-mono2">Bassel Elbahnasy © {year}</p>
+          <p className="font-mono2">Bassel Elbahnasy © {year} · Giza, Egypt</p>
         </div>
       </div>
 
-      {/* Textless Architectural Giza Horizon Artwork */}
+      {/* Seamless Theme-Adaptive Architectural Giza Horizon Artwork */}
       <FooterHorizonArtwork />
     </footer>
   );

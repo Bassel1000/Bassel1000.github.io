@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   Award,
   ArrowUpRight,
@@ -20,7 +20,10 @@ import {
   type MuseumWingId,
 } from "@/data/museum";
 import { CredlyIcon } from "@/components/BrandIcons";
-import { EgyptianMuseum3D } from "@/components/EgyptianMuseum3D";
+
+const EgyptianMuseum3D = lazy(() =>
+  import("@/components/EgyptianMuseum3D").then((m) => ({ default: m.EgyptianMuseum3D }))
+);
 
 const INITIAL_VISIBLE = 12;
 
@@ -161,10 +164,18 @@ export function Credentials() {
       className="relative border-b border-black/10 dark:border-white/10"
     >
       {viewMode === "3d" && (
-        <EgyptianMuseum3D
-          onInspect={setInspected}
-          onSwitchToCatalog={() => setViewMode("catalog")}
-        />
+        <Suspense
+          fallback={
+            <div className="h-[84vh] min-h-[580px] max-h-[820px] bg-[#07090d] flex items-center justify-center font-mono2 text-xs text-[#71717a]">
+              Loading 3D Temple Museum...
+            </div>
+          }
+        >
+          <EgyptianMuseum3D
+            onInspect={setInspected}
+            onSwitchToCatalog={() => setViewMode("catalog")}
+          />
+        </Suspense>
       )}
 
       {viewMode === "catalog" && (

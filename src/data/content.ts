@@ -118,122 +118,256 @@ export const phoenix = {
   ],
 };
 
+export type ProjectSlug =
+  | "gemma4-agent"
+  | "enveda-casmi26"
+  | "rsna-knee"
+  | "kaggriculture"
+  | "kyber"
+  | "ankhvault"
+  | "animalclef"
+  | "ecommerce-de"
+  | "melting-point"
+  | "heart-disease"
+  | "parallel-conv"
+  | "mario-rl"
+  | "automaton"
+  | "chain-of-thoughts"
+  | "northwind-sql"
+  | "password-manager"
+  | "maze-solver"
+  | "computer-company-db";
+
+export type ProjectCategory =
+  | "AI & Agents"
+  | "Machine Learning"
+  | "Hardware & Security"
+  | "Data & SQL"
+  | "Systems & Algorithms";
+
 export type Project = {
+  slug: ProjectSlug;
   name: string;
   tagline: string;
   description: string;
   tags: string[];
   repo: string;
-  category: "Machine Learning" | "Hardware" | "Data Engineering" | "Systems" | "Software";
+  category: ProjectCategory;
   language: string;
   highlight?: string;
 };
 
 export const projects: Project[] = [
   {
-    name: "CRYSTALS-Kyber NTT Accelerator",
-    tagline: "Post-quantum cryptography in hardware",
+    slug: "gemma4-agent",
+    name: "Gemma 4 Developer Agent",
+    tagline: "Paired A/B SWE-Bench evaluation harness — Kaggle",
     description:
-      "FPGA implementation of a Number Theoretic Transform accelerator for NIST's ML-KEM post-quantum standard. Custom Cooley-Tukey butterfly engine, dual-port RAM, and an FSM controller in Verilog — simulation-verified in ModelSim.",
-    tags: ["Verilog", "FPGA", "Cryptography", "ModelSim"],
-    repo: "https://github.com/Bassel1000/FPGA-Implementation-of-Post-Quantum-Cryptography-CRYSTALS-Kyber-NTT-Accelerator",
-    category: "Hardware",
-    language: "Verilog",
-    highlight: "NIST ML-KEM standard",
+      "Declarative Gemma 4 (31B INT4 on 4×L4 GPUs) software-engineering agent resolving real FastAPI, Requests, Rich, and HTTPX issues — backed by an interleaved paired A/B harness, McNemar promotion gates, and Run 1–13 post-mortems.",
+    tags: ["Gemma 4", "ADK", "Paired A/B", "Kaggle"],
+    repo: "https://github.com/Bassel1000/Gemma-4-Developer-Agent",
+    category: "AI & Agents",
+    language: "Jupyter Notebook",
+    highlight: "Kaggle Bronze · 0.18 Private LB",
   },
   {
+    slug: "enveda-casmi26",
+    name: "Enveda CASMI26 Mass Spectra",
+    tagline: "Molecule ID from MS/MS spectra — Kaggle",
+    description:
+      "4-family reliability-weighted Z-RRF fusion (cosmorin-8, e160-4P, DreaMSFP, PhysBreak-IsomerNet) with Super-Consensus Rank-1 Unlock and diagnostic-gated 4.5 ppm SMARTS biotransform regioisomer tail.",
+    tags: ["Mass Spectra", "Z-RRF", "Cheminformatics", "Kaggle"],
+    repo: "https://github.com/Bassel1000/Enveda-CASMI26-Molecule-ID-Mass-Spectra",
+    category: "Machine Learning",
+    language: "Jupyter Notebook",
+    highlight: "0.379 Private / 0.529 Public MRR@25",
+  },
+  {
+    slug: "rsna-knee",
+    name: "RSNA Knee MRI Detection",
+    tagline: "Multimodal 12-finding knee MRI ensemble — Kaggle",
+    description:
+      "4-stage multimodal MRI ensemble (SWA Raptor CoAtNet, Compact R6, 2.5D ConvNeXt Reader, plus fail-soft dkim54 v11i 128-slice attention pooling) classifying 12 knee abnormalities across 4,407 DICOM studies.",
+    tags: ["PyTorch", "3D/2.5D MRI", "CoAtNet", "ConvNeXt"],
+    repo: "https://github.com/Bassel1000/rsna-knee-abnormality-detection",
+    category: "Machine Learning",
+    language: "Jupyter Notebook",
+    highlight: "Kaggle Bronze · 0.958 Macro AUC",
+  },
+  {
+    slug: "kaggriculture",
+    name: "Kaggriculture Agent",
+    tagline: "720-turn economic strategy agent & harness",
+    description:
+      "Autonomous two-player farm economy agent (v48 → v89) optimizing workers, crops, 11-cow livestock schedules, demand-drain forecasting, shared-market glut counter-play, and Day-30 liquidation.",
+    tags: ["Python", "Game AI", "Economic Opt", "Simulation"],
+    repo: "https://github.com/Bassel1000/kaggriculture",
+    category: "AI & Agents",
+    language: "Python",
+    highlight: "v48 → v89 · 720-Turn Harness",
+  },
+  {
+    slug: "kyber",
+    name: "CRYSTALS-Kyber NTT Accelerator",
+    tagline: "Post-quantum cryptography in Verilog RTL",
+    description:
+      "FPGA implementation of a Number Theoretic Transform accelerator for NIST's ML-KEM post-quantum standard. Custom Cooley-Tukey butterfly engine (mod 3329), dual-port RAM, and FSM controller verified in ModelSim.",
+    tags: ["Verilog", "FPGA", "ML-KEM", "ModelSim"],
+    repo: "https://github.com/Bassel1000/FPGA-Implementation-of-Post-Quantum-Cryptography-CRYSTALS-Kyber-NTT-Accelerator",
+    category: "Hardware & Security",
+    language: "Verilog",
+    highlight: "NIST FIPS 203 Hardware",
+  },
+  {
+    slug: "ankhvault",
+    name: "Ankhvault",
+    tagline: "Post-quantum desktop gaming launcher & store",
+    description:
+      "Desktop gaming launcher & store by Duat Studio built with Rust, Tauri 2.0, and React — featuring ML-KEM-768 + ML-DSA-65 & ChaCha20-Poly1305 encrypted vaults, SHAKE256-KDF auth, x402 Web3 payments, and 95% creator split.",
+    tags: ["Rust", "Tauri 2.0", "ML-KEM-768", "ML-DSA-65"],
+    repo: "https://github.com/Bassel1000/Ankhvault",
+    category: "Hardware & Security",
+    language: "TypeScript / Rust",
+    highlight: "NIST FIPS 203/204 · 95% Split",
+  },
+  {
+    slug: "animalclef",
     name: "AnimalCLEF 2026",
     tagline: "Wildlife re-identification — Kaggle",
     description:
-      "Auto-tuned DBSCAN clustering with test-time augmentation for animal re-identification. Grid-searched per-species eps via Adjusted Rand Index, with MiewID and MegaDescriptor feature extractors on lynx, salamanders, sea turtles, and horned lizards.",
-    tags: ["PyTorch", "DBSCAN", "Computer Vision", "Kaggle"],
+      "Auto-tuned DBSCAN clustering with test-time augmentation for animal re-identification. Grid-searched per-species eps via Adjusted Rand Index with MiewID and MegaDescriptor feature extractors.",
+    tags: ["PyTorch", "DBSCAN", "TTA", "Computer Vision"],
     repo: "https://github.com/Bassel1000/AnimalCLEF-2026-Auto-Tuned-DBSCAN-with-Test-Time-Augmentation",
     category: "Machine Learning",
     language: "Jupyter Notebook",
   },
   {
+    slug: "ecommerce-de",
     name: "E-Commerce Data Engineering",
     tagline: "End-to-end Azure pipeline — DEPI",
     description:
-      "Full data engineering pipeline on Microsoft Azure: Data Factory ETL into Azure SQL, advanced SQL analytics, Power BI dashboards, and ML sales-trend prediction — surfacing market, product, and pricing insights from real transaction data.",
-    tags: ["Azure Data Factory", "SQL", "Power BI", "scikit-learn"],
+      "Full data engineering pipeline on Microsoft Azure: Data Factory ETL into an Azure SQL Star Schema, advanced SQL analytics, Power BI dashboards, and scikit-learn sales-trend forecasting.",
+    tags: ["Azure Data Factory", "Azure SQL", "Power BI", "scikit-learn"],
     repo: "https://github.com/Bassel1000/E-Commerce-Data-Engineering-Project",
-    category: "Data Engineering",
+    category: "Data & SQL",
     language: "Jupyter Notebook",
   },
   {
+    slug: "melting-point",
     name: "Melting Point Prediction",
     tagline: "Molecular property regression — Kaggle",
     description:
-      "Predicting melting points of organic molecules with a stacking ensemble of XGBoost, LightGBM, Random Forest, and Ridge — hyperparameters optimized with Optuna against MAE.",
-    tags: ["XGBoost", "LightGBM", "Optuna", "Ensemble"],
+      "Predicting melting points of organic molecules with a stacking ensemble of XGBoost, LightGBM, Random Forest, and Ridge — hyperparameters optimized with Optuna directly against MAE.",
+    tags: ["XGBoost", "LightGBM", "Optuna", "Stacking"],
     repo: "https://github.com/Bassel1000/Melting-Point-Prediction-Challenge",
     category: "Machine Learning",
     language: "Jupyter Notebook",
   },
   {
+    slug: "heart-disease",
     name: "Heart Disease Prediction",
-    tagline: "Kaggle Playground S6E2",
+    tagline: "Kaggle Playground S6E2 — 630K records",
     description:
-      "Binary classification on 630K patient records using LightGBM with stratified 5-fold CV and multi-seed averaging across 25 models — final validation ROC AUC of 0.9555.",
-    tags: ["LightGBM", "Cross-validation", "Healthcare"],
+      "Binary classification on 630K patient records using LightGBM with stratified 5-fold CV and multi-seed averaging across 25 models — achieving 0.9555 validation ROC AUC.",
+    tags: ["LightGBM", "5-Fold CV", "Healthcare", "Kaggle"],
     repo: "https://github.com/Bassel1000/Predicting-Heart-Disease-s6e2",
     category: "Machine Learning",
     language: "Jupyter Notebook",
     highlight: "ROC AUC 0.9555",
   },
   {
+    slug: "parallel-conv",
     name: "Parallel Image Convolution",
-    tagline: "High-performance computing in C++",
+    tagline: "Hybrid OpenMP + MPI Gaussian blur in C++",
     description:
-      "Gaussian blur convolution accelerated with a hybrid OpenMP + MPI approach — shared-memory multi-threading inside each process, distributed chunking with halo exchange across processes. 75% faster than serial on an i5-10300H.",
+      "2D Gaussian blur accelerated with hybrid OpenMP shared-memory threads inside each MPI rank and ghost halo-row boundary exchange — 75% faster than serial on an Intel Core i5-10300H.",
     tags: ["C++", "OpenMP", "MPI", "HPC"],
     repo: "https://github.com/Bassel1000/Parallel-Image-Convolution",
-    category: "Systems",
+    category: "Systems & Algorithms",
     language: "C++",
     highlight: "75% faster than serial",
   },
   {
+    slug: "mario-rl",
     name: "Super Mario Bros RL",
-    tagline: "Reinforcement learning agent",
+    tagline: "PPO reinforcement learning agent",
     description:
-      "Training a PPO agent to play Super Mario Bros using stable-baselines3, Gym, and nes_py — with TensorBoard tracking of the learning progress.",
+      "Training a Proximal Policy Optimization (PPO) CNN agent to play Super Mario Bros using PyTorch, stable-baselines3, Gym, and nes_py with 4-frame grayscale stacking and TensorBoard telemetry.",
     tags: ["PPO", "Reinforcement Learning", "PyTorch", "Gym"],
     repo: "https://github.com/Bassel1000/Super-Mario-Bros-Reinforcement-Learning",
-    category: "Machine Learning",
+    category: "AI & Agents",
     language: "Jupyter Notebook",
   },
   {
-    name: "Automaton Simulator",
-    tagline: "DFA & NFA visualizer",
+    slug: "chain-of-thoughts",
+    name: "Chain-of-Thought Reasoning AI",
+    tagline: "Fine-tuned Flan-T5-Small reasoning trace generator",
     description:
-      "Graphical PyQt5 application to build, visualize, and test deterministic and nondeterministic finite automata — with NetworkX and Matplotlib diagram generation.",
-    tags: ["Python", "PyQt5", "Automata Theory"],
+      "Fine-tuned Google Flan-T5-Small (77M params) on 1,000 structured math reasoning traces paired with a hybrid rule-based arithmetic verifier to generate step-by-step Chain-of-Thought explanations.",
+    tags: ["Flan-T5", "PyTorch", "Transformers", "CoT"],
+    repo: "https://github.com/Bassel1000/Ultimate_AI_-_Tech_Challenge-Chain-of-Thoughts",
+    category: "AI & Agents",
+    language: "Jupyter Notebook",
+  },
+  {
+    slug: "northwind-sql",
+    name: "Northwind SQL Analytics",
+    tagline: "27 T-SQL analytical & DDL scripts in SSMS",
+    description:
+      "Comprehensive MS SQL Server suite covering multi-table joins, CTEs, Window Functions, Dynamic Pivots, Stored Procedures with custom TRY/CATCH error handling, scalar UDFs, and index tuning.",
+    tags: ["T-SQL", "SQL Server", "CTEs", "Stored Procs"],
+    repo: "https://github.com/Bassel1000/Northwind-Database-SQL-Project",
+    category: "Data & SQL",
+    language: "T-SQL",
+    highlight: "27 Curated T-SQL Scripts",
+  },
+  {
+    slug: "automaton",
+    name: "Automaton Simulator",
+    tagline: "Interactive PyQt5 DFA & NFA visualizer",
+    description:
+      "Graphical Python PyQt5 desktop application to construct, visualize, and step-execute Deterministic and Nondeterministic Finite Automata with NetworkX and Matplotlib diagram rendering.",
+    tags: ["Python", "PyQt5", "DFA / NFA", "NetworkX"],
     repo: "https://github.com/Bassel1000/automaton-simulator",
-    category: "Software",
+    category: "Systems & Algorithms",
     language: "Python",
   },
   {
-    name: "Ankhvault",
-    tagline: "Post-quantum desktop gaming launcher & store",
+    slug: "password-manager",
+    name: "AES + TOTP Password Manager",
+    tagline: "Cloud-encrypted vault with Google Authenticator 2FA",
     description:
-      "A next-generation desktop gaming launcher and store by Duat Studio built with Rust, Tauri 2.0, and React Neo-Egyptian Glassmorphism — featuring a post-quantum ML-KEM-768 + ML-DSA-65 & ChaCha20-Poly1305 encrypted/signed vault, SHAKE256-KDF auth, x402 Web3 payment demo, and 95% developer revenue split.",
-    tags: ["Rust", "Tauri 2.0", "ML-KEM-768", "ML-DSA-65", "React"],
-    repo: "https://github.com/Bassel1000/Ankhvault",
-    category: "Software",
-    language: "Rust",
-    highlight: "v1.1.0 · NIST FIPS 203/204 PQC",
+      "Python desktop vault featuring a cryptographic password generator, real-time strength & crack-time analyzer, AES encryption via PyCryptodome, and TOTP 2FA QR onboarding via pyotp.",
+    tags: ["Python", "AES", "TOTP 2FA", "Tkinter"],
+    repo: "https://github.com/Bassel1000/Password-Manager",
+    category: "Hardware & Security",
+    language: "Python",
+  },
+  {
+    slug: "maze-solver",
+    name: "Maze Solver (pyamaze)",
+    tagline: "10×10 maze pathfinding across 4 search algorithms",
+    description:
+      "Visual benchmark comparing Breadth-First Search (FIFO), Depth-First Search (LIFO), A* Search (g(n) + h(n)), and Uniform Cost Search across randomly generated 10×10 mazes.",
+    tags: ["Python", "BFS / DFS", "A* Search", "UCS"],
+    repo: "https://github.com/Bassel1000/Maze-Solver-Using-Pyamaze",
+    category: "Systems & Algorithms",
+    language: "Python",
+  },
+  {
+    slug: "computer-company-db",
+    name: "Computer Company Database",
+    tagline: "ASUS hardware ER model, relational algebra & MySQL",
+    description:
+      "Full relational database design modeled after ASUS hardware operations — spanning LucidChart ER modeling, DBDiagram relational schema, formal Relational Algebra, and MySQL DDL/DML.",
+    tags: ["MySQL", "ER Model", "Relational Algebra", "Schema"],
+    repo: "https://github.com/Bassel1000/Computer-Company-Database",
+    category: "Data & SQL",
+    language: "SQL",
   },
 ];
 
-export const moreProjects = [
-  { name: "Ultimate AI — Chain-of-Thoughts", repo: "https://github.com/Bassel1000/Ultimate_AI_-_Tech_Challenge-Chain-of-Thoughts" },
-  { name: "Northwind SQL Project", repo: "https://github.com/Bassel1000/Northwind-Database-SQL-Project" },
-  { name: "Password Manager", repo: "https://github.com/Bassel1000/Password-Manager" },
-  { name: "Maze Solver (pyamaze)", repo: "https://github.com/Bassel1000/Maze-Solver-Using-Pyamaze" },
-  { name: "Computer Company Database", repo: "https://github.com/Bassel1000/Computer-Company-Database" },
-  { name: "Python ↔ MySQL Guide", repo: "https://github.com/Bassel1000/Connecting-Python-with-MySQL" },
-];
+export const moreProjects: { name: string; repo: string }[] = [];
 
 export const experience = [
   {

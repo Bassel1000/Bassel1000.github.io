@@ -52,7 +52,39 @@
     <link rel="apple-touch-icon" href="./favicon.svg?v=tut2026" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Prevent white flash & raw unstyled SEO text before React hydrates -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js-enabled");
+        var saved = null;
+        try {
+          saved = localStorage.getItem("portfolio_theme");
+        } catch (e) {}
+        if (saved === "light") {
+          root.classList.add("light");
+          root.style.colorScheme = "light";
+        } else {
+          root.classList.add("dark");
+          root.style.colorScheme = "dark";
+        }
+      })();
+    </script>
+    <style>
+      html {
+        background-color: #fafaf9;
+        color: #09090b;
+      }
+      html.dark {
+        background-color: #09090b;
+        color: #fafafa;
+      }
+      html.js-enabled #seo-fallback {
+        display: none;
+      }
+    </style>
 
     <!-- Structured Data (JSON-LD) for Google, Exa, and AI Search Engines -->
     <script type="application/ld+json">
@@ -170,8 +202,8 @@
   </head>
   <body>
     <div id="root">
-      <!-- Static semantic content for search engines, AI crawlers, Exa, and non-JS browsers. Replaced automatically when React mounts. -->
-      <main>
+      <!-- Static semantic content for search engines, AI crawlers, Exa, and non-JS browsers. Hidden instantly when JS is enabled and replaced when React mounts. -->
+      <main id="seo-fallback">
         <header>
           <h1>Bassel Elbahnasy — Computer Engineer</h1>
           <p>
